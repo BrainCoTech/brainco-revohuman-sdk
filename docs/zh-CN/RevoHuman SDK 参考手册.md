@@ -24,6 +24,9 @@ SDK 从 USB 序列号与在位硬件自动识别左右手和型号，再按型�
 `import revohuman` 不会加载 numpy、rclpy、opencv 或 libsurvive，
 Tracker、相机、录制等子模块在用到时才导入。
 
+本手册讲 Python SDK。供 C 与 C++ 程序调用的 C SDK 另行发布，采集功能、错误码数值与 MCAP 格式都与 Python SDK 一致，
+见 README 的 [Python SDK 与 C SDK](../../README.zh-CN.md#python-sdk-与-c-sdk)。
+
 ---
 
 ## 1. 安装

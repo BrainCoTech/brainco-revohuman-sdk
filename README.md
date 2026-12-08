@@ -3,14 +3,45 @@
 English | [简体中文](README.zh-CN.md)
 
 Capture SDK for the RevoHuman data glove: reads joint angles of both hands, Tracker poses, full-finger tactile data and wrist cameras,
-assembles itself automatically by product model, provides two entry points (Python and ROS 2), and can record the whole data set to MCAP.
+assembles itself automatically by product model, and can record the whole data set to MCAP.
+It is released as two SDKs: the **Python SDK** (Python API, ROS 2 nodes and command-line tools) and the **C SDK** (a library for C and C++ programs);
+see [Python SDK and C SDK](#python-sdk-and-c-sdk) below.
 
 | Product model | Components |
 |---|---|
 | **P1** | Encoder glove (21 joints per hand) + Vive Trackers for both hands |
 | **PTV1** | P1 + full-finger tactile (241 taxels) + wrist cameras |
 
-This document covers only installation and getting started. For all interfaces, data semantics, ROS topics and parameters, and error codes, see [*RevoHuman SDK Reference Manual*](docs/reference-manual.md) (`docs/reference-manual.md`).
+## Python SDK and C SDK
+
+Both SDKs are released from this repository, each with its own version number: Python SDK releases are tagged `v<version>`,
+C SDK releases `c-sdk-v<version>`. All releases are listed on the [Releases](https://github.com/BrainCoTech/brainco-revohuman-sdk/releases) page.
+
+| | Python SDK | C SDK |
+|---|---|---|
+| Latest version | **0.1.4**, [Release v0.1.4](https://github.com/BrainCoTech/brainco-revohuman-sdk/releases/tag/v0.1.4) | **0.2.0**, [Release c-sdk-v0.2.0](https://github.com/BrainCoTech/brainco-revohuman-sdk/releases/tag/c-sdk-v0.2.0) |
+| Interface | Python API, ROS 2 nodes (ROS 2 Humble), command-line tools | C99 headers, usable from C++ as-is |
+| Suited for | Python programs and ROS 2 systems; health check, base station setup and calibration, checking recordings, 3D visualization | C and C++ programs, hosts without a Python runtime, embedded devices |
+| Release files | Python wheels (core SDK and Tracker driver) and a source bundle (ROS 2 packages, hand models, examples, docs, simulation, Docker image build files, one-step install and calibration scripts) | Binary packages: headers, shared and static libraries, CMake package config, examples, the live broadcast program `revohuman-live`, and the bundled Tracker runtime |
+| System | Ubuntu 22.04, CPython 3.10, x86_64 / aarch64 (other systems: use the Docker image) | Linux with glibc ≥ 2.34 (Ubuntu 22.04 or later), x86_64 / aarch64 |
+| Documentation | This document, [`docs/`](docs/) and the [Reference Manual](docs/reference-manual.md) | The README and header comments on the [`release/c-sdk-0.2.0`](https://github.com/BrainCoTech/brainco-revohuman-sdk/tree/release/c-sdk-0.2.0) branch |
+
+Both support P1 and PTV1 and cover the same capture functions: gloves and tactile data, hand forward kinematics,
+Tracker poses and base station geometry calibration, wrist cameras with their intrinsics and extrinsics, MCAP recording,
+and glove firmware upgrade. They work together:
+
+- Error codes have the same values (E1102 and so on).
+- Recordings use the same MCAP format: files recorded with the C SDK open directly with the Python SDK or any MCAP reader.
+- The base station allowlist, calibration and other state files sit in the same places in the home directory with the same formats, and are shared by both.
+- The live broadcast of the C SDK drives the 3D visualization of the Python SDK directly.
+
+Only the Python SDK provides the ROS 2 nodes, the health check command, writing the encoder zero calibration, hand keypoints,
+and editing the base station allowlist with its Bluetooth channel check; the C SDK reads the allowlist written by those tools.
+
+Which one to use: for ROS 2, for Python programs, or when setting up the hardware for the first time (health check, base station pairing), use the Python SDK;
+to build capture into a C or C++ program, or onto a device without Python, use the C SDK. Both can be installed on the same host, but only one program at a time can open the gloves and Trackers.
+
+The rest of this document covers installation and getting started with the Python SDK. For all of its interfaces, data semantics, ROS topics and parameters, and error codes, see [*RevoHuman SDK Reference Manual*](docs/reference-manual.md) (`docs/reference-manual.md`).
 The detailed P1 user manual (installation, hardware connection, base stations, recording, simulation, ROS 2, logging and error codes, running in containers, timestamp synchronization) starts at [`docs/00-overview.md`](docs/00-overview.md).
 
 ---

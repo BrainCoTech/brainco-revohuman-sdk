@@ -4,6 +4,7 @@ English | [简体中文](zh-CN/00-总览.md)
 
 This manual is for users of **RevoHuman P1** (encoder glove + Vive Tracker). Starting from a freshly installed Ubuntu 22.04,
 it covers connecting the hardware, setting up the base stations, recording data, viewing the simulation, connecting to ROS 2, and what to check when something goes wrong.
+This manual covers the Python SDK. For the C SDK (for C and C++ programs), see [Python SDK and C SDK](../README.md#python-sdk-and-c-sdk) in the README.
 
 ## What P1 is
 

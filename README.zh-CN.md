@@ -3,14 +3,44 @@
 [English](README.md) | 简体中文
 
 RevoHuman 数据手套的采集 SDK：读取双手关节角、Tracker 位姿、全指触觉与腕部相机，
-按型号自动装配，提供 Python 与 ROS 2 两个入口，并能把整套数据录成 MCAP。
+按型号自动装配，并能把整套数据录成 MCAP。
+分为两种 SDK 发布：**Python SDK**（Python 接口、ROS 2 节点与命令行工具）与 **C SDK**（供 C 与 C++ 程序调用的库），
+见下文 [Python SDK 与 C SDK](#python-sdk-与-c-sdk)。
 
 | 型号 | 组成 |
 |---|---|
 | **P1** | 编码器手套（每手 21 关节）+ 双手 Vive Tracker |
 | **PTV1** | P1 + 全指触觉（241 点）+ 腕部相机 |
 
-本文只讲安装与上手。全部接口、数据语义、ROS 话题与参数、错误码见 [《RevoHuman SDK 参考手册》](docs/zh-CN/RevoHuman%20SDK%20参考手册.md)（`docs/zh-CN/RevoHuman SDK 参考手册.md`）。
+## Python SDK 与 C SDK
+
+两种 SDK 都在本仓库发布，版本号各自独立：Python SDK 的版本标签是 `v<版本>`，C SDK 的是 `c-sdk-v<版本>`。
+全部版本见 [Releases](https://github.com/BrainCoTech/brainco-revohuman-sdk/releases) 页面。
+
+| | Python SDK | C SDK |
+|---|---|---|
+| 最新版本 | **0.1.4**，[Release v0.1.4](https://github.com/BrainCoTech/brainco-revohuman-sdk/releases/tag/v0.1.4) | **0.2.0**，[Release c-sdk-v0.2.0](https://github.com/BrainCoTech/brainco-revohuman-sdk/releases/tag/c-sdk-v0.2.0) |
+| 接口 | Python 接口、ROS 2 节点（ROS 2 Humble）、命令行工具 | C99 头文件，C++ 可直接包含 |
+| 适合 | Python 程序与 ROS 2 系统；体检、基站配置与标定、检查录制文件、三维可视化 | C 与 C++ 程序、没有 Python 运行环境的主机、嵌入式设备 |
+| 发布文件 | Python wheel（核心 SDK 与 Tracker 驱动）和源码包（ROS 2 包、手部模型、示例、文档、仿真、Docker 镜像构建文件、一键安装与一键标定脚本） | 二进制包：头文件、动态库与静态库、CMake 包配置、示例、本机实时广播程序 `revohuman-live`、随附的 Tracker 运行库 |
+| 系统 | Ubuntu 22.04、CPython 3.10，x86_64 / aarch64（其他系统可用 Docker 镜像） | Linux，glibc ≥ 2.34（Ubuntu 22.04 及以上），x86_64 / aarch64 |
+| 文档 | 本文、[`docs/`](docs/) 与[《参考手册》](docs/zh-CN/RevoHuman%20SDK%20参考手册.md) | [`release/c-sdk-0.2.0`](https://github.com/BrainCoTech/brainco-revohuman-sdk/tree/release/c-sdk-0.2.0) 分支的 README 与头文件注释 |
+
+两者都支持 P1 与 PTV1，采集功能一致：手套与触觉、手部正运动学、Tracker 位姿与基站几何标定、腕部相机及其内外参、
+MCAP 录制、手套固件升级。两者互通：
+
+- 错误码数值相同（E1102 等）。
+- MCAP 录制格式相同：C SDK 录的文件可以直接用 Python SDK 或任意 MCAP 读取工具打开。
+- 基站白名单、标定等状态文件在家目录的同一位置、格式相同，两者共用一份。
+- C SDK 的本机实时广播可以直接驱动 Python SDK 的三维可视化。
+
+只有 Python SDK 提供 ROS 2 节点、体检命令、编码器零位标定写入、手部关键点，以及基站白名单的编辑与蓝牙信道检查；
+C SDK 读取这些工具写下的白名单。
+
+怎么选：用 ROS 2、写 Python 程序，或第一次接好硬件需要体检与配对基站时，用 Python SDK；
+要把采集嵌进 C 或 C++ 程序、或装到没有 Python 的设备上，用 C SDK。两者可以装在同一台主机上，但同一时刻只能有一个程序打开手套与 Tracker。
+
+本文以下只讲 Python SDK 的安装与上手。它的全部接口、数据语义、ROS 话题与参数、错误码见 [《RevoHuman SDK 参考手册》](docs/zh-CN/RevoHuman%20SDK%20参考手册.md)（`docs/zh-CN/RevoHuman SDK 参考手册.md`）。
 P1 的详细使用手册（环境安装、硬件连接、基站、录制、仿真、ROS 2、日志与错误码、容器运行、时间戳同步）从 [`docs/zh-CN/00-总览.md`](docs/zh-CN/00-总览.md) 读起。
 
 ---

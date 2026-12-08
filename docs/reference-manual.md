@@ -24,6 +24,9 @@ then assembles the matching sensor set for that product model, behind a single i
 `import revohuman` does not load numpy, rclpy, opencv or libsurvive;
 submodules such as Tracker, camera and recording are imported only when used.
 
+This manual covers the Python SDK. The C SDK, a separate release for C and C++ programs, provides the same capture functions
+with the same error code values and the same MCAP format; see [Python SDK and C SDK](../README.md#python-sdk-and-c-sdk) in the README.
+
 ---
 
 ## 1. Installation
