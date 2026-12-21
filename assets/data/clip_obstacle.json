@@ -1,0 +1,1 @@
+{"clip": "revohuman_hands_head_Revohuman_2_T199 ep3, 0.3-32.6 s", "task": "Move the obstacles, fetch the cube", "t0": 0.311, "fps": 30, "frames": 969, "joints": [0, 40698], "palm": [40698, 13566], "tactile_left": [217056, 233529], "tactile_right": [450585, 233529], "tactile_mN_per_unit": 4.705882}
