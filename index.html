@@ -2661,20 +2661,37 @@ dialog.film button{position:absolute;top:12px;right:12px;z-index:2;border:0;back
   .report-visuals #report :is(h2,p,.ch-index),
   .report-visuals :is(#toc,#cite),
   .report-visuals #content > section:not(:has(> :is(figure,.table-scroll,.status))),
-  .report-visuals #content > section > :not(figure,.table-scroll,.status,details:has(> .table-scroll)),
+  .report-visuals #content > section > :not(h2,h3.visual-title,figure,.table-scroll,.status,details:has(> .table-scroll)),
   .report-visuals #content details > summary,
   .report-visuals #content > section > figure > figcaption,
   .report-visuals #content :is(.table-scroll caption,.wtile-fig figcaption,.rss-phd em,.rss-subnote,.rf-note,.rf-four-g p,.rf-gap,.rf-us,.rf-tr-g p){display:none}
-  .report-visuals #report{padding-block:48px 68px!important}
+  .report-visuals #report{padding-block:48px 88px!important}
   .report-visuals #reader{display:block;max-width:1048px;margin-inline:auto;padding:0 24px 48px}
   .report-visuals #content{width:100%;max-width:none;margin:0}
   .report-visuals #content details:has(> .table-scroll){display:contents}
-  .report-visuals #content > section{border:0;padding:0;margin:0;display:flow-root}
+  .report-visuals #content > section{border:0;padding:0;margin:84px 0 0;display:flow-root}
+  .report-visuals #content > section.first-visual{margin-top:0}
+  /* dark:keep */
+  .report-visuals #content > section > h2{
+    gap:16px;margin:0;padding-top:22px;
+    border-top:1px solid var(--sm-hair);color:var(--sm-ink);
+    font:600 clamp(24px,3vw,34px)/1.15 var(--sm-display);letter-spacing:-.02em;text-wrap:balance
+  }
+  .report-visuals #content > section > h2 .section-number{
+    color:#ff6a2b;font:600 .65em/1 var(--sm-text);letter-spacing:0;font-variant-numeric:tabular-nums
+  }
+  .report-visuals #content > section > h3.visual-title{
+    margin:40px 0 0;font:600 clamp(18px,2vw,22px)/1.25 var(--sm-display);color:var(--sm-ink);text-wrap:balance
+  }
+  /* dark:end */
   .report-visuals #content > section > :is(figure,.table-scroll,.status){margin:32px 0 0}
   @media (max-width:600px){
     .report-visuals #reader{padding-inline:16px}
+    .report-visuals #content > section > h2{gap:10px;padding-top:16px}
+    .report-visuals #content > section > h3.visual-title{margin-top:30px}
     .report-visuals #content > section > :is(figure,.table-scroll,.status){margin-top:20px}
   }
+  .report-visuals #content > section > .titled-visual{margin-top:16px}
 }
 
 .toc{font-size:15px;line-height:1.4}
@@ -3978,7 +3995,26 @@ html,body{background:#000}
   const reader = document.getElementById('reader'), openBtn = document.getElementById('report-open'), gate = openBtn?.closest('.gate');
   if (reader && openBtn && gate) {
     const isOpen = () => !reader.classList.contains('collapsed');
+    // Use the report's own headings, skipping text-only groups and figures with a built-in title.
+    const visualTitles = new Map();
+    for (const section of $$('#content > section')) {
+      let subtitle = null, first = true;
+      for (const item of $$(':scope > :is(h3, figure, .table-scroll, .status)', section)) {
+        if (item.matches('h3')) { subtitle = item; continue; }
+        if (!visualTitles.size) section.classList.add('first-visual');
+        if (first) visualTitles.set(item, $('h2', section));
+        if (subtitle && !item.querySelector(':scope > .rss-phd')) {
+          subtitle.classList.add('visual-title');
+          item.classList.add('titled-visual');
+          if (!first) visualTitles.set(item, subtitle);
+        }
+        first = false;
+        subtitle = null;
+      }
+    }
+    const visualTarget = el => document.body.classList.contains('report-visuals') ? visualTitles.get(el) || el : el;
     const land = el => {
+      el = visualTarget(el);
       document.documentElement.classList.remove('snap');
       el.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth' });
       let moved = false, n = 0;
@@ -4023,9 +4059,9 @@ html,body{background:#000}
       const on = !document.body.classList.contains('report-visuals');
       setVisuals(on);
       document.documentElement.classList.remove('snap');
-      const start = fromNav && on ? $('#content figure') : gate;
+      const start = fromNav && on ? $('#content .first-visual > h2') : gate;
       const target = current && current.getClientRects().length ? current : start;
-      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      visualTarget(target).scrollIntoView({ behavior: 'instant', block: 'start' });
     }));
     const closeReport = () => {
       if (document.body.classList.contains('report-visuals')) setVisuals(false);
