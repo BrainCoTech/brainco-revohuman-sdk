@@ -494,8 +494,10 @@ dialog.film video{display:block;width:100%;max-height:82vh;border-radius:0}
 .ov .stats.spec dt small{display:block;font:400 14px/1.4 var(--sm-text);color:var(--sm-ink2);margin-top:2px}
 .ov .stats.spec dd{margin:0;font:500 13px/1 var(--sm-text);color:var(--sm-ink2);white-space:nowrap;text-align:right}
 .ov .stats.spec b{font:600 26px/1 var(--sm-display);letter-spacing:-.02em;color:var(--sm-ink);margin-right:3px}
-
-#system.rh-3d .stats.spec{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Both the desktop still and the interactive model label the specifications. */
+@media (min-width:768px){
+  #system .stats.spec{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+}
 .ov .kits-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;margin-top:72px}
 .ov .kits-row img{width:100%;height:auto;display:block}
 .ov .kits{margin:0}
@@ -526,6 +528,7 @@ dialog.film video{display:block;width:100%;max-height:82vh;border-radius:0}
 .ov .lab-key,.ov .study-head,.ov .error-row>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .ov .lab-key{border-top:1px solid #333333;padding:12px 0;font-size:14px;color:#a8a8a8}
 .ov #cm-play{background:none;border:0;color:var(--sm-blue);font:inherit;cursor:pointer;padding:8px}
+.ov #cm-play:disabled{visibility:hidden}
 .ov .terms button{opacity:1;align-items:center;cursor:pointer;padding:14px 9px;grid-template-columns:32px 104px 1fr}
 .ov .terms button[aria-pressed=true]{background:#0c0c0c}
 .ov .terms button[data-s="4"][aria-pressed=true]{background:#0c0c0c}
@@ -763,15 +766,9 @@ section.ov:not(.band) + section.ov:not(.band)::before{content:"";position:absolu
 @media (min-width:735px){.ov .hero-media{width:clamp(420px,calc((100svh - 260px) * 16 / 9),100%)}}
 @media (min-width:1069px){#loop .cap3d{height:min(calc(100svh - 200px),680px)}}
 @media (min-width:861px){#data .rp-stage{height:min(calc(100svh - 500px),560px);min-height:250px}}
-@media (min-width:735px){
-  #system:not(.rh-3d) .stats.spec{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:16px}
-  #system:not(.rh-3d) .stats.spec > div{padding:0}
-  #system:not(.rh-3d) .grow .frame{height:min(calc(100svh - 340px),620px)}
-}
 @media (min-width:735px){.ov .hero-media{width:clamp(420px,calc((100svh - 320px) * 16 / 9),100%)}}
 @media (min-width:861px){#data .rp .rp-stage{height:min(calc(100svh - 500px),560px);min-height:250px}}
-@media (min-width:735px){#system:not(.rh-3d) .stats.spec dd,#system:not(.rh-3d) .stats.spec b{font-size:28px}#system:not(.rh-3d) .stats.spec{align-items:start}}
-@media (min-width:735px){#system .grow{margin-top:20px}#system.rh-3d .grow .frame{height:min(calc(100svh - 250px),680px)}}
+@media (min-width:735px){#system .grow{margin-top:20px}#system .grow .frame{height:clamp(320px,calc(100svh - 250px),680px)}}
 @media (max-width:860px){.ov .bx-fig{padding:22px 18px}.ov .hbar{grid-template-columns:96px minmax(0,1fr) 58px;gap:10px;padding:12px 0}.ov .hbar span{font-size:14px}.ov .hbar b{font-size:18px}.ov .hbar i{height:22px}}
 .ov .vbtn.snd{right:68px;display:grid;place-items:center;color:var(--sm-ink)}
 
@@ -1279,14 +1276,11 @@ main > section.ov:not(#top),#top .hero-copy,#hero-stage,#report{scroll-snap-alig
   .ov .chap-head .clede{margin-top:clamp(6px,1.2svh,14px)}
   #loop .cap3d{height:min(calc(100svh - 330px),680px)}
   #system .grow{margin-top:0}
-  #system .grow .frame{height:min(calc(100svh - 360px),680px)}
   main > section.ov:not(#top) .chap-head{margin-bottom:clamp(14px,2.4svh,26px)}
   main > section.ov:not(#top) > .chap-head + *{margin-top:0}
   main > section.ov:not(#top) .chap-head .clede{max-width:62ch}
   #loop .cap3d{height:min(calc(100svh - 360px),680px)}
-  #system.rh-3d .grow .frame{height:min(calc(100svh - 290px),680px)}
-  #system:not(.rh-3d) .grow .frame{height:min(calc(100svh - 480px),600px)}
-  #system:not(.rh-3d) .stats.spec{margin-top:10px}
+  #system .grow .frame{height:clamp(320px,calc(100svh - 290px),680px)}
   #accuracy .ax-fig img{max-height:calc(100svh - 380px)}
   #r2s .r2x-stage{max-height:calc(100svh - 470px)}
   #insights .ins-grid .wtile.w .wtile-img{max-height:calc(100svh - 520px)}
@@ -2313,18 +2307,13 @@ html,body,main{overflow-x:clip}
 .report .rf{margin:30px 0 34px}
 .report .rf figcaption{margin-top:16px}
 .report .rf p,.rf p{margin:0;text-align:left;hyphens:manual}
-.rf .rf-ic,.rf .rf-p svg{fill:none;stroke:var(--rf-ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
-.rf .c{fill:var(--rf-or);stroke:none}
-.rf .q{stroke:var(--rf-or);stroke-dasharray:2 2.4}
-.rf .d{stroke:var(--rf-faint);stroke-dasharray:2 3}
 .rf.rv > *{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease,ease),transform .6s var(--ease,ease)}
 .rf.rv.in > *{opacity:1;transform:none}
-.rf .rf-four-g > li,.rf .rf-mx-r,.rf .rf-n,.rf .rf-hub,.rf .rf-p{opacity:0;transform:translateY(8px);transition:opacity .5s ease calc(var(--i,0)*90ms + 120ms),transform .5s ease calc(var(--i,0)*90ms + 120ms)}
-.rf.in .rf-four-g > li,.rf.in .rf-mx-r,.rf.in .rf-n,.rf.in .rf-hub,.rf.in .rf-p{opacity:1;transform:none}
+.rf .rf-four-g > li,.rf .rf-mx-r,.rf .rf-p{opacity:0;transform:translateY(8px);transition:opacity .5s ease calc(var(--i,0)*90ms + 120ms),transform .5s ease calc(var(--i,0)*90ms + 120ms)}
+.rf.in .rf-four-g > li,.rf.in .rf-mx-r,.rf.in .rf-p{opacity:1;transform:none}
 /* 3.1 */
-.rf-four-g{list-style:none;margin:0;padding:0!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rf-four-g{list-style:none;margin:0;padding:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .report .rf-four-g li{margin:0;padding:18px 16px 16px;background:var(--rf-card);border:1px solid var(--rf-line);border-radius:14px;display:flex;flex-direction:column;gap:6px}
-.rf-four-g .rf-ic{width:64px;height:46px;margin-bottom:8px}
 .rf-four-g b{font:600 14px/1.25 var(--sans);color:var(--rf-ink)}
 .rf-four-g p{font:400 12.5px/1.45 var(--sans);color:var(--rf-sub);flex:1}
 .rf-gap{margin-top:8px;padding-top:8px;border-top:1px solid var(--rf-line);font:500 11.5px/1.35 var(--sans);color:var(--rf-or)}
@@ -2339,16 +2328,6 @@ html,body,main{overflow-x:clip}
 .rf-tr-g{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);align-items:stretch;gap:6px}
 .rf-p{padding:14px 14px 16px;background:var(--rf-card);border:1px solid var(--rf-line);border-radius:14px}
 .rf-p.rf-mid{border-color:rgba(255,106,43,.45);background:rgba(255,106,43,.06)}
-.rf-p svg{width:100%;height:auto;display:block;margin-bottom:10px}
-.rf-p .ob{stroke:var(--rf-faint)}
-.rf-p .ob.dsh{stroke-dasharray:3 3}
-.rf-p .ch{stroke:var(--rf-ink);stroke-width:1.3}
-.rf-p .j{fill:#0a0a0b;stroke:var(--rf-ink)}
-.rf-p .ct path{stroke:var(--rf-or);stroke-width:1.6}
-.rf-p .ct circle{fill:var(--rf-or);stroke:none;transform-box:fill-box;transform-origin:center;animation:rfPulse 2.4s ease-in-out infinite}
-.rf-p .ct circle + circle{animation-delay:.6s}
-.rf-p text{font:500 10px var(--mono,ui-monospace,Consolas,monospace);fill:var(--rf-or);stroke:none}
-@keyframes rfPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
 .rf-p b{display:block;font:600 14px/1.25 var(--sans);color:var(--rf-ink)}
 .rf-p.rf-mid b{color:var(--rf-or)}
 .rf-p p{font:400 12.5px/1.45 var(--sans);color:var(--rf-sub);margin-top:4px}
@@ -2370,41 +2349,23 @@ html,body,main{overflow-x:clip}
 .rf .lv2 i{border-color:var(--rf-or);background:var(--rf-or)}
 .rf-key{display:flex;gap:18px;margin-top:10px!important;font:400 11.5px/1 var(--sans);color:var(--rf-faint)}
 .rf-key span{display:inline-flex;gap:6px;align-items:center}.rf-key i{margin-top:0}
-/* 4.1 */
-.rf-sys-g{display:grid;grid-template-columns:minmax(0,1.3fr) 34px minmax(0,1fr) 34px minmax(0,1fr);min-height:330px}
-.rf-col{display:grid;gap:10px}
-.rf-src{grid-template-rows:repeat(3,1fr)}.rf-out{grid-template-rows:1fr 1fr;padding:22px 0}
-.rf-mid{align-content:center}
-.rf-n,.rf-hub{padding:12px 14px;background:var(--rf-card);border:1px solid var(--rf-line);border-radius:12px;display:flex;flex-direction:column;justify-content:center;gap:3px}
-.rf-n b,.rf-hub b{font:600 13.5px/1.25 var(--sans);color:var(--rf-ink);margin-bottom:2px}
-.rf-n p,.rf-hub p{font:400 12px/1.4 var(--sans);color:var(--rf-sub)}
-.rf-n p.ct{color:var(--rf-or)}
-.rf-hub{padding:18px 16px;min-height:150px;border-color:rgba(255,106,43,.5);background:rgba(255,106,43,.07)}
-.rf-hub b{color:var(--rf-or);font-size:15px}
-.rf-hub span{font:400 11.5px/1.3 var(--sans);color:var(--rf-faint);margin-bottom:8px}
-.rf-wire{width:100%;height:100%;fill:none;stroke:var(--rf-faint);stroke-width:1;overflow:visible}
-.rf-wire path{vector-effect:non-scaling-stroke;stroke-dasharray:3 5;animation:rfFlow 1.1s linear infinite}
-@keyframes rfFlow{to{stroke-dashoffset:-8}}
 @media (max-width:640px){
-  .rf-four-g{grid-template-columns:1fr 1fr}
   .rf-us{grid-template-columns:1fr;gap:14px}.rf-us dd{font-size:22px}
   .rf-tr-g{grid-template-columns:1fr;gap:10px}.rf-ar{display:none}
   .rf-mx-h{display:none}.rf-mx-r{grid-template-columns:1fr;gap:8px}
-  .rf-sys-g{grid-template-columns:1fr;gap:10px;min-height:0}.rf-wire{display:none}.rf-out{padding:0}.rf-hub{min-height:0}
 }
-@media (max-width:0px){.rf *{animation:none!important;transition:none!important}.rf.rv > *,.rf .rf-four-g > li,.rf .rf-mx-r,.rf .rf-n,.rf .rf-hub,.rf .rf-p{opacity:1;transform:none}}
+@media (max-width:0px){.rf *{animation:none!important;transition:none!important}.rf.rv > *,.rf .rf-four-g > li,.rf .rf-mx-r,.rf .rf-p{opacity:1;transform:none}}
 /* dark:end */
 
-
-.rf-3d{position:relative;width:100%;aspect-ratio:1/1;margin:-6px 0 6px}
+/* Use the same geometry for the rendered still and its live canvas. */
+.rf-preview{position:relative;display:block;overflow:hidden}
+.rf-preview img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.rf.t3d .rf-preview,.rf:not(.t3d) :is(.rf-3d,.rf-3d-sys){display:none}
+.rf-p .rf-preview,.rf-3d{position:relative;width:100%;aspect-ratio:1/1;margin:-6px 0 6px}
 .rf-3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(#000 72%,transparent 97%);mask-image:linear-gradient(#000 72%,transparent 97%)}
-.rf-tr.t3d .rf-p svg{display:none}
 .rf-lab{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;padding:2px 5px;border-radius:4px;background:rgba(10,10,11,.78);font:500 11px/1 var(--mono,ui-monospace,Consolas,monospace);color:#ff6a2b;pointer-events:none}
 .rf-lab sub{font-size:.75em}
-
-.rf-four.t3d .rf-ic{display:none}
-.rf-four.t3d .rf-four-g{grid-template-columns:1fr 1fr}
-.rf-four-g .rf-3d-four{aspect-ratio:16/9;margin:-6px -4px 8px;width:auto;border-radius:10px;overflow:hidden;background:#0d0d0d}
+.rf-four-g .rf-preview,.rf-four-g .rf-3d-four{aspect-ratio:16/9;margin:-6px -4px 8px;width:auto;border-radius:10px;overflow:hidden;background:#0d0d0d}
 .rf-four-g .rf-3d-four canvas{-webkit-mask-image:none;mask-image:none}
 .rf-3d-four.vf i{position:absolute;width:16px;height:16px;border:0 solid rgba(245,245,247,.75)}
 .rf-3d-four.vf .tl{left:6%;top:9%;border-left-width:1.5px;border-top-width:1.5px}
@@ -2418,7 +2379,7 @@ html,body,main{overflow-x:clip}
 .rf-3d-four.sim .sim-side span{font:500 9.5px/1.2 var(--mono,ui-monospace,Consolas,monospace);color:#f6f6f6}
 .rf-3d-four.sim .sim-side b{display:block;height:3px;margin-bottom:4px;border-radius:2px;background:linear-gradient(90deg,#0c0c0c calc(var(--v)*100%),rgba(255,255,255,.14) 0)}
 .rf-3d-four.sim .sim-thumb{position:absolute;right:8px;bottom:8px;width:26%;aspect-ratio:4/3;border-radius:6px;border:1px solid rgba(245,245,247,.35)}
-@media (max-width:734px){.rf-four.t3d .rf-four-g{grid-template-columns:1fr}}
+@media (max-width:734px){.rf-four .rf-four-g{grid-template-columns:1fr}}
 
 
 .rss-f7 .eff{display:grid;gap:10px;margin-top:8px}
@@ -2457,15 +2418,14 @@ html,body,main{overflow-x:clip}
 @media (max-width:734px){ .rss-f1-bench{grid-template-columns:minmax(0,1fr)} .rss-radar-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px} .rss-radar-leg li{white-space:nowrap} }
 
 /* dark:keep */
-
-.rf-3d-sys{position:relative;width:100%;aspect-ratio:16/10;margin:2px 0 12px;cursor:grab}
+.rf-sys-g,.rf-3d-sys{position:relative;width:100%;aspect-ratio:16/10;margin:2px 0 12px}
+.rf-3d-sys{cursor:grab}
 .rf-3d-sys:active{cursor:grabbing}
 .rf-3d-sys canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .rf-3d-sys .ov2{pointer-events:none}
 .rf-3d-sys .rf-hint{position:absolute;left:8px;bottom:6px;font:400 12px/1 var(--sm-text,Inter,system-ui,sans-serif);color:#8e8e93;pointer-events:none;transition:opacity .4s}
 .rf-3d-sys .rf-hint.off{opacity:0}
-.rf-sys.t3d .rf-sys-g{display:none}
-@media (max-width:734px){.rf-3d-sys{aspect-ratio:4/5}}
+@media (max-width:734px){.rf-sys-g,.rf-3d-sys{aspect-ratio:4/5}}
 
 
 .report figure.ov.in-report{padding:0!important;margin:28px 0!important;min-height:0!important;height:auto!important;background:transparent!important;border:0!important;font-family:var(--sm-text,Inter,system-ui,sans-serif)}
@@ -3048,27 +3008,27 @@ html,body{background:#000}
       </div>
     </div>
     <div class="lab-stage"><div class="cap3d" id="cap3d" role="img" aria-label="A recording of grinding in a mortar, replayed on the RevoHuman glove model. The hardest-pressed site is marked with its time, site, surface normal and normal response.">
-      <img src="assets/media/cap3d_lab.jpg" alt="" loading="lazy"><canvas class="g" aria-hidden="true"></canvas><canvas class="a" aria-hidden="true"></canvas></div>
-      <div class="lab-key"><span>Grinding in a mortar · thumb and index fingertip</span><button type="button" id="cm-play" hidden>Replay</button></div>
+      <img src="assets/media/previews/contact.png" alt="" loading="lazy"><canvas class="g" aria-hidden="true"></canvas><canvas class="a" aria-hidden="true"></canvas></div>
+      <div class="lab-key"><span>Grinding in a mortar · thumb and index fingertip</span><button type="button" id="cm-play" disabled>Replay</button></div>
     </div>
   </div>
   <figcaption><strong>Interactive · Anatomy of a contact.</strong> Real recording of grinding in a mortar replayed on the RevoHuman glove model, stepping through time <em>t</em>, 3D site position <em>p<sub>k</sub></em>, surface normal <em>n<sub>k</sub></em>, and normal response <em>f<sub>k</sub></em>.</figcaption>
 </figure><p><strong>Head-camera frame.</strong> Sites are placed by the forward kinematics of the hand that carries them (Section 4); the same chain works for any articulated hand, human or robot. The map is expressed in the head-camera frame <i>c</i><sub>t</sub>. It therefore needs no object pose, applies to deformable objects too, and is tied to egocentric vision rather than to a hand skeleton: a policy can predict it from head-camera images, and a robot maps <i>c</i><sub>t</sub> into its own base frame through its head kinematics.</p><div class="table-scroll"><table class="notation"><caption>Notation used throughout this report.</caption><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><i>k</i>, <i>N</i></td><td>A tactile sensing site, <i>k</i> = 1, …, <i>N</i>; <i>N</i> = 241 per hand</td></tr><tr><td>(<i>j</i>, <i>i</i>)</td><td>The same site addressed on the glove: the <i>i</i>-th site on finger segment <i>j</i>, 14 segments per hand (Section 4)</td></tr><tr><td><i>t</i></td><td>Time on the acquisition-board clock</td></tr><tr><td><b>p</b><sub>k</sub>, <b>n</b><sub>k</sub></td><td>Site position and unit outward normal; computed in the world frame <i>W</i> (Section 4) and released in the head-camera frame <i>c</i><sub>t</sub></td></tr><tr><td><i>f</i><sub>k</sub></td><td>Normal response in sensor units (Scope, item 3); zero outside <i>S</i>(<i>t</i>)</td></tr><tr><td><i>c</i><sub>t</sub>, <i>W</i>, <i>H</i>, <i>B</i>, <i>L</i><sub>j</sub></td><td>Head-camera frame at time <i>t</i>; world frame of a recording; tracker frame on the back of the hand; hand-base frame of the exoskeleton; local frame of segment <i>j</i></td></tr><tr><td><i>τ</i><sub>c</sub></td><td>Contact threshold, 0.05 N in this report: site <i>k</i> enters <i>S</i>(<i>t</i>) when <i>f</i><sub>k</sub> ≥ <i>τ</i><sub>c</sub></td></tr><tr><td><i>S</i>(<i>t</i>)</td><td>Active contact set at <i>t</i>: the sites with <i>f</i><sub>k</sub> ≥ <i>τ</i><sub>c</sub></td></tr><tr><td><i>M</i>(<i>t</i>)</td><td>Contact map at <i>t</i>: <i>c</i><sub>k</sub>(<i>t</i>) for all <i>N</i> sites</td></tr><tr><td>Display threshold</td><td>Used only to draw figures; not part of the representation</td></tr></tbody></table></div><p class="scope"><strong>Scope.</strong> Three limits apply throughout this report. (1) CoMaR records the normal component of the contact load only; tangential (shear) forces, which produce most of the torque when twisting a cap, are not measured, and the normal map bounds but does not determine the friction at each contact. (2) It describes contact on the hand, not on the object: expressing it in the object’s frame requires the object pose, which is not part of the representation. (3) <i>f</i><sub>k</sub> is reported in sensor units on the device’s nominal scale; per-site force calibration has not been validated.</p><p>Once per-site force calibration is validated (Scope, item 3), the normal force exerted on the object at site <i>k</i> follows as</p><div class="equation" role="math"><b>F</b><sub>k</sub><sup>normal</sup>(<i>t</i>) = <i>f</i><sub>k</sub><sup>N</sup>(<i>t</i>) <b>n</b><sub>k</sub>(<i>t</i>),</div></section><section id="chapter-3" aria-labelledby="heading-3"><h2 id="heading-3"><span class="section-number">03</span>Collecting CoMaR: Four Approaches</h2><p class="chapter-lead">Collecting CoMaR requires keeping every tactile site anchored to a known 3D position as the hand moves. Each existing approach meets only part of this requirement (Figure 3.1).</p><figure class="fx rf rf-four rv" id="fig-four-ways" aria-label="Four existing collection approaches and where each misses verified contact, compared with RevoHuman">
   <ol class="rf-four-g">
     <li style="--i:0">
-      <svg class="rf-ic" viewbox="0 0 72 52" aria-hidden="true"><rect x="22" y="4" width="28" height="12" rx="2"></rect><path d="M36 16v6M24 22h24M24 22v14M48 22v14"></path><circle class="c" cx="27" cy="38" r="2.6"></circle><circle class="c" cx="45" cy="38" r="2.6"></circle><path class="d" d="M8 48h56"></path></svg>
+      <picture class="rf-preview"><img src="assets/media/previews/teleoperation.png" loading="lazy" alt=""></picture>
       <b>Teleoperation</b><p>Touch is tied to one robot hand.</p><span class="rf-gap">Robot time for every demo</span>
     </li>
     <li style="--i:1">
-      <svg class="rf-ic" viewbox="0 0 72 52" aria-hidden="true"><path d="M22 14l14-8 14 8v18l-14 8-14-8z"></path><path d="M22 14l14 8 14-8M36 22v18"></path><circle class="q" cx="42" cy="30" r="5"></circle></svg>
+      <picture class="rf-preview"><img src="assets/media/previews/simulation.png" loading="lazy" alt=""></picture>
       <b>Simulation</b><p>Contact is modeled, not measured.</p><span class="rf-gap">Friction and slip approximated</span>
     </li>
     <li style="--i:2">
-      <svg class="rf-ic" viewbox="0 0 72 52" aria-hidden="true"><rect x="28" y="2" width="16" height="8" rx="1.5"></rect><path class="d" d="M30 10L12 46M42 10l18 36"></path><ellipse cx="36" cy="34" rx="13" ry="8"></ellipse><circle class="q" cx="36" cy="44" r="3.5"></circle></svg>
+      <picture class="rf-preview"><img src="assets/media/previews/egocentric.png" loading="lazy" alt=""></picture>
       <b>Egocentric video</b><p>Fingers hide the contact.</p><span class="rf-gap">Contact guessed, no force</span>
     </li>
     <li style="--i:3">
-      <svg class="rf-ic" viewbox="0 0 72 52" aria-hidden="true"><path d="M8 40c10-2 18-10 26-20s18-14 28-12"></path><circle class="q" cx="30" cy="25" r="3"></circle><circle class="q" cx="44" cy="15" r="3"></circle><circle class="c" cx="33" cy="30" r="2.4"></circle><circle class="c" cx="48" cy="20" r="2.4"></circle></svg>
+      <picture class="rf-preview"><img src="assets/media/previews/gloves.png" loading="lazy" alt=""></picture>
       <b>Prior gloves and UMI</b><p>No touch, or touch without a verified 3D position.</p><span class="rf-gap">Site position unverified</span>
     </li>
   </ol>
@@ -3085,17 +3045,19 @@ html,body{background:#000}
   <figcaption><strong>Table 3.1 · How each approach records touch and locates it.</strong> Qualitative; per-system specifications and collection volumes are not compared.</figcaption>
 </figure><p><strong>RevoHuman</strong> fixes each tactile ring to a measured lateral exoskeleton, preserving human hand kinematics while keeping every site on a calibrated kinematic chain (site-level contact identification remains to be validated separately).</p><p><strong>Transferring demonstrations between hands.</strong> Kinematic retargeting (DexPilot [14], AnyTeleop [24], GeoRT [25]) copies angles or keypoints without contact physics. Physics-based methods [15, 16, 17, 26, 27] and grasp datasets [28, 29, 30] infer contact from meshes rather than measure it. Contact-centric approaches map annotated regions [31], anchor retargeting in simulation [32], align latent tactile spaces (TouchBridge [33], TactAlign [34], UniTacHand [35]), or analyze wearable contact shifts and real-to-sim touch [36, 37, 11]. None provides a spatially calibrated, full-finger contact record measured directly on the human hand (Figure 3.2).</p><figure class="fx rf rf-tr rv" id="fig-transfer" aria-label="One contact map shared by a human hand and a robot hand with different joints and link lengths">
   <div class="rf-tr-g">
-    <div class="rf-p" style="--i:0"><svg viewbox="0 0 212 132" aria-hidden="true"><rect class="ob" x="84" y="40" width="44" height="64" rx="7"></rect><polyline class="ch" points="22,122 42,98 64,80 84,74"></polyline><polyline class="ch" points="128,62 148,50 166,70 180,108"></polyline><circle class="j" cx="22" cy="122" r="3.4"></circle><circle class="j" cx="42" cy="98" r="3.4"></circle><circle class="j" cx="64" cy="80" r="3.4"></circle><circle class="j" cx="148" cy="50" r="3.4"></circle><circle class="j" cx="166" cy="70" r="3.4"></circle><circle class="j" cx="180" cy="108" r="3.4"></circle><g class="ct"><path d="M70 74h11"></path><path d="M142 62h-11"></path><circle cx="84" cy="74" r="4"></circle><circle cx="128" cy="62" r="4"></circle></g></svg><b>Human hand</b><p>Own joint angles <i>q</i><sub>H</sub> and link lengths</p></div>
+    <div class="rf-p" style="--i:0"><picture class="rf-preview"><img src="assets/media/previews/human.png" loading="lazy" alt=""></picture><b>Human hand</b><p>Own joint angles <i>q</i><sub>H</sub> and link lengths</p></div>
     <span class="rf-ar" aria-hidden="true"></span>
-    <div class="rf-p rf-mid" style="--i:1"><svg viewbox="0 0 212 132" aria-hidden="true"><rect class="ob dsh" x="84" y="40" width="44" height="64" rx="7"></rect><g class="ct"><path d="M70 74h11"></path><path d="M142 62h-11"></path><circle cx="84" cy="74" r="4"></circle><circle cx="128" cy="62" r="4"></circle></g><text x="66" y="92" text-anchor="end">p₁ n₁ f₁</text><text x="146" y="50">p₂ n₂ f₂</text></svg><b>CoMaR <i>M</i>(<i>t</i>)</b><p>Same contacts (<i>p</i>, <i>n</i>, <i>f</i>) in the head-camera frame</p></div>
+    <div class="rf-p rf-mid" style="--i:1"><picture class="rf-preview"><img src="assets/media/previews/contact-map.png" loading="lazy" alt=""></picture><b>CoMaR <i>M</i>(<i>t</i>)</b><p>Same contacts (<i>p</i>, <i>n</i>, <i>f</i>) in the head-camera frame</p></div>
     <span class="rf-ar" aria-hidden="true"></span>
-    <div class="rf-p" style="--i:2"><svg viewbox="0 0 212 132" aria-hidden="true"><rect class="ob" x="84" y="40" width="44" height="64" rx="7"></rect><polyline class="ch" points="16,112 50,106 58,76 84,74"></polyline><polyline class="ch" points="128,62 160,60 168,90 192,100"></polyline><rect class="j" x="12.6" y="108.6" width="6.8" height="6.8"></rect><rect class="j" x="46.6" y="102.6" width="6.8" height="6.8"></rect><rect class="j" x="54.6" y="72.6" width="6.8" height="6.8"></rect><rect class="j" x="156.6" y="56.6" width="6.8" height="6.8"></rect><rect class="j" x="164.6" y="86.6" width="6.8" height="6.8"></rect><rect class="j" x="188.6" y="96.6" width="6.8" height="6.8"></rect><g class="ct"><path d="M70 74h11"></path><path d="M142 62h-11"></path><circle cx="84" cy="74" r="4"></circle><circle cx="128" cy="62" r="4"></circle></g></svg><b>Robot hand</b><p>Own posture <i>q</i><sub>R</sub>, same contacts</p></div>
+    <div class="rf-p" style="--i:2"><picture class="rf-preview"><img src="assets/media/previews/robot.png" loading="lazy" alt=""></picture><b>Robot hand</b><p>Own posture <i>q</i><sub>R</sub>, same contacts</p></div>
   </div>
   <p class="rf-note">Transfer to robot hands is not yet tested (Chapter 7).</p>
   <figcaption><strong>Figure 3.2 · One contact map, three hands.</strong> Joint angles <b>q</b><sub>H</sub> do not carry over when link lengths or DoF differ; the contacts (<b>p</b><sub>k</sub>, <b>n</b><sub>k</sub>, <i>f</i><sub>k</sub>) do, and each hand reaches them with its own posture <b>q</b><sub>R</sub>. Illustrative.</figcaption>
 </figure></section><section id="chapter-4" aria-labelledby="heading-4"><h2 id="heading-4"><span class="section-number">04</span>Designing RevoHuman</h2><p class="chapter-lead">RevoHuman must record CoMaR while preserving as much human dexterity as possible.</p><p>Early prototypes used rigid tactile modules. Their bulk made it difficult to pick up a phone from a table. This trade-off shaped two design goals:</p><figure class="rf ov sysx in-report" id="system" aria-label="RevoHuman glove structure and specifications">
   <div class="grow" id="rh-grow">
-    <div class="frame"><img src="assets/media/glove_mg.jpg?v=1215" alt="The RevoHuman exoskeleton: trackers, joint encoders, exoskeleton, tactile finger rings and wrist camera" loading="lazy"><canvas class="mg-gl" aria-hidden="true"></canvas><canvas class="mg-2d" aria-hidden="true"></canvas></div>
+    <div class="frame"><picture>
+      <source media="(min-width:768px)" srcset="assets/media/previews/glove.png">
+      <img src="assets/media/glove_mg.jpg?v=1215" alt="The RevoHuman exoskeleton: trackers, joint encoders, exoskeleton, tactile finger rings and wrist camera" loading="lazy"></source></picture><canvas class="mg-gl" aria-hidden="true"></canvas><canvas class="mg-2d" aria-hidden="true"></canvas></div>
     <dl class="stats spec">
       <div><dt>Joint angles<small>Magnetic encoders, ±0.5°</small></dt><dd><b>200</b> Hz</dd></div>
       <div><dt>Tactile rings<small>Compliant, ≈215 Hz</small></dt><dd><b>14</b> per hand</dd></div>
@@ -3113,20 +3075,10 @@ html,body{background:#000}
 <span class="matrix"><span><sup>L<sub>j</sub></sup><b>p</b><sub>j,i</sub></span><span>1</span></span></div>
 <details class="full"><summary>Read the transform chain in full</summary><p>Read from right to left, <sup>B</sup><b>T</b><sub>L<sub>j</sub></sub> maps the site from the segment frame into the hand-base frame <i>B</i> using the joint angles along the chain that carries segment <i>j</i>, taken from <b>q</b>(<i>t</i>). The calibrated mounting transform <sup>H</sup><b>T</b><sub>B</sub> then maps it into the tracker frame <i>H</i>, and the measured tracker pose <sup>W</sup><b>T</b><sub>H</sub>(<i>t</i>) places it in the world frame.</p>
 <p><strong>All sites on segment <i>j</i> share this transform.</strong> Their distinct local positions determine where each tactile reading falls in space, and the rotation part expresses each site’s surface normal in the world frame. The chain is an approximation: the TPU ring and soft tissue let a site move under load, and the exoskeleton’s joint axes only approximate the anatomical ones (Section 5, wearer fit).</p></details><p>Kinematically, RevoHuman resembles a dexterous robot hand driven by the wearer: a 21-joint measured chain with <strong>241 tactile sites</strong> on wrap-around rings that cover the palmar and lateral surfaces of all 14 finger segments; the palm is not covered. Unlike a robot hand, it contacts objects through compliant soft tissue and does not measure joint torques.</p><h3>Preserving natural manipulation</h3><p>Keeping the lateral exoskeleton <strong>≈5 mm</strong> thick leaves the main grasping surfaces unobstructed, while tuned TPU ring hardness balances geometric stability against natural finger compliance. Task success and attempt time stay close to bare-hand collection (Section 6).</p><h3>Modular cameras and tracking</h3><p>Each wrist camera is rigidly mounted to the glove structure through a detachable module. Interchangeable mounts support different camera models and viewing angles, allowing the capture configuration to accommodate the visual requirements of different robot designs. Each configuration requires its own calibrated mounting transform.</p><p>Detachable spatial trackers mount to the back of each glove and the head unit, which also locates the head stereo camera via its assembly transform. An outside-in 6-DoF tracker (HV) is the default over an inside-out controller (MQ3) and an optical tracking ring after motion-capture benchmarking (Section 5), where orientation accuracy is critical because the wrist-to-fingertip lever arm magnifies angular error; a more compact tracker assembly is planned next.</p><h3>A portable capture system</h3><figure class="fx rf rf-sys rv" id="fig-system" aria-label="Capture system: gloves, head unit and trackers feed one waist-pack computer on one clock, which stores MCAP locally and uploads to the cloud">
-  <div class="rf-sys-g">
-    <div class="rf-col rf-src">
-      <div class="rf-n" style="--i:0"><b>Gloves × 2</b><p>21 joints per hand · 200 Hz</p><p class="ct">241 tactile sites per hand · ≈215 Hz</p><p>2 wrist cameras · 30 fps</p></div>
-      <div class="rf-n" style="--i:1"><b>Head unit</b><p>Stereo 1920×1200 · 30 fps</p><p>Defines camera frame c<sub>t</sub></p></div>
-      <div class="rf-n" style="--i:2"><b>Trackers × 3</b><p>Head and both wrists · 125 Hz</p><p>2.9 / 3.2 mm RMSE vs. mocap</p></div>
-    </div>
-    <svg class="rf-wire" viewbox="0 0 40 300" preserveaspectratio="none" aria-hidden="true"><path d="M0 50C20 50 20 125 40 125"></path><path d="M0 150H40"></path><path d="M0 250C20 250 20 175 40 175"></path></svg>
-    <div class="rf-col rf-mid"><div class="rf-hub" style="--i:3"><b>Waist-pack computer</b><span>500 g · Linux</span><p>One board clock for every stream</p><p>Sub-millisecond clock mapping</p></div></div>
-    <svg class="rf-wire" viewbox="0 0 40 300" preserveaspectratio="none" aria-hidden="true"><path d="M0 135C20 135 20 75 40 75"></path><path d="M0 165C20 165 20 225 40 225"></path></svg>
-    <div class="rf-col rf-out">
-      <div class="rf-n" style="--i:4"><b>Local MCAP</b><p>Raw streams + CoMaR maps</p><p>Direct export</p></div>
-      <div class="rf-n" style="--i:5"><b>Cloud upload</b><p>Merged with stereo video</p></div>
-    </div>
-  </div>
+  <picture class="rf-sys-g rf-preview">
+    <source media="(max-width:734px)" srcset="assets/media/previews/capture-mobile.png">
+    <img src="assets/media/previews/capture.png" loading="lazy" alt="RevoHuman gloves, head unit, trackers, waist pack and base station">
+  </source></picture>
   <figcaption><strong>Figure 4.1 · Capture system.</strong> Every stream maps onto one board clock in the 500 g waist pack; MCAP files export directly or upload to the cloud. Rates in Table 4.1.</figcaption>
 </figure><p>A head-mounted global-shutter stereo camera records the bimanual workspace and defines the head-camera frame <i>c</i><sub>t</sub> (Table 4.1). The gloves, wrist cameras and trackers connect by wire to a Linux-based controller in a waist pack, which maps every stream onto one board clock (Section 5). Egocentric video is cached on the head unit and merged into the recording at export.</p><p>The system ships in three additive configurations sharing the same 178.3 × 145.8 × 117 mm glove form factor: <strong>P1</strong> (position exoskeleton glove, 160.85 g, 5 V wired USB), <strong>PTV1</strong> (adding tactile rings and wrist cameras, 288.10 g), and <strong>PTVE1</strong> (adding the 350 g stereo Ego head unit with a 5,500 mAh battery, tracking base station, and 500 g waist-pack capture IPC with a replaceable power bank). Recordings are stored locally on the IPC as MCAP files [4] and exported directly; they can also be uploaded to the cloud.</p><div class="table-scroll" tabindex="0"><table><caption><strong>Table 4.1 · Data streams and hardware.</strong> Per hand unless stated.</caption><thead><tr><th scope="col">Stream</th><th scope="col">Configuration</th><th scope="col">Rate</th><th scope="col">Role in CoMaR</th></tr></thead><tbody><tr><th scope="row">Joint angles</th><td>21 magnetic encoders on the lateral exoskeleton (±0.5° rated; one tested joint: 0.0383° static RMSE, Section 5)</td><td>200 Hz</td><td>Joint angles <b>q</b>(<i>t</i>) of the kinematic chain</td></tr><tr><th scope="row">Touch</th><td>241 sites on 14 finger rings; nominal range 0 to 20 N, resolution 0.01 N</td><td>About 215 Hz</td><td><i>f</i><sub>k</sub>(<i>t</i>), palmar and lateral surfaces</td></tr><tr><th scope="row">Trackers</th><td>Three outside-in 6-DoF trackers (HV): head and both wrists</td><td>125 Hz</td><td><sup>W</sup><b>T</b><sub>H</sub>(<i>t</i>); locates the head camera</td></tr><tr><th scope="row">Head camera</th><td>Stereo, 1920 × 1200 per eye, global shutter, 190° × 120° field of view</td><td>30 fps</td><td>Defines <i>c</i><sub>t</sub>; input for a policy</td></tr><tr><th scope="row">Wrist cameras</th><td>Two RGB cameras, 640 × 480 (VGA), D 172° (H 136°, V 108°) FOV, electronic rolling shutter</td><td>30 fps</td><td>Close-up check of contact</td></tr></tbody></table></div></section><section id="chapter-5" aria-labelledby="heading-5"><h2 id="heading-5"><span class="section-number">05</span>Evaluating the Measurement Chain</h2>
 <p data-v="5">We evaluate the five links of RevoHuman’s measurement chain below: four independently, and wearer fit together with the geometric links in Section 6’s end-to-end contact-accuracy test.</p>
@@ -4636,11 +4588,17 @@ if (box) {
 const cap = document.getElementById('cap3d');
 if (cap) {
   const boot = async () => {
-    const { canRun3D } = await import('./assets/three/stage.js');
-
-    const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
-    if (!(canRun3D() || (innerWidth < 768 && gl)) || new URLSearchParams(location.search).get('3d') === '0') return;
-    try { await capScene(cap); } catch (e) { console.error('CoMaR cap scene failed', e); cap.classList.remove('on'); }
+    if (new URLSearchParams(location.search).get('3d') === '0') return;
+    try {
+      const { canRun3D } = await import('./assets/three/stage.js');
+      if (innerWidth < 768) {
+        const probe = document.createElement('canvas');
+        const gl = probe.getContext('webgl2') || probe.getContext('webgl');
+        if (!gl) return;
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+      } else if (!canRun3D()) return;
+      await capScene(cap);
+    } catch (e) { console.warn('Keeping the contact preview', e); cap.classList.remove('on'); }
   };
   if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); boot(); } }, { rootMargin: '800px 0px' }).observe(cap);
   else boot();
@@ -4769,7 +4727,7 @@ async function capScene(box) {
   setPhase(0);
   const start = () => { seqStart = performance.now(); live = 0; setPhase(0); };
   const replay = document.getElementById('cm-play');
-  replay.hidden = false; replay.textContent = 'Replay';
+  replay.disabled = false;
   replay.addEventListener('click', start);
   if (q.get('capq') == null) new IntersectionObserver((es, o) => { if (es.some(e => e.intersectionRatio >= 0.5)) { o.disconnect(); start(); } }, { threshold: [0, 0.5] }).observe(box);
 
@@ -4861,9 +4819,11 @@ async function capScene(box) {
 const grow = document.getElementById('rh-grow');
 if (grow) {
   const boot = async () => {
-    const { canRun3D } = await import('./assets/three/stage.js');
-    if (!canRun3D() || new URLSearchParams(location.search).get('3d') === '0') return;
-    try { await mgGlove(grow); } catch (e) { console.error('MG glove failed', e); grow.classList.remove('mg-on'); }
+    if (innerWidth < 768 || new URLSearchParams(location.search).get('3d') === '0') return;
+    try {
+      const { canRun3D } = await import('./assets/three/stage.js');
+      if (canRun3D()) await mgGlove(grow);
+    } catch (e) { console.warn('Keeping the glove preview', e); grow.classList.remove('mg-on'); }
   };
   if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); boot(); } }, { rootMargin: '600px 0px' }).observe(grow);
   else boot();
@@ -4966,7 +4926,6 @@ async function mgGlove(grow) {
   frame.addEventListener('dblclick', () => { tgY = tgP = 0; });
   const io = new IntersectionObserver(es => { if (tStart < 0 && es.some(e => e.intersectionRatio > 0.35)) tStart = -2; }, { threshold: [0, 0.35, 0.6] });
   io.observe(frame);
-  grow.classList.add('mg-on'); document.getElementById('system')?.classList.add('rh-3d');
 
   const fa = {};   // eased focus alpha per key
   function draw(t) {
@@ -4980,6 +4939,7 @@ async function mgGlove(grow) {
     // pose, assembly, a slow sway (no full orbit: the palm side must stay in view)
     h.setPose(clip.q(peak));
     h.group.visible = tStart >= 0 || !!q.get('mgt');
+    if (h.group.visible && u > 0.1 && !grow.classList.contains('mg-on')) grow.classList.add('mg-on');
     M.assemble(h, u, 0.9, 0.03);
     offY += (tgY - offY) * 0.14; offP += (tgP - offP) * 0.14;
     const yaw = vy + offY + (touched ? 0 : Math.sin(t * 0.32) * 0.12), pit = vp + offP;
