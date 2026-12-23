@@ -3125,8 +3125,30 @@ html,body{background:#000}
   <div role="listitem" class="done" style="--i:4"><i aria-hidden="true"></i><b>Timestamps</b><span>Clock mapping sub-ms; head tracker end-to-end P95 9.16 ms</span></div>
 </div><h3>Joint-angle accuracy</h3>
 <p>One exoskeleton joint was coupled to a reference encoder with 0.011° resolution and stepped from 0° to 90° in 10° increments, in both directions, for three cycles, giving 54 still windows. Both angles were zeroed at full extension, and each window was scored by its mean signed error against the reference.</p>
-<figure class="fx rss-fig rss-f2ef rv" id="fig-encoder" aria-label="Joint encoder accuracy: fixture photo, 54-window offline dual-table replay scatter plot, and error summary table">
-  <div class="rss-phd"><span class="rss-tag">FIG 5.1</span><b>Joint Encoder Accuracy</b><em>finger kinematics <sup>B</sup>T<sub>L<sub>j</sub></sub>(q) vs. 0.011° reference encoder · after offline dual-table replay</em></div>
+<figure class="fx rss-fig rss-f2ef lab-figure br-figure rv" id="fig-encoder" aria-label="Joint-angle error after offline compensation">
+  <div class="rss-phd br-heading"><span>FIG 5.1</span><b>Joint encoder accuracy</b><em>54 still windows · 0.011° reference</em></div>
+  <div class="br-interactive" hidden>
+    <div class="lab-split">
+      <div class="lab-object">
+        <div class="br-stage">
+        <img class="br-poster" src="assets/bench/joint.webp" loading="lazy" alt="Exoskeleton finger linkage coupled to a reference encoder">
+        <canvas hidden tabindex="0" role="img" aria-label="Exoskeleton finger linkage coupled to a reference encoder. Drag or use the arrow keys to rotate. Home resets the view."></canvas>
+        <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"></path></svg></button>
+      </div>
+        <label class="lab-slide">Target angle <input type="range" min="0" max="80" step="10" value="20"><output>20°</output></label>
+      </div>
+      <div class="lab-panel">
+        <div class="br-options" data-choice="direction" role="group" aria-label="Joint direction"><button type="button" aria-pressed="false">Flexion</button><button type="button" aria-pressed="true">Extension</button></div>
+        <div class="lab-summary" aria-live="polite"><span>Static RMSE</span><strong></strong></div>
+        <div class="lab-chart-title">Replay error (°)</div>
+        <svg class="lab-plot" role="img" viewBox="0 0 324 155" aria-label="Replay errors by reference angle"></svg>
+        <div class="lab-x">Reference angle (°)</div>
+        <div class="lab-cycles" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="br-foot"><span class="br-hint">Loading 3D view…</span><button class="br-more" type="button" aria-expanded="false" aria-controls="fig-encoder-results">Setup photos &amp; measurements</button></div>
+  </div>
+  <div class="br-results" id="fig-encoder-results">
   <div class="rss-f2ef-grid">
     <div class="rss-f2ef-photo">
       <span class="rss-badge">a</span>
@@ -3162,7 +3184,9 @@ html,body{background:#000}
       <p class="rss-subnote">Rated specification: ±0.5°. Dashed circle marks max |E| (0.1645° at 20° extension).</p>
     </div>
   </div>
-  <figcaption><strong>Figure 5.1 · Joint-angle accuracy.</strong> (a) One exoskeleton joint coupled to a 0.011° reference encoder. (b) Error over 54 still windows, 0°–90°, three cycles. (c) Static RMSE 0.0383° (0.0169° flexion, 0.0515° extension).</figcaption>
+    <div class="lab-legend"><strong>Figure 5.1 · Joint-angle accuracy.</strong> (a) One exoskeleton joint coupled to a 0.011° reference encoder. (b) Error over 54 still windows, 0°–90°, three cycles. (c) Static RMSE 0.0383° (0.0169° flexion, 0.0515° extension).</div>
+  </div>
+  <figcaption><strong>Figure 5.1 · Joint-angle accuracy.</strong> Across three cycles, the static RMSE is 0.0383° after offline dual-table replay. Select a target to see the three measured errors. The linkage illustrates the target angle.</figcaption>
 </figure><p>After offline dual-table replay, static RMSE over the 54 windows is <strong>0.0383°</strong> (0.0169° in flexion, 0.0515° in extension), with a bias of +0.0003°, a largest window error |<i>E</i>| of 0.1645° and a largest repeatability SD of 0.1400° (Appendix A.1). This is a static result for one joint on one unit; the encoder’s rated accuracy is ±0.5°.</p>
 <p>The reference’s traceable calibration and uncertainty were not verified. The fixture has no independent mechanical zero, so shaft eccentricity and play in the coupling are included in these numbers.</p>
 <p class="appendix-link">Static error by direction: <a href="#appendix-a1">Appendix A.1 →</a></p>
@@ -3175,8 +3199,24 @@ html,body{background:#000}
 
 <h3>Spatial tracking accuracy</h3>
 <p>We evaluated the outside-in tracker (HV), the inside-out controller (MQ3) and an optical tracking ring against a 20-camera motion-capture reference. Each device and the reference body were fixed to opposite ends of a 500 mm bar, and the reference was carried to the device origin through a lever arm calibrated from the data. Recordings covered translation-dominant motion and figure eights with much more rotation.</p>
-<figure class="fx rss-fig rss-f2ad rv" id="tracker-setup" aria-label="Wrist tracker accuracy against 20-camera motion capture: bar test, bar assembly, reference cage, and device-end error comparison">
-  <div class="rss-phd"><span class="rss-tag">FIG 5.2</span><b>Spatial Tracker Accuracy</b><em>wrist pose <sup>W</sup>T<sub>H</sub> measured against 20-camera optical–inertial motion capture</em></div>
+<figure class="fx rss-fig rss-f2ad lab-figure br-figure rv" id="tracker-setup" aria-label="Wrist tracker accuracy against motion capture">
+  <div class="rss-phd br-heading"><span>FIG 5.2</span><b>Spatial tracker accuracy</b><em>500 mm bar · 20-camera reference</em></div>
+  <div class="br-interactive" hidden>
+    <div class="br-filters">
+      <div class="br-options" data-choice="motion" role="group" aria-label="Test motion"><button type="button" aria-pressed="true">Translation</button><button type="button" aria-pressed="false">Figure-8</button></div>
+      <button type="button" class="lab-play" hidden><svg aria-hidden="true" viewBox="0 0 14 14" width="12" height="12" fill="currentColor"><path d="M3 1l10 6-10 6z"/></svg><span>Play motion</span></button>
+    </div>
+    <div class="br-stage">
+        <img class="br-poster" src="assets/bench/bar.webp" loading="lazy" alt="Marker cluster and wrist tracker on opposite ends of the 500 mm bar">
+        <canvas hidden tabindex="0" role="img" aria-label="Marker cluster and wrist tracker on opposite ends of the 500 mm bar. Drag or use the arrow keys to rotate. Home resets the view."></canvas>
+        <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"></path></svg></button>
+      </div>
+    <div class="lab-chart-title lab-comparison"><span>Position RMSE</span><span class="lab-trials"></span></div>
+    <div class="lab-devices" role="group" aria-label="Tracker on the bar"></div>
+    <div class="lab-details" aria-live="polite"></div>
+    <div class="br-foot"><span class="br-hint">Loading 3D view…</span><button class="br-more" type="button" aria-expanded="false" aria-controls="tracker-setup-results">Setup photos &amp; measurements</button></div>
+  </div>
+  <div class="br-results" id="tracker-setup-results">
   <div class="rss-f2ad-photos">
     <div class="rss-f2ad-a">
       <div class="rss-img-lbl"><span class="rss-badge">a</span>Bar test</div>
@@ -3203,15 +3243,35 @@ html,body{background:#000}
       <rect x="2" y="22" width="636" height="44" fill="rgba(255,255,255,0.05)"></rect><circle cx="16" cy="36" r="8" fill="#FF6A2B"></circle><text x="16" y="39.2" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">4</text><text x="30" y="38" font-family="Roboto Flex,Inter,sans-serif" font-size="11.5" font-weight="700" fill="#F5F5F7">HV tracker</text><text x="30" y="52" font-family="JetBrains Mono,monospace" font-size="9.2" fill="#F5F5F7">outside-in</text><text x="218" y="39.4" text-anchor="end" font-family="Inter,sans-serif" font-size="10.2" fill="#F5F5F7">Translation</text><line x1="261.2" y1="36" x2="268.0" y2="36" stroke="#FF6A2B" stroke-width="2.4" stroke-linecap="round"></line><circle cx="264.7" cy="36" r="3.6" fill="#FF6A2B"></circle><polygon points="289.8,32.0 293.8,36 289.8,40.0 285.8,36" fill="#FFFFFF" stroke="#FF6A2B" stroke-width="1.4"></polygon><text x="264.7" y="30.0" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="600" fill="#FF6A2B">2.9</text><text x="628" y="39.4" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.8" font-weight="700" fill="#F5F5F7">0.3°</text><text x="218" y="58.4" text-anchor="end" font-family="Inter,sans-serif" font-size="10.2" fill="#F5F5F7">Figure-8</text><line x1="262.4" y1="55" x2="274.4" y2="55" stroke="#FF6A2B" stroke-width="2.4" stroke-linecap="round"></line><circle cx="268.4" cy="55" r="3.6" fill="#FF6A2B"></circle><polygon points="296.5,51.0 300.5,55 296.5,59.0 292.5,55" fill="#FFFFFF" stroke="#FF6A2B" stroke-width="1.4"></polygon><text x="268.4" y="49.0" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="600" fill="#FF6A2B">3.2</text><text x="628" y="58.4" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.8" font-weight="700" fill="#F5F5F7">1.0°</text><circle cx="16" cy="86" r="8" fill="#3A3A3C"></circle><text x="16" y="89.2" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">5</text><text x="30" y="88" font-family="Roboto Flex,Inter,sans-serif" font-size="11.5" font-weight="700" fill="#F5F5F7">MQ3</text><text x="30" y="102" font-family="JetBrains Mono,monospace" font-size="9.2" fill="#F5F5F7">inside-out</text><text x="218" y="89.4" text-anchor="end" font-family="Inter,sans-serif" font-size="10.2" fill="#F5F5F7">Translation</text><line x1="254.6" y1="86" x2="291.0" y2="86" stroke="#8E8E93" stroke-width="2.4" stroke-linecap="round"></line><circle cx="271.9" cy="86" r="3.6" fill="#F5F5F7"></circle><polygon points="306.4,82.0 310.4,86 306.4,90.0 302.4,86" fill="#FFFFFF" stroke="#8E8E93" stroke-width="1.4"></polygon><text x="271.9" y="80.0" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="600" fill="#F5F5F7">3.5</text><text x="628" y="89.4" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.8" font-weight="500" fill="#F5F5F7">0.2°</text><text x="218" y="108.4" text-anchor="end" font-family="Inter,sans-serif" font-size="10.2" fill="#F5F5F7">Figure-8</text><line x1="272.0" y1="105" x2="346.9" y2="105" stroke="#8E8E93" stroke-width="2.4" stroke-linecap="round"></line><circle cx="315.7" cy="105" r="3.6" fill="#F5F5F7"></circle><polygon points="384.0,101.0 388.0,105 384.0,109.0 380.0,105" fill="#FFFFFF" stroke="#8E8E93" stroke-width="1.4"></polygon><text x="315.7" y="99.0" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="600" fill="#F5F5F7">7.1</text><text x="628" y="108.4" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.8" font-weight="500" fill="#F5F5F7">0.4°</text><circle cx="16" cy="136" r="8" fill="#3A3A3C"></circle><text x="16" y="139.2" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">6</text><text x="30" y="138" font-family="Roboto Flex,Inter,sans-serif" font-size="11.5" font-weight="700" fill="#F5F5F7">Optical ring</text><text x="30" y="152" font-family="JetBrains Mono,monospace" font-size="9.2" fill="#F5F5F7">inside-out</text><text x="218" y="139.4" text-anchor="end" font-family="Inter,sans-serif" font-size="10.2" fill="#F5F5F7">Translation</text><line x1="345.4" y1="136" x2="425.2" y2="136" stroke="#8E8E93" stroke-width="2.4" stroke-linecap="round"></line><circle cx="378.3" cy="136" r="3.6" fill="#F5F5F7"></circle><polygon points="540.1,132.0 544.1,136 540.1,140.0 536.1,136" fill="#FFFFFF" stroke="#8E8E93" stroke-width="1.4"></polygon><text x="378.3" y="130.0" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="600" fill="#F5F5F7">12.4</text><text x="628" y="139.4" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.8" font-weight="500" fill="#F5F5F7">1.9°</text><text x="218" y="158.4" text-anchor="end" font-family="Inter,sans-serif" font-size="10.2" fill="#F5F5F7">Figure-8</text><line x1="339.1" y1="155" x2="430.9" y2="155" stroke="#8E8E93" stroke-width="2.4" stroke-linecap="round"></line><circle cx="394.3" cy="155" r="3.6" fill="#F5F5F7"></circle><polygon points="535.3,151.0 539.3,155 535.3,159.0 531.3,155" fill="#FFFFFF" stroke="#8E8E93" stroke-width="1.4"></polygon><text x="394.3" y="149.0" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="600" fill="#F5F5F7">13.7</text><text x="628" y="158.4" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.8" font-weight="500" fill="#F5F5F7">2.7°</text>
     </svg>
   </div>
-  <figcaption><strong>Figure 5.2 · Tracking accuracy against motion capture.</strong> (a–c) 500 mm bar in a 20-camera volume: <b>1</b> marker cluster, <b>2</b> bar, <b>3</b> adapter, <b>4</b> HV tracker (outside-in), <b>5</b> MQ3 controller (inside-out), <b>6</b> optical ring, <b>7</b> mocap cameras, <b>8</b> cage, <b>9</b> workstation. (d) Position RMSE, trial range, P95 and orientation RMS.</figcaption>
+    <div class="lab-legend"><strong>Figure 5.2 · Tracking accuracy against motion capture.</strong> (a–c) 500 mm bar in a 20-camera volume: <b>1</b> marker cluster, <b>2</b> bar, <b>3</b> adapter, <b>4</b> HV tracker (outside-in), <b>5</b> MQ3 controller (inside-out), <b>6</b> optical ring, <b>7</b> mocap cameras, <b>8</b> cage, <b>9</b> workstation. (d) Position RMSE, trial range, P95 and orientation RMS.</div>
+  </div>
+  <figcaption><strong>Figure 5.2 · Tracking accuracy against motion capture.</strong> Select a device to mount it opposite the marker cluster. The motion is illustrative. The chart shows measured device-end errors across five translation and four figure-eight trials per device.</figcaption>
 </figure><p>Position RMSE was 2.9 mm in translation and 3.2 mm in figure eights for HV, 3.5 and 7.1 mm for MQ3, and 12.4 and 13.7 mm for the ring; orientation RMS was 0.3° and 1.0°, 0.2° and 0.4°, and 1.9° and 2.7° (Figure 5.2). For CoMaR the orientation matters as much as the position: the lever arm from the tracker to the fingertips turns a small angle into millimetres at the tactile sites.</p>
 <p>The tracker maintained millimetre-level position error and orientation error near or below one degree in both motions. The estimates include reference and alignment errors. Fitting each recording’s alignment on the same data may understate the error.</p>
 
 
 <h3>Timestamp alignment</h3>
 <p>Every stream is mapped onto the acquisition board’s clock. A randomly pulsed LED on the board times each camera’s exposure; the cameras then time the trackers by matching tracker rotation to camera rotation solved from a checkerboard. Encoder and tactile timestamps are the actual sampling instants, with their constant delay already removed. We report two errors: the clock-mapping residual, about a linear fit of each stream’s timestamps against sample index, and the end-to-end error, the offset from the true event time after each stream’s constant part is removed.</p>
-<figure class="fx rss-fig rss-f3 rv" id="ts-rss" aria-label="Timestamp synchronization: test setup, worn configuration, end-to-end error in ms, and clock-mapping residuals in microseconds">
-  <div class="rss-phd"><span class="rss-tag">FIG 5.3</span><b>Timestamp Synchronization</b><em>board-clock mapping, LED exposure timing, and checkerboard motion alignment</em></div>
+<figure class="fx rss-fig rss-f3 lab-figure br-figure rv" id="ts-rss" aria-label="End-to-end timing and clock-mapping residuals">
+  <div class="rss-phd br-heading"><span>FIG 5.3</span><b>Timestamp synchronization</b><em>LED exposure · checkerboard motion</em></div>
+  <div class="br-interactive" hidden>
+    <div class="lab-split">
+      <div class="lab-object">
+        <div class="br-stage">
+        <img class="br-poster" src="assets/bench/sync.webp" loading="lazy" alt="Two fitted RevoHuman hands and a head unit facing an LED and a checkerboard">
+        <canvas hidden tabindex="0" role="img" aria-label="Two fitted RevoHuman hands and a head unit facing an LED and a checkerboard. Drag or use the arrow keys to rotate. Home resets the view."></canvas>
+        <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"></path></svg></button>
+      </div>
+        <div class="lab-demo"><button type="button" class="lab-play" hidden><svg aria-hidden="true" viewBox="0 0 14 14" width="12" height="12" fill="currentColor"><path d="M3 1l10 6-10 6z"/></svg><span>Show events</span></button><span class="lab-event"></span></div>
+      </div>
+      <div class="lab-panel">
+        <div class="br-options" data-choice="clock" role="group" aria-label="Timing test"><button type="button" aria-pressed="true">End-to-end</button><button type="button" aria-pressed="false">Clock mapping</button></div>
+        <div class="lab-streams" role="group" aria-label="Measured timing residuals"></div>
+      </div>
+    </div>
+    <div class="br-foot"><span class="br-hint">Loading 3D view…</span><button class="br-more" type="button" aria-expanded="false" aria-controls="ts-rss-results">Setup photos &amp; measurements</button></div>
+  </div>
+  <div class="br-results" id="ts-rss-results">
   <div class="rss-f3-photos">
     <div class="rss-f3-card">
       <div class="rss-img-lbl"><span class="rss-badge">a</span>Test setup</div>
@@ -3258,7 +3318,9 @@ html,body{background:#000}
       </table>
     </div>
   </div>
-  <figcaption><strong>Figure 5.3 · Timestamp synchronization.</strong> (a) Bench: <b>1</b> LED board, <b>2</b> checkerboard, <b>3</b> wrist tracker, <b>4</b> head tracker, <b>5</b> wrist camera, <b>6</b> head camera, <b>7</b> glove controller. (b) Worn. (c) End-to-end residual after removing each stream’s constant offset: P95 bar, maximum whisker. (d) Clock-mapping residual per stream (µs).</figcaption>
+    <div class="lab-legend"><strong>Figure 5.3 · Timestamp synchronization.</strong> (a) Bench: <b>1</b> LED board, <b>2</b> checkerboard, <b>3</b> wrist tracker, <b>4</b> head tracker, <b>5</b> wrist camera, <b>6</b> head camera, <b>7</b> glove controller. (b) Worn. (c) End-to-end residual after removing each stream’s constant offset: P95 bar, maximum whisker. (d) Clock-mapping residual per stream (µs).</div>
+  </div>
+  <figcaption><strong>Figure 5.3 · Timestamp synchronization.</strong> Select a stream to locate its device. End-to-end errors exclude each stream’s constant offset. The LED and moving checkerboard illustrate the camera and tracker tests. Clock mapping is measured separately.</figcaption>
 </figure><p>The clock-mapping residual is sub-millisecond for every stream: at most 202 µs for the encoders, 184 µs for tactile, 97 µs for the trackers and 576 µs for the cameras (right wrist). End to end, the cameras reach a P95 of 0.33 to 1.14 ms (maximum 0.59 to 2.96 ms).</p>
 <p>The trackers are the loose link. End to end, the head tracker reaches a P95 of 9.16 ms (maximum 11.51 ms) and the wrist trackers 3.84 and 5.01 ms (maximum 4.46 and 6.24 ms). This error is not a fixed delay: it comes from the motion-dependent delay of the fused optical–inertial pose, not from the timestamps (Figure 5.3).</p>
 

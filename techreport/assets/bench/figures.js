@@ -1,4 +1,7 @@
-// Both interactive views read the report's original, printable tables.
+import {prepareLab} from './lab.js';
+
+const labs=new WeakMap();
+// Chapter 6 views read the report's original, printable tables.
 const select = (root, selector) => root.querySelector(selector);
 function choices(root, name, onChange) {
   const group = select(root, '[data-choice="' + name + '"]');
@@ -94,7 +97,9 @@ async function mount(fig) {
   const hint = select(fig, '.br-hint');
   const reset = select(fig, '.br-reset');
   const targets = select(fig, '.br-targets');
+  const lab=labs.get(fig);
   function fallback() {
+    lab?.bind(null);
     canvas.hidden = reset.hidden = true;
     if (targets) targets.hidden = true;
     hint.textContent = 'Static view';
@@ -102,7 +107,9 @@ async function mount(fig) {
   if (new URLSearchParams(location.search).get('3d') === '0') return fallback();
   try {
     const { makeView } = await import('./scenes.js');
-    const view = await makeView(canvas, !!targets, fallback);
+    const build = lab && (await import('./lab-scenes.js')).buildLab;
+    const view = await makeView(canvas, !!targets, fallback, lab && (()=>build(fig.id, lab.actions)));
+    lab?.bind(view);
     if (targets) {
       let face = 0, target = 2;
       const points = choices(fig, 'target', i => {
@@ -119,6 +126,7 @@ async function mount(fig) {
     reset.onclick = view.reset;
     canvas.hidden = reset.hidden = false;
     hint.textContent = targets ? 'Drag to rotate' : 'Drag to rotate all three hands';
+    if(lab) hint.textContent=fig.id==='fig-encoder'?'Drag the linkage to bend · Drag around it to rotate':fig.id==='ts-rss'?'Select a device · Drag to rotate':'Drag to rotate · Illustrative motion';
     view.draw();
   } catch (e) {
     console.warn('3D figure unavailable', e);
@@ -130,7 +138,8 @@ for (const fig of document.querySelectorAll('.br-figure')) {
   const results = select(fig, '.br-results');
   const more = select(fig, '.br-more');
   const fill = fig.id === 'fig-utit' ? precision : benchmark;
-  fill(fig, (label, index) => {
+  if(fig.classList.contains('lab-figure')) labs.set(fig,prepareLab(fig,choices));
+  else fill(fig, (label, index) => {
     const item = reading(label, index === 1);
     select(fig, '.br-readings').append(item);
     return item;

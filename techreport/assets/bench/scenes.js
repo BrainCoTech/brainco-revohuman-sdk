@@ -167,7 +167,9 @@ async function precision() {
   return {scene,span:.459,center,elevation:.41,yaw:.39,touch};
 }
 
-// A single WebGL context serves both views. Only draw on interaction or resize.
+export {v, material, glow, orange, rim, black, steel, rubber, dark, add, cylinder, mano};
+
+// A single WebGL context serves every figure. Only draw on interaction or resize.
 let renderer, environment;
 const views = new Set();
 function studio() {
@@ -188,9 +190,9 @@ function studio() {
   });
 }
 
-export async function makeView(canvas,rig,fallback) {
+export async function makeView(canvas,rig,fallback,build) {
   studio();
-  const model=rig ? await precision() : await collection();
+  const model=build ? await build() : rig ? await precision() : await collection();
   const scene = new T.Scene();
   scene.environment=environment;
   scene.environmentIntensity=.43;
@@ -231,17 +233,18 @@ export async function makeView(canvas,rig,fallback) {
     if (canvas.width!==w || canvas.height!==h) {canvas.width=w;canvas.height=h;}
     if (renderer.domElement.width!==w || renderer.domElement.height!==h)
       renderer.setSize(w,h,false);
-    const span=face ? .473 : model.span;
+    const span=model.fit?.(w/h,yaw,pitch) ?? (face ? .473 : model.span);
     camera.right=span/2;camera.left=-camera.right;
     camera.top=span*h/(2*w);camera.bottom=-camera.top;
     camera.updateProjectionMatrix();
-    const az=model.yaw+(rig ? yaw : 0)+(face ? .18 : 0);
+    const az=model.yaw+(rig || build ? yaw : 0)+(face ? .18 : 0);
     const el=model.elevation+pitch;
     const center=model.center;
     camera.position.set(Math.sin(az)*Math.cos(el),-Math.cos(az)*Math.cos(el),Math.sin(el)).add(center);
     camera.lookAt(center);
     model.turn?.(yaw);
     renderer.render(scene,camera);
+    model.camera=camera;
     context.clearRect(0,0,w,h);
     context.drawImage(renderer.domElement,0,0);
   }
@@ -251,20 +254,32 @@ export async function makeView(canvas,rig,fallback) {
   function reset() {yaw=0;pitch=face ? -.22 : 0;draw();}
   function orbit(x,y) {
     yaw+=x;
-    pitch=T.MathUtils.clamp(pitch+y,rig ? -.38 : -.15,rig ? .95 : .33);
+    pitch=T.MathUtils.clamp(pitch+y,build ? -.1-model.elevation : rig ? -.38 : -.15,
+      build ? 1.48-model.elevation : rig ? .95 : .33);
     draw();
   }
   let drag;
+  function pointer(e) {
+    const r=canvas.getBoundingClientRect();
+    return new T.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height);
+  }
   canvas.addEventListener('pointerdown',e=>{
     if (!e.isPrimary || e.button!==0) return;
     canvas.setPointerCapture(e.pointerId);
-    drag={x:e.clientX,y:e.clientY,id:e.pointerId};
+    drag={x:e.clientX,y:e.clientY,id:e.pointerId,distance:0,
+      handle:model.grab?.(pointer(e))};
   });
   canvas.addEventListener('pointermove',e=>{
     if (drag?.id!==e.pointerId) return;
     const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
     drag.x=e.clientX;drag.y=e.clientY;
-    orbit((rig ? -1 : 1)*dx*5.4/stage.clientWidth,e.pointerType==='touch' ? 0 : dy*.006);
+    drag.distance+=Math.abs(dx)+Math.abs(dy);
+    if(drag.handle) return drag.handle(pointer(e));
+    orbit((rig || build ? -1 : 1)*dx*5.4/stage.clientWidth,e.pointerType==='touch' ? 0 : dy*.006);
+  });
+  canvas.addEventListener('pointerup',e=>{
+    if(drag?.id===e.pointerId && drag.distance<5) model.pick?.(pointer(e));
+    drag=null;
   });
   canvas.addEventListener('lostpointercapture',()=>drag=null);
   canvas.addEventListener('keydown',e=>{
@@ -276,7 +291,7 @@ export async function makeView(canvas,rig,fallback) {
   });
   new ResizeObserver(draw).observe(stage);
   views.add({fallback});
-  return {draw:paint,reset,touch(surface,point) {
+  return {draw:paint,reset,update(state,t) {model.update(state,t);draw();},touch(surface,point) {
     model.touch(surface,point);
     if (face !== surface) { face=surface; reset(); }
     else draw();
