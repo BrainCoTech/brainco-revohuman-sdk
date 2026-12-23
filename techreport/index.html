@@ -3446,9 +3446,30 @@ html,body{background:#000}
 
 <h3>Scale and coverage</h3>
 <p>The dataset contains about 18,000 demonstrations across 104 household tasks in eight families (Figure 8.1). Of approximately 100 hours, screwing and insertion account for 21.5%, multi-step tasks for 16.2% and deformable objects for 6.3%. The 75 benchmark tasks account for 72% of recording time and have matching video and teleoperation conditions. Time with at least one hand in contact ranges from 33% for grasp and place to 58% for tool use.</p>
-<figure class="fx rss-fig rss-f8 rv" id="fig-dataset" aria-label="Open-source CoMaR dataset composition, time in contact by task family, and palm-view spatial contact distribution">
-  <div class="rss-phd"><span class="rss-tag">FIG 8.1</span><b>Open-Source CoMaR Dataset</b><em>≈100 h · 104 tasks · ≈18,000 demonstrations across 8 skill families</em></div>
-  <div class="rss-f8-grid">
+<figure class="fx rss-fig rss-f8 ds-figure br-figure rv" id="fig-dataset" aria-label="The CoMaR dataset">
+  <div class="rss-phd br-heading"><span>FIG 8.1</span><b>The CoMaR dataset</b><em>≈100 h · 104 tasks · ≈18,000 demonstrations</em></div>
+  <div class="br-interactive" hidden>
+    <div class="ds-atlas">
+      <div class="ds-gear">
+        <div class="br-options" data-choice="side" role="group" aria-label="Hand view"><button type="button" aria-pressed="true">Palm</button><button type="button" aria-pressed="false">Back</button><button type="button" aria-pressed="false">Contact map</button></div>
+        <div class="br-stage">
+      <img class="br-poster" src="assets/bench/ch8/palm.webp" loading="lazy" alt="Sensor layout on the fitted left and right RevoHuman gloves">
+      <canvas hidden tabindex="0" role="img" aria-label="Sensor layout on the fitted left and right RevoHuman gloves. Drag or use arrow keys to rotate, Home resets the view."></canvas>
+      <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"></path></svg></button>
+    </div>
+        <div class="ds-map" hidden></div>
+        <div class="ds-note" aria-live="polite"></div>
+      </div>
+      <div class="ds-family">
+        <div class="ds-sample"><img alt=""><strong></strong></div>
+        <div class="ds-metrics" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="ds-families" role="group" aria-label="Task family"></div>
+    <div class="br-foot"><span class="br-hint">Loading 3D view…</span><button class="br-more" type="button" aria-expanded="false" aria-controls="fig-dataset-results">Original figure &amp; measurements</button></div>
+  </div>
+  <div class="br-results" id="fig-dataset-results">
+    <div class="rss-f8-grid">
     <div class="rss-f8-a">
       <div class="rss-plot-top"><span class="rss-badge">a</span><span>Recording time by task type</span></div>
       <div class="rss-f8-a-inner">
@@ -3469,7 +3490,9 @@ html,body{background:#000}
       <div class="rss-cbar"><span>0.01%</span><i></i><span>20% (log)</span><em>○ &lt;0.01%</em></div>
     </div>
   </div>
-  <figcaption><strong>Figure 8.1 · The open CoMaR dataset.</strong> (a) ≈100 h, 104 tasks, ≈18,000 demonstrations in eight skill families. (b) Time with a hand in contact (≥ 0.05 N): 33% for grasp and place to 58% for tool use. (c) Where contact lands across the 241 sites of each hand, palm view.</figcaption>
+    <div class="lab-legend"><strong>Figure 8.1 · The open CoMaR dataset.</strong> (a) ≈100 h, 104 tasks, ≈18,000 demonstrations in eight skill families. (b) Time with a hand in contact (≥ 0.05 N): 33% for grasp and place to 58% for tool use. (c) Where contact lands across the 241 sites of each hand, palm view.</div>
+  </div>
+  <figcaption><strong>Figure 8.1 · The CoMaR dataset.</strong> Choose a skill family to compare its share of recording time and the time either hand is in contact (≥ 0.05 N). The 3D view shows the sensor layout. The published contact map covers all families.</figcaption>
 </figure><h3>What each record contains</h3>
 <p>Each recording is released with:</p>
 <ul class="record-list">
@@ -3524,9 +3547,36 @@ html,body{background:#000}
   <figcaption><strong>Interactive · Synchronized 3D dataset replay.</strong> Switch between four recorded household tasks, separate hardware layers, or open the synchronized head and wrist camera views.</figcaption>
 </figure><h3>Cross-sensor consistency</h3>
 <p>We check whether the streams describe the same event by projecting the tracked hand into the camera views. In rectified head-camera frames, the hand model posed by trackers and exoskeleton encoders outlines the gloved hands, and active tactile sites project onto finger–object contacts in both wrist-camera views (Figure 8.2).</p><p>A policy learns from camera images, so the posed hand must also land where the cameras see it. Each wrist tracker is projected into the head camera and compared with its image position, found by matching its mesh silhouette to a segmentation, on still frames not used for registration. Over the recordings checked, the worse hand’s median offset is 4.2 px at the median and 7.3 px at the 90th percentile in the 1920-pixel-wide fisheye image, about 0.4° and 0.7°.</p>
-<figure class="fx rss-fig rss-f5 rv" id="fig-reproj" aria-label="Cross-sensor data reprojection: hand model outlined in head camera, posed hand model, and tactile sites projected into left and right wrist cameras">
-  <div class="rss-phd"><span class="rss-tag">FIG 8.2</span><b>Cross-Sensor Data Reprojection</b><em>median head-camera offset 4.2 px (P90 7.3 px in 1920 px fisheye ≈ 0.4° / 0.7°)</em></div>
-  <div class="rss-f5-grid">
+<figure class="fx rss-fig rss-f5 ds-figure br-figure rv" id="fig-reproj" aria-label="Cross-sensor reprojection">
+  <div class="rss-phd br-heading"><span>FIG 8.2</span><b>Cross-sensor reprojection</b><em>Median offset 4.2 px · P90 7.3 px</em></div>
+  <div class="br-interactive" hidden>
+    <div class="br-filters"><div class="ds-title">Pouring water <span>Sample recording</span></div>
+      <div class="br-options" data-choice="layer" role="group" aria-label="Head camera and 3D overlays"><button type="button" aria-pressed="false">Original</button><button type="button" aria-pressed="true">Overlay</button></div>
+    </div>
+    <div class="ds-pair">
+      <div class="ds-world"><div class="ds-caption">3D reconstruction</div>
+        <div class="br-stage">
+      <img class="br-poster" src="assets/bench/ch8/pour-3-1.webp" loading="lazy" alt="A synchronized reconstruction of pouring water with both fitted gloves">
+      <canvas hidden tabindex="0" role="img" aria-label="A synchronized reconstruction of pouring water with both fitted gloves. Drag or use arrow keys to rotate, Home resets the view."></canvas>
+      <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"></path></svg></button>
+    </div>
+      </div>
+      <div class="ds-views">
+        <button type="button" data-cam="0"><span>Head camera</span><img alt="Head camera during pouring"></button>
+        <button type="button" data-cam="1"><span>Left wrist</span><img alt="Left wrist camera"></button>
+        <button type="button" data-cam="2"><span>Right wrist</span><img alt="Right wrist camera"></button>
+      </div>
+    </div>
+    <div class="ds-scrub">
+      <button type="button" aria-label="Previous frame">‹</button>
+      <input type="range" min="0" max="8" step="1" value="3" aria-label="Synchronized sample">
+      <button type="button" aria-label="Next frame">›</button>
+      <output>2.93 s</output>
+    </div>
+    <div class="br-foot"><span class="br-hint">Loading 3D view…</span><button class="br-more" type="button" aria-expanded="false" aria-controls="fig-reproj-results">Original figure &amp; measurements</button></div>
+  </div>
+  <div class="br-results" id="fig-reproj-results">
+    <div class="rss-f5-grid">
     <div class="rss-f5-cell"><img src="assets/rss/rss_f5_head.jpg" width="967" height="483" loading="lazy" alt="Head camera frame with reconstructed left and right hand models outlined"><span>Head camera, model outlined</span></div>
     <div class="rss-f5-cell light"><img src="assets/rss/rss_f5_model_dk.png" width="967" height="483" loading="lazy" alt="3D hand models posed by trackers and exoskeleton encoders"><span>Hand model, trackers + encoders</span></div>
     <div class="rss-f5-cell"><img src="assets/rss/rss_f5_lwrist.jpg" width="967" height="483" loading="lazy" alt="Left wrist camera with tactile sites projected through hand kinematics"><span>Left wrist camera, sites projected</span></div>
@@ -3538,16 +3588,42 @@ html,body{background:#000}
     <span><i class="sw-o"></i>Tactile sites</span>
     <span><i class="sw-c1"></i><i class="sw-c2"></i><i class="sw-c3"></i>In contact, light to firm</span>
   </div>
-  <figcaption><strong>Figure 8.2 · Cross-sensor consistency.</strong> Top: head-camera view with the hand model posed by trackers and encoders (outline: slate left hand, orange right hand), and the posed models alone. Bottom: wrist-camera views with tactile sites projected through the kinematic chain; filled dots are active contacts.</figcaption>
+    <div class="lab-legend"><strong>Figure 8.2 · Cross-sensor consistency.</strong> Top: head-camera view with the hand model posed by trackers and encoders (outline: slate left hand, orange right hand), and the posed models alone. Bottom: wrist-camera views with tactile sites projected through the kinematic chain; filled dots are active contacts.</div>
+  </div>
+  <figcaption><strong>Figure 8.2 · Cross-sensor reprojection.</strong> Step through nine matched moments from a pouring demonstration. Overlay shows tracker outlines and contact signals in the head view, with active sites in 3D. Wrist views stay unaltered. The reported offsets summarize a separate check on held-out frames from the 1920 px head camera.</figcaption>
 </figure><h3>Real-to-Sim physics replay</h3>
 <p>We replayed bimanual demonstrations using only wrist poses and joint angles (Figure 1.1). The simulated hands lifted and moved the object through contact, without a prescribed object trajectory or measured tactile input. This checks physical consistency beyond image alignment.</p>
 
 <h3>Signal-to-noise ratio of touch</h3>
 <p>Rest referencing raises the signal-to-noise ratio of the tactile response. A site’s rest reading varies between recordings, so each site is referenced offline to its own rest level, interpolated between still, contact-free windows at the start and end of the recording, and a referenced response below 0.05 N is set to zero. Contact frames (any site ≥ 0.05 N) and air frames (all sites below 0.02 N, outside the rest windows) are classified from the raw readings of unreferenced sites. Over 80 tasks, the contact-to-air ratio of the whole-hand response rises from 22.9 to 37.9 dB; it rises on every task, and the contact amplitude changes by less than 2% (Figure 8.3).</p>
 
-<figure class="fx rss-fig rss-f4 rv" id="fig-snr" aria-label="Rest referencing: contact-to-air SNR across 80 tasks and before-versus-after hand contact maps">
-  <div class="rss-phd"><span class="rss-tag">FIG 8.3</span><b>Rest Referencing &amp; Tactile SNR</b><em>whole-hand contact-to-air ratio rises from 22.9 to 37.9 dB across 80 tasks</em></div>
-  <div class="rss-f4-grid">
+<figure class="fx rss-fig rss-f4 ds-figure br-figure rv" id="fig-snr" aria-label="Rest referencing &amp; tactile SNR">
+  <div class="rss-phd br-heading"><span>FIG 8.3</span><b>Rest referencing &amp; tactile SNR</b><em>80 tasks · 22.9 → 37.9 dB</em></div>
+  <div class="br-interactive" hidden>
+    <div class="ds-examples" role="group" aria-label="Contact example"></div>
+    <div class="ds-compare">
+      <div class="ds-hand">
+        <div class="br-stage">
+      <img class="br-poster" src="assets/bench/ch8/ref-1-0.webp" loading="lazy" alt="RevoHuman hand with highlighted sensing regions">
+      <canvas hidden tabindex="0" role="img" aria-label="RevoHuman hand with highlighted sensing regions. Drag or use arrow keys to rotate, Home resets the view."></canvas>
+      <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"></path></svg></button>
+    </div>
+        <div class="ds-key"><span>Contact region</span><span>Offset region</span></div>
+      </div>
+      <div class="ds-record">
+        <div class="br-options" data-choice="reference" role="group" aria-label="Rest referencing"><button type="button" aria-pressed="true">Before</button><button type="button" aria-pressed="false">After</button></div>
+        <div class="ds-images">
+          <img class="ds-rgb" alt="">
+          <img class="ds-signal" alt="">
+        </div>
+        <div class="ds-count" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="ds-gain"><span>Contact-to-air SNR</span><select aria-label="SNR by skill family"></select><strong aria-live="polite"></strong></div>
+    <div class="br-foot"><span class="br-hint">Loading 3D view…</span><button class="br-more" type="button" aria-expanded="false" aria-controls="fig-snr-results">Original figure &amp; measurements</button></div>
+  </div>
+  <div class="br-results" id="fig-snr-results">
+    <div class="rss-f4-grid">
     <div class="rss-f4-a">
       <div class="rss-plot-top"><span class="rss-badge">a</span><span>Contact-to-air SNR (80 tasks)</span></div>
       <div class="rss-f4-leg"><span><i class="d-bef"></i>Before</span><span>→</span><span><i class="d-aft"></i>After rest referencing</span></div>
@@ -3586,13 +3662,15 @@ html,body{background:#000}
     </div></div>
     </div>
   </div>
-  <figcaption><strong>Figure 8.3 · Touch SNR before and after rest referencing.</strong> (a) Contact-to-air SNR over 80 tasks by skill family: 22.9 → 37.9 dB overall. (b) Raw active sites (top row; grey rings are offset only) against rest-referenced maps (bottom row): real contact stays, air offsets disappear.</figcaption>
+    <div class="lab-legend"><strong>Figure 8.3 · Touch SNR before and after rest referencing.</strong> (a) Contact-to-air SNR over 80 tasks by skill family: 22.9 → 37.9 dB overall. (b) Raw active sites (top row; grey rings are offset only) against rest-referenced maps (bottom row): real contact stays, air offsets disappear.</div>
+  </div>
+  <figcaption><strong>Figure 8.3 · Rest referencing &amp; tactile SNR.</strong> Switch between the original and rest-referenced readings. The 3D hand identifies finger regions. The adjacent map and count show the measured sites (≥ 0.05 N) for that frame. SNR is computed across tasks.</figcaption>
 </figure><h3>Where contact lands on the hand</h3>
 <p>Contact is not confined to the fingertips (Figure 8.1c):</p><ul class="record-list"><li><strong>Beyond the fingertips:</strong> 22–35% of the tactile response falls on the middle and proximal phalanges.</li><li><strong>Several segments at once:</strong> about half of contact frames involve two or more finger segments.</li><li><strong>Shifts within the pad:</strong> in over a third of sustained fingertip contacts, the contact centre moves within the pad.</li><li><strong>Facing sides:</strong> the sides of the fingers and thumb that face each other are touched 2–5× as often as their outer sides.</li></ul><figure class="rf ov fit in-report" id="insights" aria-label="Contact distribution along the fingers">
   <div class="ins-grid" id="ins-track">
     <article class="wtile w">
       <div><h3>Response along the finger</h3><p class="v"><span data-count="22">22</span>–<span data-count="35">35</span>%</p><p class="wsub">on middle and proximal phalanges</p></div>
-      <figure class="wtile-fig"><canvas class="wtile-img palm-live" id="palm-live" width="1028" height="627" role="img" aria-label="Tactile readings at all 482 sites of both gloves, replayed frame by frame from one recording of brushing a bottle, palm view"><img class="wtile-img" src="assets/rss/rss_f8_palms.png" alt="Tactile sites on both hands, palm view"></canvas><figcaption>One recording, brushing a bottle. Hollow rings: no contact. No palm sensors.</figcaption></figure>
+      <figure class="wtile-fig"><canvas class="wtile-img palm-live" id="palm-live" width="1028" height="627" role="img" aria-label="Tactile readings at all 482 sites of both gloves, replayed frame by frame from one recording of brushing a bottle, palm view"><img class="wtile-img" src="assets/bench/ch8/brush.png" alt="Bottle brushing recording, palm view at 1.4 seconds"></canvas><figcaption>One recording, brushing a bottle. Hollow rings: no contact. No palm sensors.</figcaption></figure>
     </article>
     <article class="finding">
       <video class="fx" data-auto muted loop playsinline preload="none" poster="assets/media/insights/mano_press.jpg?v=1215b" data-src="assets/media/insights/mano_press.mp4?v=1215b" aria-hidden="true"></video>

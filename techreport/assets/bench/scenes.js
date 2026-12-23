@@ -54,6 +54,7 @@ async function mano(url, bare = false) {
   scene.traverse(o => {
     if (!o.isMesh) return;
     o.geometry.computeVertexNormals();
+    o.userData.finish=o.material.name;
     o.material = bare ? bareHand() : finishes[o.material.name];
   });
   return scene;
@@ -201,6 +202,11 @@ export async function makeView(canvas,rig,fallback,build) {
   function light(x,y,z,color,power) {
     const key=new T.DirectionalLight(color,power);
     key.position.set(x,y,z);
+    if(model.lightTarget) {
+      key.position.add(model.center);
+      key.target.position.copy(model.center);
+      scene.add(key.target);
+    }
     scene.add(key);
     if(x<0) {
       key.castShadow = true;
@@ -237,12 +243,12 @@ export async function makeView(canvas,rig,fallback,build) {
     camera.right=span/2;camera.left=-camera.right;
     camera.top=span*h/(2*w);camera.bottom=-camera.top;
     camera.updateProjectionMatrix();
-    const az=model.yaw+(rig || build ? yaw : 0)+(face ? .18 : 0);
+    const az=model.yaw+(rig || (build && !model.turn) ? yaw : 0)+(face ? .18 : 0);
     const el=model.elevation+pitch;
     const center=model.center;
     camera.position.set(Math.sin(az)*Math.cos(el),-Math.cos(az)*Math.cos(el),Math.sin(el)).add(center);
     camera.lookAt(center);
-    model.turn?.(yaw);
+    model.turn?.(build ? -yaw : yaw);
     renderer.render(scene,camera);
     model.camera=camera;
     context.clearRect(0,0,w,h);

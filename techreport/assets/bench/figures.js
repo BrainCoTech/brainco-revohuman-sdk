@@ -1,5 +1,7 @@
 import {prepareLab} from './lab.js';
 
+import {prepareData} from './data.js';
+
 const labs=new WeakMap();
 // Chapter 6 views read the report's original, printable tables.
 const select = (root, selector) => root.querySelector(selector);
@@ -107,7 +109,9 @@ async function mount(fig) {
   if (new URLSearchParams(location.search).get('3d') === '0') return fallback();
   try {
     const { makeView } = await import('./scenes.js');
-    const build = lab && (await import('./lab-scenes.js')).buildLab;
+    const dataset = fig.classList.contains('ds-figure');
+    const build = lab && (dataset ? (await import('./data-scenes.js')).buildDataScene :
+      (await import('./lab-scenes.js')).buildLab);
     const view = await makeView(canvas, !!targets, fallback, lab && (()=>build(fig.id, lab.actions)));
     lab?.bind(view);
     if (targets) {
@@ -127,6 +131,7 @@ async function mount(fig) {
     canvas.hidden = reset.hidden = false;
     hint.textContent = targets ? 'Drag to rotate' : 'Drag to rotate all three hands';
     if(lab) hint.textContent=fig.id==='fig-encoder'?'Drag the linkage to bend · Drag around it to rotate':fig.id==='ts-rss'?'Select a device · Drag to rotate':'Drag to rotate · Illustrative motion';
+    if(dataset) hint.textContent=fig.id==='fig-reproj'?'Drag to rotate · Select a camera to enlarge':'Drag to rotate';
     view.draw();
   } catch (e) {
     console.warn('3D figure unavailable', e);
@@ -139,6 +144,7 @@ for (const fig of document.querySelectorAll('.br-figure')) {
   const more = select(fig, '.br-more');
   const fill = fig.id === 'fig-utit' ? precision : benchmark;
   if(fig.classList.contains('lab-figure')) labs.set(fig,prepareLab(fig,choices));
+  else if(fig.classList.contains('ds-figure')) labs.set(fig,prepareData(fig,choices));
   else fill(fig, (label, index) => {
     const item = reading(label, index === 1);
     select(fig, '.br-readings').append(item);
