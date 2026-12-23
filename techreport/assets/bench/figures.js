@@ -2,6 +2,7 @@ import {prepareLab} from './lab.js';
 
 import {prepareData} from './data.js';
 
+import {prepareOverview} from './overview.js';
 const labs=new WeakMap();
 // Chapter 6 views read the report's original, printable tables.
 const select = (root, selector) => root.querySelector(selector);
@@ -95,6 +96,7 @@ const observer = new IntersectionObserver(entries => {
 }, {rootMargin: '360px 0px'});
 
 async function mount(fig) {
+  if(fig.id==='fig-overview')return labs.get(fig).mount();
   const canvas = select(fig, 'canvas');
   const hint = select(fig, '.br-hint');
   const reset = select(fig, '.br-reset');
@@ -143,7 +145,8 @@ for (const fig of document.querySelectorAll('.br-figure')) {
   const results = select(fig, '.br-results');
   const more = select(fig, '.br-more');
   const fill = fig.id === 'fig-utit' ? precision : benchmark;
-  if(fig.classList.contains('lab-figure')) labs.set(fig,prepareLab(fig,choices));
+  if(fig.id==='fig-overview') labs.set(fig,prepareOverview(fig,choices));
+  else if(fig.classList.contains('lab-figure')) labs.set(fig,prepareLab(fig,choices));
   else if(fig.classList.contains('ds-figure')) labs.set(fig,prepareData(fig,choices));
   else fill(fig, (label, index) => {
     const item = reading(label, index === 1);

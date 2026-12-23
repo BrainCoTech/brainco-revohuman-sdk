@@ -2781,9 +2781,9 @@ html,body{background:#000}
 ::selection{background:rgba(255,106,43,.35);color:#fff}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231d1d1f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23ff6a2b%27/%3E%3C/svg%3E">
-<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/"}}</script>
-<link rel="stylesheet" href="assets/bench/figures.css">
-<script type="module" src="assets/bench/figures.js"></script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/","./assets/bench/overview.js":"./assets/bench/overview.js?v=2412-live","./assets/bench/overview-scene.js":"./assets/bench/overview-scene.js?v=2412-live","./assets/bench/scenes.js":"./assets/bench/scenes.js?v=2412-live","./assets/bench/lab-scenes.js":"./assets/bench/lab-scenes.js?v=2412-live","./assets/three/fourways3d.js":"./assets/three/fourways3d.js?v=2412-live"}}</script>
+<link rel="stylesheet" href="assets/bench/figures.css?v=2412-live">
+<script type="module" src="assets/bench/figures.js?v=2412-live"></script>
 </head>
 <body class="hide-notes">
 <a class="skip" href="#report">Skip to the full report</a>
@@ -2949,8 +2949,79 @@ html,body{background:#000}
   </aside>
   <article class="report" id="content">
 <section id="overview" aria-labelledby="heading-0"><h2 id="heading-0"><span class="section-number">—</span>Abstract</h2><p>Most manipulation datasets describe hand motion. Contact Map Representation (CoMaR) records how fingers act on an object. Each sample (t, p, n, f) pairs a timestamp and normal response with the site’s 3D position and surface normal in the head-camera frame. It excludes shear and object pose. RevoHuman synchronizes 241 tactile sites per hand, a 21-joint lateral exoskeleton, head and wrist cameras and three trackers. Mean static fingertip error was 5.26 mm with RevoHuman and 19.82 mm with egocentric video. Across 75 household tasks, RevoHuman achieved 98.5% success (bare hand: 99.6%) and recorded 1,000 successful demonstrations in 4.6 h, 4.4 times faster than teleoperation. We release about 100 hours of CoMaR data spanning 104 tasks. Transfer across robot hands remains untested.</p></section><section id="chapter-1" aria-labelledby="heading-1"><h2 id="heading-1"><span class="section-number">01</span>What Data Do Embodied Models Actually Need?</h2><p>Teleoperation, handheld interfaces such as UMI [1] and TacUMI [2], simulation pipelines such as TouchTwin [11], and egocentric video [6, 12, 13] capture different aspects of manipulation. <strong>What should a demonstration preserve when the hand changes?</strong></p><p>As people fold a shirt or pass a tool between hands, they adjust both where they touch the object and how hard they press.</p>
-<p>Human hands differ in size and proportion; robot hands differ further in link lengths, joint limits and finger count. This is the <strong>cross-embodiment gap</strong>. Classical retargeting copies joint angles, as in DexPilot [14], or fingertip keypoints, as in ManipTrans [15], DexTrack [16] and DexMachina [17]. When finger lengths differ, the first misplaces the fingertips and the second the rest of the finger. People use the whole finger, its sides and tools, and still finish the same task with differently shaped hands.</p><div class="physics"><details class="full"><summary>Read the physics</summary><p>Manipulation changes or holds the state of an object. The object’s motion follows the net force and net torque acting on it:</p><div class="law" role="math" aria-label="Net force equals mass times acceleration; net torque equals inertia times angular acceleration plus the gyroscopic term"><b>F</b> = <i>m</i><b>a</b>,   <b>τ</b> = <b>I</b><b>α</b> + <b>ω</b> × <b>I</b><b>ω</b></div><p>Here <b>F</b> and <b>τ</b> sum every contact on the object: the hand, gravity and the supporting surfaces. Much of a grasp’s contact load is internal — squeezing that cancels out but supplies the friction the task needs. To turn a cap, the fingers press on its rim, and friction at those contacts produces the torque. CoMaR does not record that friction, but the normal load bounds it: a contact can supply at most its friction coefficient times its normal load in the tangential direction, so the normal map limits the torque the grip can produce.</p></details><p><strong>The hand acts on an object only through its contacts.</strong> A demonstration should therefore preserve where the hand touches the object and how the contact load evolves, because these bound the force and torque the hand can apply. Two hands of different kinematics can move an object the same way by reproducing the same contact forces with different finger postures.</p></div><p>We introduce <strong>Contact Map Representation (CoMaR)</strong>, pairing each tactile reading with its site’s 3D position and outward surface normal in the head-camera frame. The underlying hypothesis is that <strong>where the hand presses and how hard</strong> is the part of a demonstration least tied to a specific hand morphology; testing that hypothesis on robot hardware is future work (Section 7).</p><p>Collecting CoMaR from people requires both <strong>known 3D contact-site positions</strong> during motion and <strong>near bare-hand dexterity</strong>. Existing collection methods trade off contact fidelity, task capability, and efficiency (Section 3); Section 6 benchmarks all three.</p><p>This report makes three contributions:</p><ul class="contrib"><li><strong>A unified contact map representation</strong> (Section 2): CoMaR encodes timed 3D contact positions, surface normals and normal responses in the head-camera frame, independent of hand skeletons and object poses.</li><li><strong>A wearable capture system and its evaluation</strong> (Sections 4 to 6, 8): component tests of the measurement chain, a contact-driven Real-to-Sim replay, and a benchmark against egocentric video and teleoperation on contact accuracy, task success and collection time.</li><li><strong>An open CoMaR dataset</strong> (Section 8) spanning eight manipulation families; its whole-hand contact distribution informs the design of dexterous hands and capture hardware.</li></ul><figure class="fx rss-fig rss-f1 rv" id="fig-overview" aria-label="Overview: wearable capture system, CoMaR contact map representation and system-level benchmark, Real-to-Sim replay, and open-source CoMaR dataset">
-  <div class="rss-f1-grid">
+<p>Human hands differ in size and proportion; robot hands differ further in link lengths, joint limits and finger count. This is the <strong>cross-embodiment gap</strong>. Classical retargeting copies joint angles, as in DexPilot [14], or fingertip keypoints, as in ManipTrans [15], DexTrack [16] and DexMachina [17]. When finger lengths differ, the first misplaces the fingertips and the second the rest of the finger. People use the whole finger, its sides and tools, and still finish the same task with differently shaped hands.</p><div class="physics"><details class="full"><summary>Read the physics</summary><p>Manipulation changes or holds the state of an object. The object’s motion follows the net force and net torque acting on it:</p><div class="law" role="math" aria-label="Net force equals mass times acceleration; net torque equals inertia times angular acceleration plus the gyroscopic term"><b>F</b> = <i>m</i><b>a</b>,   <b>τ</b> = <b>I</b><b>α</b> + <b>ω</b> × <b>I</b><b>ω</b></div><p>Here <b>F</b> and <b>τ</b> sum every contact on the object: the hand, gravity and the supporting surfaces. Much of a grasp’s contact load is internal — squeezing that cancels out but supplies the friction the task needs. To turn a cap, the fingers press on its rim, and friction at those contacts produces the torque. CoMaR does not record that friction, but the normal load bounds it: a contact can supply at most its friction coefficient times its normal load in the tangential direction, so the normal map limits the torque the grip can produce.</p></details><p><strong>The hand acts on an object only through its contacts.</strong> A demonstration should therefore preserve where the hand touches the object and how the contact load evolves, because these bound the force and torque the hand can apply. Two hands of different kinematics can move an object the same way by reproducing the same contact forces with different finger postures.</p></div><p>We introduce <strong>Contact Map Representation (CoMaR)</strong>, pairing each tactile reading with its site’s 3D position and outward surface normal in the head-camera frame. The underlying hypothesis is that <strong>where the hand presses and how hard</strong> is the part of a demonstration least tied to a specific hand morphology; testing that hypothesis on robot hardware is future work (Section 7).</p><p>Collecting CoMaR from people requires both <strong>known 3D contact-site positions</strong> during motion and <strong>near bare-hand dexterity</strong>. Existing collection methods trade off contact fidelity, task capability, and efficiency (Section 3); Section 6 benchmarks all three.</p><p>This report makes three contributions:</p><ul class="contrib"><li><strong>A unified contact map representation</strong> (Section 2): CoMaR encodes timed 3D contact positions, surface normals and normal responses in the head-camera frame, independent of hand skeletons and object poses.</li><li><strong>A wearable capture system and its evaluation</strong> (Sections 4 to 6, 8): component tests of the measurement chain, a contact-driven Real-to-Sim replay, and a benchmark against egocentric video and teleoperation on contact accuracy, task success and collection time.</li><li><strong>An open CoMaR dataset</strong> (Section 8) spanning eight manipulation families; its whole-hand contact distribution informs the design of dexterous hands and capture hardware.</li></ul><figure class="fx rss-fig rss-f1 ov-figure br-figure rv" id="fig-overview" aria-label="CoMaR and RevoHuman at a glance">
+  <div class="rss-phd br-heading"><span>FIG 1.1</span><b>CoMaR at a glance</b><em>From motion to contact</em></div>
+  <div class="br-interactive" hidden>
+    <div class="ov-nav" data-choice="part" role="group" aria-label="Overview">
+      <button type="button" aria-pressed="true"><span>01</span>Wearable</button>
+      <button type="button" aria-pressed="false"><span>02</span>Contact</button>
+      <button type="button" aria-pressed="false"><span>03</span>Real to sim</button>
+      <button type="button" aria-pressed="false"><span>04</span>Dataset</button>
+    </div>
+    <div class="ov-panel ov-wear">
+      <div>
+        <div class="br-stage">
+          <img class="br-poster" src="assets/bench/overview.webp" loading="lazy" alt="RevoHuman on a right hand with 241 tactile sites marked in orange">
+          <canvas tabindex="0" role="img" aria-label="RevoHuman right hand. Drag or use arrow keys to rotate. Home resets the view." hidden></canvas>
+          <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewbox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"></path></svg></button>
+        </div>
+      </div>
+      <div class="ov-detail">
+        <strong>RevoHuman</strong>
+        <img src="assets/rss/rss_f1_wearable.jpg" width="627" height="435" loading="lazy" alt="Operator wearing the gloves, head camera and trackers">
+        <div class="ov-line">6-DoF wrist tracker <b>125 Hz</b></div>
+        <div class="ov-line">21-DoF exoskeleton <b>200 Hz</b></div>
+        <div class="ov-line ov-orange">241 sites per hand <b>≈215 Hz</b></div>
+        <button class="ov-next" type="button">Inspect a fingertip <span>→</span></button>
+      </div>
+    </div>
+    <div class="ov-panel ov-touch" hidden>
+      <div>
+        <div class="br-options" data-choice="finger" role="group" aria-label="Right fingertip"><button type="button" aria-pressed="true">Thumb</button><button type="button" aria-pressed="false">Index</button></div>
+        <div class="br-stage">
+          <img class="br-poster" loading="lazy" src="assets/bench/pads/19.webp" alt="Right fingertip ring with outward surface normal at the selected site">
+          <canvas tabindex="0" role="img" aria-label="Active tactile sites on the sensor ring. Drag to rotate. Select a lit site or use the numbered buttons." hidden></canvas>
+          <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewbox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"></path></svg></button>
+        </div>
+        <div class="ov-sites" role="group" aria-label="Active sites on this ring"></div>
+      </div>
+      <div class="ov-detail">
+        <strong>Grinding in a mortar</strong>
+        <img src="assets/bench/mortar.webp" width="480" height="240" loading="lazy" alt="Head camera at the selected instant, right hand holding the pestle">
+        <div class="ov-fields" aria-live="polite"></div>
+        <small>Head camera · x, y, z<br>Force is the nominal sensor reading.</small>
+      </div>
+    </div>
+    <div class="ov-panel ov-compare" hidden>
+      <strong>Assembling a toy airplane</strong>
+      <div class="ov-movie">
+        <video preload="none" muted playsinline poster="assets/bench/airplane.webp" width="1480" height="520" aria-label="Side-by-side video of the same assembly in the real world and simulation" data-movie="assets/bench/airplane.mp4"></video>
+        <span>Recorded</span><span>Simulated</span>
+      </div>
+      <div class="ov-controls">
+        <button type="button" aria-label="Play comparison">Play</button>
+        <input type="range" aria-label="Comparison frame" min="0" max="155" step="1" value="0">
+        <output>0.00 s</output>
+      </div>
+    </div>
+    <div class="ov-panel ov-data" hidden>
+      <div><strong>104 tasks across 8 families</strong>
+        <div class="ov-images"><img src="assets/rss/rss_f1_ds_1.jpg" width="700" height="530" loading="lazy" alt="Dataset sample 1"><img src="assets/rss/rss_f1_ds_2.jpg" width="700" height="530" loading="lazy" alt="Dataset sample 2"><img src="assets/rss/rss_f1_ds_3.jpg" width="700" height="530" loading="lazy" alt="Dataset sample 3"><img src="assets/rss/rss_f1_ds_4.jpg" width="700" height="530" loading="lazy" alt="Dataset sample 4"></div>
+      </div>
+      <div class="ov-detail">
+        <strong>Recording time</strong>
+        <div class="ov-bars"><div style="--share:100.00%"><span>Screwing &amp; insertion</span><b>21.5%</b></div><div style="--share:75.35%"><span>Multi-step</span><b>16.2%</b></div><div style="--share:73.49%"><span>In-hand reorientation</span><b>15.8%</b></div><div style="--share:58.60%"><span>Fine pinching</span><b>12.6%</b></div><div style="--share:58.60%"><span>Tool use</span><b>12.6%</b></div><div style="--share:35.35%"><span>Bimanual coordination</span><b>7.6%</b></div><div style="--share:34.88%"><span>Grasp &amp; place</span><b>7.5%</b></div><div style="--share:29.30%"><span>Deformable objects</span><b>6.3%</b></div></div>
+        <a href="#fig-dataset" class="ov-next">Explore the dataset <span>→</span></a>
+      </div>
+    </div>
+    <div class="ov-links">
+      <a href="#fig-bench75"><b>98.5%</b><span>Success across 75 tasks</span><i>↗</i></a>
+      <a href="#fig-dataset"><b>≈100 h</b><span>≈18,000 demonstrations</span><i>↗</i></a>
+    </div>
+    <div class="br-foot"><span class="br-hint">RevoHuman · right hand</span><button type="button" class="br-more" aria-expanded="false" aria-controls="ov-original">Original figure</button></div>
+  </div>
+  <div class="br-results" id="ov-original">
+<div class="rss-f1-grid">
     <!-- Column 1: Wearable Capture System -->
     <div class="rss-panel">
       <div class="rss-phd"><span class="rss-tag">01</span><b>Wearable Capture System</b></div>
@@ -3027,6 +3098,8 @@ html,body{background:#000}
     </div>
   </div>
   <figcaption><strong>Figure 1.1 · CoMaR and RevoHuman at a glance.</strong> Left: 241 tactile sites per hand on a 21-joint lateral exoskeleton, cameras and trackers on one clock. Center: CoMaR (<i>t</i>, <b>p</b><sub>k</sub>, <b>n</b><sub>k</sub>, <i>f</i><sub>k</sub>) in the head-camera frame <i>c</i><sub>t</sub>, benchmarked against egocentric video and teleoperation. Right: Real-to-Sim replay and the open dataset.</figcaption>
+  </div>
+  <figcaption>Figure 1.1 · RevoHuman records hand motion and contact. CoMaR represents each contact by its time, position, surface normal and force. The mortar and airplane examples show two separate tasks.</figcaption>
 </figure></section><section id="chapter-2" aria-labelledby="heading-2"><h2 id="heading-2"><span class="section-number">02</span>Contact Map Representation</h2><p>A <strong>CoMaR sample</strong> pairs a tactile reading with its geometry. For site <i>k</i> at time <i>t</i>,</p><div class="equation primary-equation" role="math"><i>c</i><sub>k</sub>(<i>t</i>) = (<i>t</i>, <b>p</b><sub>k</sub>(<i>t</i>), <b>n</b><sub>k</sub>(<i>t</i>), <i>f</i><sub>k</sub>(<i>t</i>)),</div><p>Here <b>p</b><sub>k</sub> is the 3D position of sensing site <i>k</i>, <b>n</b><sub>k</sub> the unit normal of its sensing surface, pointing out of the hand toward the touched object, and <i>f</i><sub>k</sub> ≥ 0 its normal tactile response, zero when the site is not in contact. Position and normal share one declared reference frame, the head-camera frame <i>c</i><sub>t</sub> described below. <b>p</b><sub>k</sub> is a contact position only while site <i>k</i> is in the active contact set <i>S</i>(<i>t</i>).</p><p>The <strong>contact map</strong> at time <i>t</i> spans all <i>N</i> sensing sites of the hand:</p><div class="equation" role="math"><i>M</i>(<i>t</i>) = {<i>c</i><sub>k</sub>(<i>t</i>)}<sub><i>k</i>=1</sub><sup><i>N</i></sup>,   <i>f</i><sub>k</sub>(<i>t</i>) = 0 for <i>k</i> ∉ <i>S</i>(<i>t</i>),</div><p>where <i>S</i>(<i>t</i>) is the active contact set, the sites in contact at <i>t</i>. In this report a site enters <i>S</i>(<i>t</i>) when its rest-referenced response reaches <i>τ</i><sub>c</sub> = 0.05 N (Section 8). An episode stores the maps in time order with their timestamps, frame definitions and calibration. Which readings are valid and which surfaces the sites cover are documented separately; neither is part of <i>S</i>(<i>t</i>).</p><figure class="rf ov cmx in-report" id="loop" aria-label="Interactive CoMaR contact anatomy">
   <div class="cm-grid" id="cm-run">
     <div class="cm-copy">
