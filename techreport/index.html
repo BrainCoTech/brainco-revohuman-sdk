@@ -164,6 +164,14 @@ header.nav .pill[aria-expanded="true"] .chv{transform:rotate(180deg)}
   background:var(--accent);box-shadow:0 1px 5px #0009;
 }
 .ov #hero-seek::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--accent);box-shadow:0 1px 5px #0009}
+@media (hover:hover) and (pointer:fine){
+  .ov #hero-seek::-webkit-slider-thumb:hover,.ov .scrubbing #hero-seek::-webkit-slider-thumb{transform:scale(1.18)}
+  .ov #hero-seek::-moz-range-thumb:hover,.ov .scrubbing #hero-seek::-moz-range-thumb{transform:scale(1.18)}
+  @media (min-width:0px){
+    .ov #hero-seek::-webkit-slider-thumb{transition:transform .25s ease}
+    .ov #hero-seek::-moz-range-thumb{transition:transform .25s ease}
+  }
+}
 .ov #hero-seek:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
 .ov .hero-timeline span{
   position:absolute;bottom:34px;left:clamp(52px,var(--played),100% - 52px);transform:translateX(-50%);
