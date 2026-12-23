@@ -2782,6 +2782,8 @@ html,body{background:#000}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231d1d1f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23ff6a2b%27/%3E%3C/svg%3E">
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/"}}</script>
+<link rel="stylesheet" href="assets/bench/figures.css">
+<script type="module" src="assets/bench/figures.js"></script>
 </head>
 <body class="hide-notes">
 <a class="skip" href="#report">Skip to the full report</a>
@@ -3287,8 +3289,32 @@ html,body{background:#000}
 </details><h3>Contact accuracy</h3>
 <p>The U Touch I Touch (UTIT) test scores contact position end to end, through the whole kinematic chain of Section 4. A fixture with two calibrated surfaces carries ten targets at positions known in the world frame shared with the trackers. Each finger of the left hand held each target still, giving 50 holds. The score is the distance from the target to the surface of the distal finger segment.</p>
 <details class="full"><summary>Read how each method places the hand</summary><p>RevoHuman reconstructs the left hand from its 21 joint angles and the HV tracker on the glove. For egocentric video, the headset’s hand tracking (SXR, OpenXR <code>xrLocateHandJointsEXT</code>) gives 26 joint poses per hand with radii, placed in the world through an HV tracker on the head unit while the operator touched with the bare hand. Teleoperation was not tested: it records only the robot hand.</p>
-</details><figure class="fx rss-fig rss-f6 rv" id="fig-utit" aria-label="UTIT contact-point error over 50 finger-target holds comparing egocentric video and RevoHuman">
-  <div class="rss-phd"><span class="rss-tag">FIG 6.1</span><b>UTIT Contact-Point Error</b><em>50 finger–target holds · left hand · all distances in mm</em></div>
+</details><figure class="fx rss-fig rss-f6 br-figure rv" id="fig-utit" aria-label="UTIT contact-point error over 50 finger-target holds comparing egocentric video and RevoHuman">
+  <div class="rss-phd br-heading"><span>FIG 6.1</span><b>UTIT contact-point error</b><em>Left hand · 50 holds per method</em></div>
+  <div class="br-interactive" hidden>
+    <div class="br-measure">
+      <div class="br-visual"><div class="br-stage">
+        <img class="br-poster" src="assets/bench/precision.webp" loading="lazy" alt="Left RevoHuman index finger touching the ten-target UTIT fixture">
+        <canvas hidden tabindex="0" role="img" aria-label="Left RevoHuman index finger touching the ten-target UTIT fixture. Drag or use left and right arrows to rotate. Home resets the view."></canvas>
+        <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+      </div>
+        <div class="br-targets" hidden>
+          <div class="br-options" data-choice="face" role="group" aria-label="Target surface"><button type="button" aria-pressed="true">Top</button><button type="button" aria-pressed="false">Front</button></div>
+          <div class="br-options" data-choice="target" role="group" aria-label="Target on the selected surface"><button type="button" aria-pressed="false">T1</button><button type="button" aria-pressed="false">T2</button><button type="button" aria-pressed="true">T3</button><button type="button" aria-pressed="false">T4</button><button type="button" aria-pressed="false">T5</button></div>
+        </div>
+      </div>
+      <div class="br-scale">
+        <div class="br-options" data-choice="metric" role="group" aria-label="Contact error statistic"><button type="button" aria-pressed="true">Mean</button><button type="button" aria-pressed="false">Median</button><button type="button" aria-pressed="false">Range</button></div>
+        <div class="br-readings" aria-live="polite" aria-atomic="true"></div>
+        <div class="br-ruler" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="br-foot">
+      <span class="br-hint" aria-live="polite"></span>
+      <button type="button" class="br-more" aria-expanded="false" aria-controls="fig-utit-results">Setup photos & measurements</button>
+    </div>
+  </div>
+  <div id="fig-utit-results" class="br-results">
   <div class="rss-f6-photos">
     <div class="rss-f6-p rig"><img src="assets/rss/rss_f6_rig_dk.png" width="720" height="746" loading="lazy" alt="UTIT calibration fixture with ten targets on top and front faces"><span>UTIT rig</span></div>
     <div class="rss-f6-p"><img src="assets/rss/rss_f6_ego.jpg" width="1500" height="682" loading="lazy" alt="Bare-hand touch tracked by egocentric head unit"><span>Egocentric video</span></div>
@@ -3302,14 +3328,33 @@ html,body{background:#000}
       <tr><th>Task range</th><td>4.5–48.4</td><td class="us">1.8–14.2</td></tr>
     </tbody>
   </table>
-  <figcaption><strong>Figure 6.1 · UTIT contact accuracy, 50 holds.</strong> Left: fixture with ten targets in the shared world frame. Middle: egocentric video, mean 19.82 mm. Right: RevoHuman, mean 5.26 mm. Teleoperation is not in this test.</figcaption>
+  </div>
+  <figcaption><strong>Figure 6.1 · UTIT contact accuracy.</strong> Select a target to see how the left hand touches the fixture. Distances summarize all 50 holds per method, across five fingers and ten targets. Teleoperation was not tested.</figcaption>
 </figure><p>RevoHuman lies a mean <strong>5.26 mm</strong> from the target (median 4.50 mm, range 1.8 to 14.2 mm); the hand estimated from egocentric video lies a mean <strong>19.82 mm</strong> away (median 17.45 mm, range 4.5 to 48.4 mm). Both results cover the left hand, static fingertip holds on one fixture, and the complete input chain of each system with its own mounting; they describe that chain, not the intrinsic accuracy of a device. Force and the middle, proximal and lateral finger surfaces are not yet tested.</p>
 <p class="appendix-link">Summary statistics and the rendered scenes: <a href="#appendix-a3">Appendix A.3 →</a></p>
 
 <h3>Task success rate</h3>
 <p>An attempt succeeds when it reaches the task’s terminal condition, by the operator’s hand in egocentric and RevoHuman collection and by the robot in teleoperation; trial success rate is the share of attempts that succeed across the 75 tasks (10 attempts per task and method, with unrecorded attempts counted as failures). Egocentric video succeeds in <strong>99.6%</strong> of attempts (100% low, 100% medium, 98.9% high) and RevoHuman in <strong>98.5%</strong> (100% low, 98.0% medium, 98.1% high). Teleoperation succeeds in <strong>47.1%</strong> overall (80.0%, 50.3% and 21.5% across low, medium and high difficulty), reflecting both the robot hand and the interface.</p>
-<figure class="fx rss-fig rss-f7 rv" id="fig-bench75" aria-label="Collection success rate and efficiency over 75 household tasks across egocentric video, RevoHuman, and teleoperation">
-  <div class="rss-phd"><span class="rss-tag">FIG 6.2</span><b>75-Task Collection Benchmark</b><em>10 attempts per task and method · unrecorded attempts counted as failures</em></div>
+<figure class="fx rss-fig rss-f7 br-figure rv" id="fig-bench75" aria-label="Collection success rate and efficiency over 75 household tasks across egocentric video, RevoHuman, and teleoperation">
+  <div class="rss-phd br-heading"><span>FIG 6.2</span><b>75-task collection benchmark</b><em>10 attempts per task and method</em></div>
+  <div class="br-interactive" hidden>
+    <div class="br-filters">
+      <div class="br-options" data-choice="mode" role="group" aria-label="Benchmark metric"><button type="button" aria-pressed="true">Success rate</button><button type="button" aria-pressed="false">Time for 1,000 successes</button></div>
+      <div class="br-options" data-choice="level" role="group" aria-label="Task difficulty"><button type="button" aria-pressed="true">All tasks</button><button type="button" aria-pressed="false">Low</button><button type="button" aria-pressed="false">Medium</button><button type="button" aria-pressed="false">High</button></div>
+      <span class="br-time-key" hidden>All tasks · <i></i>Recording <i></i>Lost time</span>
+    </div>
+    <div class="br-stage">
+        <img class="br-poster" src="assets/bench/collection.webp" loading="lazy" alt="Bare hand, RevoHuman exoskeleton and teleoperated robotic hand on three turntables">
+        <canvas hidden tabindex="0" role="img" aria-label="Bare hand, RevoHuman exoskeleton and teleoperated robotic hand on three turntables. Drag or use left and right arrows to rotate. Home resets the view."></canvas>
+        <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+      </div>
+    <div class="br-readings" aria-live="polite" aria-atomic="true"></div>
+    <div class="br-foot">
+      <span class="br-hint" aria-live="polite"></span>
+      <button type="button" class="br-more" aria-expanded="false" aria-controls="fig-bench75-results">All results & recording times</button>
+    </div>
+  </div>
+  <div id="fig-bench75-results" class="br-results">
   <div class="rss-f7-wrap">
     <div class="rss-plot-top"><span class="rss-badge">a</span><span>Collection success rate, 75 tasks (%) · higher is better</span></div>
     <table class="rss-f7-tbl">
@@ -3328,7 +3373,8 @@ html,body{background:#000}
       <div class="eff-row"><span class="eff-m">Teleoperation</span><div class="eff-bar"><i class="eff-tot" style="--f:1.0000"><i class="eff-use" style="width:40.9%"></i></i><span class="eff-h"><b>8.38</b> of 20.5 h<small>30.2 s × 1,000</small></span></div><span class="eff-p"><b>40.9</b>%<small>recording</small></span></div>
     </div>
   </div>
-  <figcaption><strong>Figure 6.2 · Collection over 75 household tasks.</strong> (a) Success rate, overall and by difficulty. (b) Time to 1,000 successes and the share of it spent recording.</figcaption>
+  </div>
+  <figcaption><strong>Figure 6.2 · Collection over 75 household tasks.</strong> Compare success rates by difficulty or total time for 1,000 successful demonstrations across all tasks. Failed and unrecorded attempts count toward lost time.</figcaption>
 </figure><p class="appendix-link">Success rates by task difficulty: <a href="#appendix-a4">Appendix A.4 →</a></p>
 
 <h3>Collection efficiency</h3>
