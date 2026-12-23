@@ -7,6 +7,7 @@
 
 
 import * as THREE from 'three';
+import { bareHand } from './skin.js';
 import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
 import { GLTFLoader } from '../vendor/loaders/GLTFLoader.js';
 import * as G from './web/glove.js';
@@ -15,13 +16,29 @@ const OR = 0xff6a2b, PLASTER = 0xe6e2da, CLIP = 'clip_pour', FI = 4;
 
 export async function mountFour(fig) {
   const BASE = 'assets/data/';
-  const [D, rbuf, glove, C, S] = await Promise.all([
+  const [D, rbuf, glove, C, S, hands] = await Promise.all([
     fetch(BASE + 'transfer3d.json').then(r => r.json()),
     fetch(BASE + 'revo3_pose.bin').then(r => r.arrayBuffer()),
-    G.loadGlove(BASE, { hands: true }),
+    G.loadGlove(BASE),
     G.loadClip(BASE, CLIP),
     fetch(BASE + `scene_${CLIP}.json`).then(r => r.json()),
+    fetch(BASE+'mano-pour.bin').then(r=>{ if(!r.ok)throw Error('MANO pose unavailable'); return r.arrayBuffer(); }),
   ]);
+  // The display poses are fitted MANO surfaces for the same fixed pour frame.
+  // Joint angles and contact positions continue to come from the recording.
+  const poses = {};
+  let offset = 0;
+  for (const side of ['left','right']) {
+    const [n, count] = new Uint32Array(hands,offset,2);
+    offset += 8;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(hands,offset,n),3));
+    offset += n*4;
+    geo.setIndex(new THREE.BufferAttribute(new Uint16Array(hands,offset,count),1));
+    offset += count*2;
+    geo.computeVertexNormals();
+    poses[side] = geo;
+  }
   const cards = [...fig.querySelectorAll('.rf-four-g > li')];
   if (cards.length !== 4) return;
 
@@ -36,7 +53,7 @@ export async function mountFour(fig) {
     const k = new THREE.DirectionalLight(0xffffff, 1.5); k.position.set(-0.4, -0.6, 1.0); s.add(k);
   };
   const plaster = () => new THREE.MeshStandardMaterial({ color: PLASTER, roughness: 0.72, metalness: 0, side: THREE.DoubleSide });
-  const skin = () => new THREE.MeshPhysicalMaterial({ color: 0xe2ad92, roughness: 0.55, metalness: 0, sheen: 0.4, sheenColor: new THREE.Color(0xffd9c8), sheenRoughness: 0.6, side: THREE.DoubleSide });
+  const skin = bareHand;
   const objMat = () => new THREE.MeshStandardMaterial({ color: 0x9a9ea6, roughness: 0.45, metalness: 0.05, side: THREE.DoubleSide });
 
 
@@ -83,7 +100,8 @@ export async function mountFour(fig) {
   function hand(side, mat) {
     const h = new G.Hand(glove, side);
     for (const k of ['exo', 'tracker', 'cuff', 'taxel']) h.setLayer(k, { visible: false });
-    if (h.skin) h.skin.mesh.material = mat;
+    h.surface = new THREE.Mesh(poses[side],mat);
+    h.group.add(h.surface);
     h.setPose(q); setPQ(h.group, S.palm[side][FI]);
     return h;
   }
@@ -177,13 +195,12 @@ export async function mountFour(fig) {
 
 
   const s2 = new THREE.Scene(); lights(s2); s2.environmentIntensity = 0.35;
-  const simHand = () => new THREE.MeshStandardMaterial({ color: 0xb8bcc4, roughness: 0.6, metalness: 0, flatShading: true });
+  const simHand = bareHand;
   const hL2 = hand('left', simHand()), hR2 = hand('right', simHand());
   s2.add(hL2.group, hR2.group, objects(() => new THREE.MeshStandardMaterial({ color: 0x7d838c, roughness: 0.5, flatShading: true })), table(true));
-  for (const h of [hL2, hR2]) { const sm = h.skin.mesh, w = new THREE.SkinnedMesh(sm.geometry, new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.14 })); w.frustumCulled = false; sm.parent.add(w); w.bind(sm.skeleton, sm.bindMatrix); }
   [...contacts(hL2, 'left'), ...contacts(hR2, 'right')].forEach(p => s2.add(ring(p, 0.011)));
   s2.userData.view = { dir: side3(0.85, 0.05, 0.9), k: 0.8 };
-  s2.userData.thumb = { target: () => new THREE.Box3().setFromObject(hR2.skin.mesh).getCenter(new THREE.Vector3()), dir: side3(0.2, 0.9, 0.5), dist: 0.32 };
+  s2.userData.thumb = { target: () => new THREE.Box3().setFromObject(hR2.surface).getCenter(new THREE.Vector3()), dir: side3(0.2, 0.9, 0.5), dist: 0.32 };
 
 
   const s3 = new THREE.Scene(); lights(s3); s3.background = new THREE.Color(0x111114);

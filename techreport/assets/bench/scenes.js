@@ -1,7 +1,7 @@
 import * as T from 'three';
+import {bareHand} from '../three/skin.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
-import { Hand, loadGlove } from '../three/web/glove.js';
 
 const v = (...p) => new T.Vector3(...p);
 const Z = v(0, 0, 1);
@@ -12,11 +12,16 @@ const orange = glow(0xff843d), rim = glow(0xc3c4c7);
 const black = material(0x28292c, .58, .32);
 const steel = material(0xb5b9bf, .65, .29);
 const rubber = material(0x44454a, .12, .63);
-const graphite=material(0x494a50,.36,.5);
 const dark = material(0x414248, .5, .39);
-const human = material(0xb0b1b4, .19, .48);
-const joint = material(0xc9cbd0, .6, .34);
-joint.flatShading = true;
+// Fixed, fitted film surfaces. Never substitute a browser hand if a file is unavailable.
+const finishes = {
+  MANO: material(0x92969c,.11,.475),
+  alloy: material(0xbfc3ca,.73,.249),
+  titanium: material(0x878b92,.72,.24),
+  graphite: material(0x363a40,.58,.25),
+  elastomer: material(0x575d66,.16,.41),
+  wrist: material(0x292a2d,.12,.58),
+};
 
 function add(parent, geometry, mat, x, y, z) {
   const obj = new T.Mesh(geometry, mat);
@@ -44,26 +49,22 @@ function plinth(parent, x, accent) {
   cylinder(stand, .0401, .0023, .0212, dark);
 }
 
-function glove(data, side, bare) {
-  const h = new Hand(data, side);
-  if (!h.skin) throw Error('Missing hand skin');
-  h.skin.mesh.material = human;
-  h.setLayer('tracker', {visible:false});
-  h.setLayer('taxel', {visible:false});
-  h.layers.exo.forEach(obj => {
-    obj.visible = !bare;
-    if (!bare && !obj.geometry.attributes.normal) obj.geometry.computeVertexNormals();
-    obj.material = obj.parent.name.includes('palm') ? graphite : joint;
+async function mano(url, bare = false) {
+  const {scene} = await new GLTFLoader().loadAsync(url);
+  scene.traverse(o => {
+    if (!o.isMesh) return;
+    o.geometry.computeVertexNormals();
+    o.material = bare ? bareHand() : finishes[o.material.name];
   });
-  h.layers.cuff.forEach(obj => {
-    obj.visible = !bare;
-    obj.material = rubber;
-  });
-  return h;
+  return scene;
 }
 
-async function collection(data) {
-  const {scene:robot} = await new GLTFLoader().loadAsync(new URL('./revo3-open.glb',import.meta.url).href);
+async function collection() {
+  const [bare, worn, {scene:robot}] = await Promise.all([
+    mano(new URL('./mano-bare.glb',import.meta.url).href,true),
+    mano(new URL('./mano-worn.glb',import.meta.url).href),
+    new GLTFLoader().loadAsync(new URL('./revo3-open.glb',import.meta.url).href),
+  ]);
   const shell = material(0xbabcc3,.55,.28);
   robot.traverse(o => {
     if (!o.isMesh) return;
@@ -85,13 +86,7 @@ async function collection(data) {
       turn.add(robot);
       continue;
     }
-    const h = glove(data,'right',i===0);
-    const pose = new Float32Array(42);
-    pose.set([.045,.115,.035,-.055, .05,.14,.08,.01, .055,.17,.12,.05, .09,.205,.16,.077, .095,.135,.10,.2,.27],21);
-    h.setPose(pose);
-    h.group.rotation.z = Math.PI / 2+.10;
-    h.group.position.set(.012,0,-.013);
-    turn.add(h.group);
+    turn.add(i === 0 ? bare : worn);
   }
   return {scene,span:.846, center:v(0,0,.098), elevation:.205, yaw:0,
     turn(angle) { turns.forEach(obj=>obj.rotation.z=angle); }};
@@ -148,56 +143,32 @@ function fixture(scene) {
   return targets;
 }
 
-function precision(data) {
+async function precision() {
   const scene = new T.Group();
   const targets = fixture(scene);
-  const h = glove(data,'left',false);
-  const q = new Float32Array(42);
-  q.set([.19,.21,.32,0, .41,1.31,.58,.02, .45,1.32,.68,-.04, .38,1.27,.72,-.09, -.2,.65,-.14,.3,.92]);
-  h.setPose(q);
-  h.setLayer('tracker', {visible:true});
-  h.layers.tracker.forEach(obj=>{obj.geometry.computeVertexNormals();obj.material=dark;});
-  // Close the cut end of the display hand with the black wrist band.
-  const band = cylinder(h.group,.033,.024,.022,black);
-  band.scale.x=.62;
-  band.position.set(.006,.013,.022);
-  const seam = cylinder(h.group,.0335,.0014,.016,graphite);
-  seam.scale.x=.62;
-  seam.position.set(.006,.013,.016);
-  const pose = new T.Group();
+  // CoMaR pressure shot, mirrored as an entire assembly. Origin = distal index contact.
+  const pose = await mano(new URL('./mano-press-left.glb',import.meta.url).href);
   scene.add(pose);
-  pose.add(h.group);
-  h.group.rotation.y = Math.PI/2+.575;
-  h.group.updateMatrixWorld(true);
-  // Rest the actual distal index cuff on the surface, at its lowest vertex.
-  const tip = h.cuffs.find(c=>h.nodes[c.def.link].name==='left_index_DIP_Link').mesh;
-  const points = tip.geometry.attributes.position;
-  const bottom = v(0,0,Infinity), p = v();
-  for (let k=0;k<points.count;k++) {
-    p.fromBufferAttribute(points,k).applyMatrix4(tip.matrixWorld);
-    if (p.z < bottom.z) bottom.copy(p);
-  }
-  h.group.position.sub(bottom);
-  const center=v(-.036,0,-.026);
+  const center=v(-.047,0,-.055);
   function touch(face,point) {
     const active=targets[face*5+point];
     for(const t of targets) {
       t.dot.material = t === active ? orange : rim;
       t.halo.visible = t === active;
     }
-    pose.rotation.set(0,0,face ? -.40 : .21);
+    pose.rotation.set(0,0,face ? -.12 : .34);
     if (face) pose.rotateOnWorldAxis(v(1,0,0),Math.PI/2);
     pose.position.copy(active.position);
-    center.set(-.036,face ? -.047 : 0,face ? -.067 : -.026);
+    center.set(-.048,face ? -.026 : 0,face ? -.045 : -.041);
     const normal = face ? v(0,-1,0) : Z;
     pose.position.addScaledVector(normal,.0004);
   }
   touch(0,2);
-  return {scene,span:.50,center,elevation:.38,yaw:.37,touch};
+  return {scene,span:.459,center,elevation:.41,yaw:.39,touch};
 }
 
 // A single WebGL context serves both views. Only draw on interaction or resize.
-let renderer, data, environment;
+let renderer, environment;
 const views = new Set();
 function studio() {
   if (renderer) return;
@@ -219,8 +190,7 @@ function studio() {
 
 export async function makeView(canvas,rig,fallback) {
   studio();
-  data ??= loadGlove('assets/data/',{hands:true});
-  const model=rig ? precision(await data) : await collection(await data);
+  const model=rig ? await precision() : await collection();
   const scene = new T.Scene();
   scene.environment=environment;
   scene.environmentIntensity=.43;
@@ -261,7 +231,7 @@ export async function makeView(canvas,rig,fallback) {
     if (canvas.width!==w || canvas.height!==h) {canvas.width=w;canvas.height=h;}
     if (renderer.domElement.width!==w || renderer.domElement.height!==h)
       renderer.setSize(w,h,false);
-    const span=face ? .493 : model.span;
+    const span=face ? .473 : model.span;
     camera.right=span/2;camera.left=-camera.right;
     camera.top=span*h/(2*w);camera.bottom=-camera.top;
     camera.updateProjectionMatrix();

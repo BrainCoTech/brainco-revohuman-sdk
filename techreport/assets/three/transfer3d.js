@@ -5,6 +5,7 @@
 
 
 import * as THREE from 'three';
+import { bareHand } from './skin.js';
 import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
 import * as G from './web/glove.js';
 
@@ -70,7 +71,7 @@ export async function mountTransfer(fig) {
 
 
   const s1 = new THREE.Scene(); lights(s1);
-  RV.parts.filter(p => p.kind === 'mano').forEach(p => s1.add(new THREE.Mesh(part(p), new THREE.MeshStandardMaterial({ color: 0xe6e2da, roughness: 0.72, metalness: 0, side: THREE.DoubleSide }))));
+  RV.parts.filter(p => p.kind === 'mano').forEach(p => s1.add(new THREE.Mesh(part(p), bareHand())));
   s1.add(makeCube(false), makeContacts());
 
 
