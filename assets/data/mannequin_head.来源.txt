@@ -1,5 +1,0 @@
-mannequin_head.glb
-来源：mint.gg「Male Display Mannequin」https://mint.gg/free-3d-models/male-display-mannequin
-许可：CC0 1.0（可商用，无需署名）
-处理：2026-12-17 从头顶往下 0.272 裁出头部（含一截脖子），切口压平，只留位置和法线。页面里不直接显示，只当模具：原人体模型的头部顶点沿射线投到它表面上，去掉五官。
-用途：报告图 4.1（assets/three/sys3d.js），替换 human.glb（Quaternius，CC0）原来带五官的头。
