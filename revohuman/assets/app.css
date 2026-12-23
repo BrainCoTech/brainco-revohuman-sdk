@@ -1,0 +1,321 @@
+/* RevoHuman 官网 · BrainCo 设计语言 · 长页版（2026-11-09）
+   结构照 brainco.tech/product/revo2、revo3：全屏首屏（背景视频 + 居中标题 + 两个胶囊按钮），
+   往下是一个个居中标题的板块，大画框视频、大数字参数、版本卡片。
+   颜色：纯黑底、深灰通栏导航、品牌蓝 #1A74BF、浅蓝渐变字 #ACD0F4 → #5DA1E6。文案和板块与一屏版一致。 */
+:root {
+  --bg: #000;
+  --bar: #252b2d;
+  --foot: #1b1f21;
+  --panel: #1c1e20;
+  --panel-2: #26292c;
+  --line: rgba(255, 255, 255, .08);
+  --line-2: rgba(255, 255, 255, .22);
+  --text: #fff;
+  --soft: #ffffff;
+  --muted: #ffffff;
+  --faint: #ffffff;
+  --blue: #1a74bf;
+  --blue-hi: #2386d8;
+  --blue-light: #5da1e6;
+  --grad: linear-gradient(90deg, #acd0f4, #5da1e6);
+  --card: linear-gradient(180deg, #2a2d30 0%, #1a1c1e 100%);
+  --card-pro: linear-gradient(160deg, #23508f 0%, #142b4f 55%, #0d1a30 100%);
+  --r: 16px;
+  --r-s: 10px;
+  --wrap: 1180px;
+  --gut: clamp(16px, 4vw, 48px);
+  --ease: cubic-bezier(.22, .7, .12, 1);
+  --sans: "Roboto Flex", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --head: "Noto Sans SC", "Roboto Flex", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+body.zh { font-family: var(--head); }
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 3px; }
+::selection { background: var(--blue); color: #fff; }
+.grain, .glow { display: none; }
+.wrap { width: 100%; max-width: calc(var(--wrap) + var(--gut) * 2); margin: 0 auto; padding: 0 var(--gut); }
+
+/* 导航：深灰通栏，吸顶 */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(37, 43, 45, .96); backdrop-filter: blur(8px); }
+.nav-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 60px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; justify-self: start; }
+.brand svg { width: 20px; height: 20px; }
+.links { display: flex; gap: 40px; }
+.links a { color: var(--soft); font-size: 14px; padding: 6px 0; border-bottom: 2px solid transparent; transition: color .25s; }
+.links a:hover { color: var(--text); }
+.links a[aria-current="page"] { color: var(--text); border-bottom-color: var(--blue-light); }
+.nav-end { display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
+.lang { display: inline-flex; gap: 8px; font-size: 13px; color: var(--faint); }
+.lang b { font-weight: 500; transition: color .25s; }
+.lang b.on { color: var(--text); }
+
+/* 按钮：胶囊形 */
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 30px; font-weight: 500; font-size: 16px; white-space: nowrap;
+  color: #fff; background: var(--blue); border-radius: 999px; box-shadow: inset 0 0 0 1px var(--blue); transition: background .25s, box-shadow .25s; }
+.btn:hover { background: var(--blue-hi); box-shadow: inset 0 0 0 1px var(--blue-hi); }
+.btn.quiet { background: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85); }
+.btn.quiet:hover { background: rgba(255, 255, 255, .08); }
+.btn.small { height: 34px; padding: 0 18px; font-size: 13px; }
+.link { color: var(--soft); border-bottom: 1px solid var(--line-2); padding-bottom: 1px; font-size: 14px; transition: color .25s, border-color .25s; white-space: nowrap; }
+.link:hover { color: var(--text); border-color: var(--blue-light); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 24px; }
+
+/* 滚动到时淡入一次 */
+.js .in { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }
+.js .in.seen { opacity: 1; transform: none; }
+
+/* 渐变字：产品名和板块标题（BrainCo revo2 的 “Revo 2 / Lightweight / Bionic”） */
+.grad, .title em, .page-title em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* 全屏首屏 */
+.hero { position: relative; min-height: calc(100vh - var(--header-height, 60px)); min-height: calc(100svh - var(--header-height, 60px)); display: grid; place-items: center; overflow: hidden; text-align: center; }
+.hero-bg { position: absolute; inset: 0; z-index: 0; }
+.hero-bg video, .hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+.hero-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 70% at 50% 45%, rgba(0, 0, 0, .15), rgba(0, 0, 0, .85)), linear-gradient(180deg, rgba(0, 0, 0, 0) 60%, #000); }
+.hero-in { position: relative; z-index: 1; padding: 80px var(--gut); max-width: 1180px; }
+.title { margin: 0; font-family: var(--head); font-weight: 700; line-height: 1.15; }
+.title .t1 { display: block; font-size: clamp(44px, 6vw, 84px); }
+.title .t2 { display: block; font-size: clamp(24px, 3vw, 40px); font-weight: 500; margin-top: 6px; }
+.title .zh { display: block; font-size: clamp(28px, 3.5vw, 52px); }
+.title em, .page-title em { font-weight: 700; }
+.gloss { margin: 20px 0 0; color: var(--soft); font-size: 16px; }
+.tags { display: inline-flex; align-items: center; gap: 22px; margin: 22px 0 0; font-family: var(--head); font-size: 20px; font-weight: 500; }
+.tags i { width: 1px; height: 1em; background: var(--line-2); }
+.hero .actions { margin-top: 40px; }
+.crumb { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.crumb a:hover { color: var(--text); }
+.page-title { margin: 0; font-family: var(--head); font-weight: 600; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.12; }
+.sub { margin: 18px auto 0; color: var(--soft); font-size: 18px; max-width: 640px; }
+.fine { margin: 18px 0 0; color: var(--muted); font-size: 14px; }
+.scroll-hint { position: absolute; left: 50%; bottom: 28px; z-index: 1; width: 22px; height: 36px; margin-left: -11px; border-radius: 12px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .5); }
+.scroll-hint::after { content: ""; position: absolute; left: 50%; top: 8px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: #fff; animation: hint 1.8s var(--ease) infinite; }
+@keyframes hint { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(12px); opacity: 0; } 100% { opacity: 0; } }
+
+/* 板块：居中标题 + 一句说明 */
+.sec { padding: 120px 0; }
+.sec + .sec { padding-top: 40px; }
+.sec-h { text-align: center; max-width: 760px; margin: 0 auto 48px; }
+.sec-h h2 { margin: 0; font-family: var(--head); font-weight: 500; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.25; }
+.sec-h p { margin: 14px 0 0; color: var(--soft); font-size: 17px; }
+.sec-h .ask { color: var(--blue-light); }
+.sec-f { margin-top: 48px; }
+.divider { height: 1px; background: var(--line); max-width: var(--wrap); margin: 0 auto; }
+
+/* 大数字：BrainCo “Full-hand weight 383 g” 的写法 */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 32px; margin: 56px auto 0; max-width: 980px; text-align: center; }
+.facts div { display: flex; flex-direction: column-reverse; gap: 6px; }
+.facts b { font-family: var(--head); font-weight: 500; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.1; white-space: nowrap; }
+.facts span { color: var(--muted); font-size: 14px; }
+
+/* 视频画框 */
+.media { position: relative; overflow: hidden; background: #0b0c0d; border-radius: var(--r); }
+.media video, .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media .cap { position: absolute; left: 20px; bottom: 16px; z-index: 2; font-size: 14px; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }
+.media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 65%, rgba(0, 0, 0, .5)); }
+.media.top video, .media.top img { object-position: 50% 0; }
+.media.bottom video, .media.bottom img { object-position: 50% 100%; }
+
+/* 首页 · 数据拼贴 */
+.mosaic { display: grid; grid-template-columns: 2.2fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 12px; height: clamp(360px, 46vw, 600px); }
+.mosaic .media:first-child { grid-row: 1 / 4; }
+.mosaic .media:first-child video, .mosaic .media:first-child img { transform: scale(1.15); transform-origin: 50% 0; }
+/* 首页 · 设备 */
+.kit { aspect-ratio: 16 / 9; }
+.kit img { object-position: 50% 35%; }
+.kit video { opacity: 0; transition: opacity .3s; }
+.kit.playing video { opacity: 1; }
+
+/* 首页 · 雷达图 */
+.radar { position: relative; width: min(560px, 100%); aspect-ratio: 400 / 360; margin: 0 auto; }
+.radar svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: 28px; }
+.legend button { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); white-space: nowrap; transition: color .2s; }
+.legend button i { width: 18px; border-top-width: 2px; border-top-style: solid; }
+.legend button:hover, .legend button.on { color: var(--text); }
+.note { margin: 18px 0 0; text-align: center; color: var(--faint); font-size: 13px; }
+.note a { color: var(--soft); border-bottom: 1px solid var(--line-2); margin-left: .5em; }
+
+/* 分段切换：胶囊形 */
+.seg { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--panel-2); }
+.seg button { padding: 8px 20px; border-radius: 999px; font-size: 14px; color: var(--soft); transition: color .2s, background .2s; }
+.seg button:hover { color: var(--text); }
+.seg button[aria-selected="true"] { color: #fff; background: var(--blue); }
+.seg-row { display: flex; justify-content: center; margin-bottom: 24px; }
+
+/* Data 页 · 样本浏览 */
+.stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--card); border-radius: var(--r) var(--r) 0 0; cursor: pointer; }
+.stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .35s; }
+.stage[data-view="sw"] #vmain { object-fit: cover; object-position: 50% 0; }
+.stage[data-view="cam"] #vmain { object-fit: cover; object-position: 50% 100%; }
+.stage #vtact { opacity: 0; }
+.stage[data-view="touch"] #vtact { opacity: 1; }
+.stage[data-view="touch"] #vmain { opacity: 0; }
+.ctrl { display: flex; align-items: center; gap: 16px; padding: 12px 18px; background: #1a1c1e; border-top: 1px solid var(--line); border-radius: 0 0 var(--r) var(--r); }
+.ctrl .play { width: 36px; height: 36px; display: grid; place-items: center; flex: none; border-radius: 50%; background: var(--blue); }
+.ctrl .play:hover { background: var(--blue-hi); }
+.ctrl .play svg { width: 14px; height: 14px; fill: #fff; }
+.scrub { position: relative; flex: 1; height: 24px; cursor: pointer; touch-action: none; }
+.scrub::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 3px; background: var(--line-2); }
+.scrub i { position: absolute; left: 0; top: 50%; height: 3px; margin-top: -1.5px; width: 0; border-radius: 3px; background: var(--blue-light); }
+.time { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.speed { color: var(--soft); font-size: 13px; padding: 3px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2); }
+.speed:hover { color: var(--text); }
+.tasks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.task { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0b0c0d; text-align: left; border-radius: var(--r-s); }
+.task img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; opacity: .55; transition: opacity .25s; }
+.task span { position: absolute; left: 12px; bottom: 10px; font-size: 14px; font-weight: 500; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
+.task:hover img { opacity: .85; }
+.task[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--blue-light); }
+.task[aria-pressed="true"] img { opacity: 1; }
+
+/* 卡片：圆角深灰渐变 */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.card { padding: 32px; background: var(--card); border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); }
+.card h3 { margin: 0 0 6px; font-family: var(--head); font-weight: 500; font-size: 22px; }
+.card h3 span { display: block; color: var(--muted); font-weight: 400; font-size: 14px; margin-top: 2px; }
+.card dl { margin: 18px 0 0; display: grid; grid-template-columns: 1fr auto; }
+.card dt, .card dd { margin: 0; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.card dt { color: var(--muted); }
+.card dd { text-align: right; }
+.card p { margin: 6px 0 18px; color: var(--soft); font-size: 15px; }
+.card.pick { background: var(--card-pro); box-shadow: none; }
+.card .link { display: inline-block; }
+.center-note { margin: 32px 0 0; text-align: center; color: var(--muted); font-size: 14px; }
+
+/* 数据参数格：BrainCo “Technical Specifications” 的写法 */
+.spec-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.spec-grid div { padding: 36px 16px; text-align: center; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+.spec-grid div:nth-child(4n) { border-right: 0; }
+.spec-grid b { display: block; font-family: var(--head); font-weight: 500; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; }
+.spec-grid span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
+
+/* Device 页 · 展示 */
+.show { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0b0c0d; border-radius: var(--r); }
+.show video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s var(--ease); }
+.show video.on { opacity: 1; }
+.show .cap { position: absolute; left: 24px; bottom: 20px; z-index: 2; font-size: 15px; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+
+/* Device 页 · 版本卡片（BrainCo “Product Versions”） */
+.cfg { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.cfg .media { border-radius: 0; aspect-ratio: 4 / 3; }
+.cfg .media::after { display: none; }
+.cfg-in { display: flex; flex-direction: column; flex: 1; padding: 26px 28px 30px; }
+.cfg h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.cfg h3 small { color: #acd0f4; font-weight: 400; font-size: 13px; }
+.cfg h3 span { display: inline; margin: 0; color: inherit; font-size: inherit; font-weight: inherit; }
+.cfg .price { font-family: var(--head); font-weight: 500; font-size: 28px; white-space: nowrap; }
+.cfg .price small { font-weight: 400; color: var(--muted); font-size: 14px; }
+.cfg p { flex: 1; }
+.cfg .btn { align-self: flex-start; }
+
+/* 页脚：深灰通栏 */
+.foot { margin-top: 80px; background: var(--foot); }
+.foot-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 88px; color: var(--muted); font-size: 14px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 20px; }
+.foot nav { display: flex; gap: 28px; }
+.foot a:hover { color: var(--text); }
+.foot b { color: var(--text); font-weight: 500; }
+
+/* 弹层 */
+dialog.sheet { position: fixed; inset: 0 0 0 auto; margin: 0; height: 100vh; max-height: none; width: min(92vw, 640px); max-width: none; padding: 0; border: 0; background: #16181a; color: var(--text); box-shadow: -1px 0 0 var(--line); }
+dialog.sheet.wide { width: min(96vw, 1100px); }
+dialog.sheet[open] { animation: sheet .45s var(--ease); }
+@keyframes sheet { from { transform: translateX(100%); } }
+dialog::backdrop { background: rgba(0, 0, 0, .65); }
+.sheet-in { height: 100%; display: flex; flex-direction: column; gap: 20px; padding: 32px 36px; overflow: auto; }
+.sheet-h { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+.sheet-h h2 { margin: 0; font-family: var(--head); font-size: 28px; font-weight: 500; line-height: 1.25; }
+.close { width: 38px; height: 38px; position: relative; flex: none; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-2); }
+.close::before, .close::after { content: ""; position: absolute; left: 28%; right: 28%; top: 50%; height: 1px; background: var(--text); transform: rotate(45deg); }
+.close::after { transform: rotate(-45deg); }
+.close:hover { background: rgba(255, 255, 255, .08); }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.fld { display: flex; flex-direction: column; padding: 14px 0 6px; border-bottom: 1px solid var(--line-2); }
+.fld:focus-within { border-color: var(--blue-light); }
+.fld.full { grid-column: 1 / -1; }
+.fld > label { color: var(--muted); font-size: 13px; }
+.fld input, .fld select, .fld textarea { margin-top: 6px; background: transparent; border: 0; outline: 0; color: var(--text); font: inherit; font-size: 16px; padding: 2px 0; resize: none; }
+.fld select option { background: #16181a; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chips label { cursor: pointer; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips span { display: inline-block; padding: 6px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2); font-size: 14px; color: var(--soft); }
+.chips input:checked + span { background: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); color: #fff; }
+.chips input:focus-visible + span { outline: 2px solid var(--blue-light); outline-offset: 2px; }
+.form-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; }
+.form-msg { color: var(--muted); font-size: 13px; }
+.cmp-wrap { overflow-x: auto; }
+.cmp { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px; }
+.cmp th, .cmp td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cmp thead th { font-family: var(--head); font-weight: 500; font-size: 16px; }
+.cmp tbody th { color: var(--muted); font-weight: 400; width: 17%; }
+.cmp td.na { color: var(--faint); }
+.cmp tr.g th { color: var(--blue-light); font-weight: 500; padding-top: 22px; }
+
+/* ===== 单页版（11-09 晚）：挂在公司官网下的产品页，顶部只有公司固定栏 ===== */
+/* 公司固定导航栏（示意，上线时由 brainco.tech 页面框架提供） */
+.corp { position: sticky; top: 0; z-index: 50; background: #252b2d; }
+.corp-in { display: flex; align-items: center; gap: 48px; height: 60px; max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 7vw, 100px); }
+.corp-logo img { width: 91px; height: auto; }
+.corp-links { display: flex; gap: clamp(20px, 3.4vw, 56px); margin-left: auto; font-family: "Noto Sans SC", sans-serif; font-size: 15px; }
+.corp-links a { color: #fff; transition: opacity .2s; }
+.corp-links a:hover { opacity: .75; }
+.corp-cta { display: inline-flex; align-items: center; height: 38px; padding: 0 22px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 14px; white-space: nowrap; transition: background .2s; }
+.corp-cta:hover { background: var(--blue-hi); }
+.sec-h p em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 600; }
+.sec-h h2 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sec-h .ask + p { margin-top: 10px; }
+/* 完整对比：页内展开 */
+.cmp-box { margin-top: 40px; }
+.cmp-box summary { list-style: none; display: flex; justify-content: center; cursor: pointer; }
+.cmp-box summary::-webkit-details-marker { display: none; }
+.cmp-box summary span { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 22px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2); font-size: 14px; color: var(--soft); transition: color .2s, box-shadow .2s; }
+.cmp-box summary span::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .3s; }
+.cmp-box[open] summary span::after { transform: translateY(2px) rotate(-135deg); }
+.cmp-box summary:hover span { color: var(--text); box-shadow: inset 0 0 0 1px var(--blue-light); }
+.cmp-box .cmp-wrap { margin-top: 28px; padding: 8px 28px 20px; background: var(--card); border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); }
+/* 收尾 */
+.closing { padding-bottom: 140px; }
+.closing .sec-h { margin-bottom: 36px; max-width: 1000px; }
+/* 链接待定的提示 */
+.toast { position: fixed; left: 50%; bottom: 28px; z-index: 70; transform: translate(-50%, 20px); opacity: 0; padding: 10px 18px; border-radius: 999px; background: #26292c; box-shadow: inset 0 0 0 1px var(--line-2); font-size: 14px; color: var(--soft); transition: opacity .25s, transform .25s; pointer-events: none; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 1100px) { .corp-links { display: none; } .corp-cta { margin-left: auto; } }
+
+/* 平板 / 手机 */
+@media (max-width: 960px) {
+  .links { display: none; }
+  .nav-in { grid-template-columns: 1fr auto; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spec-grid div:nth-child(4n) { border-right: 1px solid var(--line); }
+  .spec-grid div:nth-child(2n) { border-right: 0; }
+  .tasks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .nav-end .btn { display: none; }
+  .sec { padding: 72px 0; }
+  .sec-h { margin-bottom: 32px; }
+  .mosaic { grid-template-columns: minmax(0, 1fr); grid-template-rows: 220px repeat(3, 140px); height: auto; }
+  .mosaic .media:first-child { grid-row: auto; }
+  .tags { gap: 14px; font-size: 17px; }
+  .title .zh { font-size: 30px; }
+  .facts { gap: 24px; grid-template-columns: repeat(2, 1fr); }
+  .ctrl { gap: 10px; padding: 10px 12px; }
+  .time { display: none; }
+  .form { grid-template-columns: 1fr; }
+  dialog.sheet, dialog.sheet.wide { width: 100vw; }
+  .sheet-in { padding: 24px 20px; }
+  .foot-in { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .js .in { opacity: 1; transform: none; }
+}

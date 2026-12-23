@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" data-edition="github-io" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>RevoHuman | GitHub.io International</title>
+<meta name="description" content="RevoHuman: a system for the CoMaR dataset. Human manipulation data, and the glove kit that captures it.">
+<link rel="stylesheet" href="assets/app.css?v=1222a">
+<link rel="stylesheet" href="assets/sections.css?v=1222d">
+
+<script>
+  // 在产品内容首次绘制前确定版本，避免加载中文页时短暂显示英文。
+  (() => {
+    const root = document.documentElement;
+    root.classList.add('js');
+    root.dataset.build = 'github-io-1223';
+    const params = new URLSearchParams(location.search);
+    // 在解析正文前选定布局。三维模块下载期间不显示静态版的手套和分步图文。
+    if (params.get('3d') !== '0' && window.WebGL2RenderingContext && 'noModule' in document.createElement('script')) {
+      root.classList.add('has3d');
+      document.addEventListener('error', event => {
+        if (event.target.matches?.('script[type="module"]')) root.classList.remove('has3d');
+      }, true);
+    }
+    // 刷新时直接恢复阅读位置，避免逐屏滚过之前的内容。
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      root.classList.add('is-reload');
+      root.style.scrollBehavior = 'auto';
+      // 先完成中文文本换行，再让浏览器跟随内容变化调整滚动位置。
+      root.style.overflowAnchor = 'none';
+      window.addEventListener('pageshow', () => requestAnimationFrame(() => {
+        root.style.removeProperty('scroll-behavior');
+        root.style.removeProperty('overflow-anchor');
+      }), { once: true });
+    }
+
+  })();
+</script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main>
+  
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <img class="still" src="assets/media/hero.webp" alt="" loading="lazy">
+      <canvas id="hero-canvas"></canvas>
+    </div>
+    <span class="hero-hint">Drag to rotate · double-click to reset</span>
+    <div class="hero-in in">
+      <h1 class="title">
+        <span class="t1">RevoHuman:</span>
+        <span class="t2">A System for <em>CoMaR</em> Dataset.</span>
+      </h1>
+      <p class="gloss"><span class="comar-name" lang="en"><strong>Co</strong>ntact <strong>Ma</strong>p <strong>R</strong>epresentation</span></p>
+      <p class="tags"><span>High-fidelity</span><i></i><span>Scalable</span><i></i><span>Efficient</span></p>
+      <div class="actions">
+        <a class="btn" href="mailto:jia.zuo@brainco.cn">Contact Us</a>
+        <a class="btn quiet" href="https://braincotech.github.io/brainco-revohuman-sdk/#hero-media" target="_blank" rel="noopener">Tech report</a>
+        <a class="btn quiet jump" href="#device"><span>Devices</span><i aria-hidden="true"></i></a>
+        <a class="btn quiet jump" href="#data"><span>Data</span><i aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="sec" id="device">
+    <div class="dev-pin">
+    <div class="wrap">
+      <header class="sec-h in">
+        <h2 class="grad">Device</h2>
+        <p>One glove, three ways to buy. The exoskeleton runs along the side of each finger, so the palm stays free.</p>
+      </header>
+      <div class="dev in" id="dev" data-cfg="ptv1">
+        <div class="cfg-pick" role="tablist" aria-label="Configuration">
+          <button type="button" role="tab" data-cfg="p1" aria-selected="false"><i class="ph" aria-hidden="true"><svg viewBox="0 0 84 63"><path d="M30 56 V40 L24 30 a3 3 0 0 1 5-3 L34 33 V14 a3 3 0 0 1 6 0 V30 V10 a3 3 0 0 1 6 0 V30 V13 a3 3 0 0 1 6 0 V31 V19 a3 3 0 0 1 6 0 V40 L54 56 Z" class="h"/><path d="M37 18 L37 25 L36 33 M43 14 L43 22 L42 31 M49 17 L49 24 L48 31 M55 23 L55 29 L54 34 M27 31 L32 37" class="l"/><circle cx="37" cy="18" r="1.8" class="j"/><circle cx="37" cy="25" r="1.8" class="j"/><circle cx="43" cy="14" r="1.8" class="j"/><circle cx="43" cy="22" r="1.8" class="j"/><circle cx="49" cy="17" r="1.8" class="j"/><circle cx="49" cy="24" r="1.8" class="j"/><circle cx="55" cy="23" r="1.8" class="j"/><circle cx="55" cy="29" r="1.8" class="j"/><circle cx="27" cy="31" r="1.8" class="j"/></svg></i><b>P1 Glove</b><span>21-DoF joint angles for teleoperation</span></button>
+          <button type="button" role="tab" data-cfg="ptv1" aria-selected="true"><i class="ph" aria-hidden="true"><svg viewBox="0 0 84 63"><path d="M30 56 V40 L24 30 a3 3 0 0 1 5-3 L34 33 V14 a3 3 0 0 1 6 0 V30 V10 a3 3 0 0 1 6 0 V30 V13 a3 3 0 0 1 6 0 V31 V19 a3 3 0 0 1 6 0 V40 L54 56 Z" class="h"/><path d="M37 18 L37 25 L36 33 M43 14 L43 22 L42 31 M49 17 L49 24 L48 31 M55 23 L55 29 L54 34 M27 31 L32 37" class="l"/><circle cx="37" cy="18" r="1.8" class="j"/><circle cx="37" cy="25" r="1.8" class="j"/><circle cx="43" cy="14" r="1.8" class="j"/><circle cx="43" cy="22" r="1.8" class="j"/><circle cx="49" cy="17" r="1.8" class="j"/><circle cx="49" cy="24" r="1.8" class="j"/><circle cx="55" cy="23" r="1.8" class="j"/><circle cx="55" cy="29" r="1.8" class="j"/><circle cx="27" cy="31" r="1.8" class="j"/><circle cx="37" cy="13" r="2.2" class="t"/><circle cx="43" cy="9" r="2.2" class="t"/><circle cx="49" cy="12" r="2.2" class="t"/><circle cx="55" cy="18" r="2.2" class="t"/><circle cx="25.5" cy="28.5" r="2.2" class="t"/><rect x="27" y="44" width="9" height="6" rx="1.5" class="c"/><circle cx="31.5" cy="47" r="1.6" class="c"/></svg></i><b>PTV1 Glove</b><span>Adds full-finger touch and wrist cameras</span></button>
+          <button type="button" role="tab" data-cfg="ptve1" aria-selected="false"><i class="ph" aria-hidden="true"><svg viewBox="0 0 84 63"><g transform="translate(14 2) scale(.92)"><path d="M30 56 V40 L24 30 a3 3 0 0 1 5-3 L34 33 V14 a3 3 0 0 1 6 0 V30 V10 a3 3 0 0 1 6 0 V30 V13 a3 3 0 0 1 6 0 V31 V19 a3 3 0 0 1 6 0 V40 L54 56 Z" class="h"/><path d="M37 18 L37 25 L36 33 M43 14 L43 22 L42 31 M49 17 L49 24 L48 31 M55 23 L55 29 L54 34 M27 31 L32 37" class="l"/><circle cx="37" cy="18" r="1.8" class="j"/><circle cx="37" cy="25" r="1.8" class="j"/><circle cx="43" cy="14" r="1.8" class="j"/><circle cx="43" cy="22" r="1.8" class="j"/><circle cx="49" cy="17" r="1.8" class="j"/><circle cx="49" cy="24" r="1.8" class="j"/><circle cx="55" cy="23" r="1.8" class="j"/><circle cx="55" cy="29" r="1.8" class="j"/><circle cx="27" cy="31" r="1.8" class="j"/><circle cx="37" cy="13" r="2.2" class="t"/><circle cx="43" cy="9" r="2.2" class="t"/><circle cx="49" cy="12" r="2.2" class="t"/><circle cx="55" cy="18" r="2.2" class="t"/><circle cx="25.5" cy="28.5" r="2.2" class="t"/><rect x="27" y="44" width="9" height="6" rx="1.5" class="c"/><circle cx="31.5" cy="47" r="1.6" class="c"/></g><path d="M8 22 Q22 4 36 22" class="l"/><rect x="10" y="20" width="24" height="8" rx="3" class="c"/><circle cx="17" cy="24" r="2" class="c"/><circle cx="27" cy="24" r="2" class="c"/><rect x="64" y="44" width="12" height="12" rx="2" class="c"/><path d="M66 48 h8 M66 52 h5" class="l"/></svg></i><b>PTVE1 System</b><span>Adds head unit, base station and capture PC</span></button>
+        </div>
+        <div class="dev-grid">
+          <div class="dev-stage">
+            <img class="still" data-cfg="p1" src="assets/media/dev_p1.webp" alt="P1 glove: exoskeleton" loading="lazy">
+            <img class="still" data-cfg="ptv1" src="assets/media/dev_ptv1.webp" alt="PTV1 glove: adds touch cuffs and a wrist camera" loading="lazy">
+            <img class="still" data-cfg="ptve1" src="assets/media/dev_ptve1.webp" alt="PTVE1 system worn: Ego head unit, two gloves, a waist pack and a base station" loading="lazy">
+            <canvas id="dev-canvas"></canvas>
+            <div class="hots">
+              <button type="button" class="hot" data-hot="encoder" data-in="p1 ptv1"><i></i><span><b>Joint encoders · ±0.5°</b><em>21 per hand, one on every joint.</em></span></button>
+              <button type="button" class="hot" data-hot="tracker" data-in="p1 ptv1"><i></i><span><b>Wrist tracker · 6-DoF pose</b><em>Gives the wrist pose in space; all three models have it.</em></span></button>
+              <button type="button" class="hot" data-hot="cuff" data-in="ptv1"><i></i><span><b>Touch cuffs · 241 taxels</b><em>Thin-film sensors around each finger pad, 0–20 N at 0.01 N reading resolution.</em></span></button>
+              <button type="button" class="hot" data-hot="wristcam" data-in="ptv1"><i></i><span><b>Wrist camera · 172° diagonal</b><em>Looks at the fingers and the object: VGA at 30 FPS, FOV H 136° · V 108°, rolling shutter.</em></span></button>
+              <button type="button" class="hot" data-hot="ego" data-in="ptve1"><i></i><span><b>Ego head unit · H 190° · V 120°</b><em>Stereo RGB 1920 × 1200 global shutter at 30 FPS for the first-person view, plus 6-DoF head pose; 5500 mAh battery, 350 g.</em></span></button>
+              <button type="button" class="hot" data-hot="glove" data-in="ptve1"><i></i><span><b>Gloves × 2 · 288.10 g</b><em>Exoskeleton, wrist tracker, touch cuffs and a wrist camera.</em></span></button>
+              <button type="button" class="hot" data-hot="pack" data-in="ptve1"><i></i><span><b>Waist pack · capture PC and power bank</b><em>The capture PC (500 g) stores everything locally, with upload to the cloud or direct export; the power bank is swappable.</em></span></button>
+              <button type="button" class="hot" data-hot="station" data-in="ptve1"><i></i><span><b>Tracking base station</b><em>Gives the wrist and head trackers their reference in space.</em></span></button>
+            </div>
+            <span class="dev-hint">Drag to rotate. Hover a label for details.</span>
+          </div>
+          <div class="dev-panel">
+            <div class="dev-pane" data-cfg="p1">
+              <h3>P1 Glove</h3>
+              <p class="dev-line">The teleoperation glove.</p>
+              <div class="dev-kpi"><div><b>21 × 2</b><span>DoF</span></div><div><b>±0.5°</b><span>Encoder accuracy</span></div><div><b>200 Hz</b><span>Joint sampling</span></div></div>
+              <dl>
+                <dt>Who it's for</dt><dd>Teams doing teleoperation</dd>
+                <dt>What you get</dt><dd>One pair of gloves with wrist trackers, the glove SDK and host software</dd>
+                <dt>What it outputs</dt><dd>21-DoF joint angles and the 6-DoF wrist pose over USB.</dd>
+              </dl>
+            </div>
+            <div class="dev-pane" data-cfg="ptv1">
+              <h3><span>PTV1 Glove</span><small>For integration</small></h3>
+              <p class="dev-line">Adds touch and wrist vision.</p>
+              <div class="dev-kpi"><div><b>241 × 2</b><span>Taxels</span></div><div><b>172°</b><span>Wrist camera FOV (diagonal)</span></div><div><b>200 Hz</b><span>Joint sampling (touch ≈215 Hz)</span></div></div>
+              <dl>
+                <dt>Who it's for</dt><dd>Robot makers and teams building on top of it</dd>
+                <dt>What you get</dt><dd>Gloves with wrist trackers, touch cuffs, wrist cameras, the glove SDK and host software</dd>
+                <dt>What it outputs</dt><dd>Motion, touch and wrist video over USB, open to custom integration and development</dd>
+              </dl>
+            </div>
+            <div class="dev-pane" data-cfg="ptve1">
+              <h3>PTVE1 System</h3>
+              <p class="dev-line">The full kit, ready to record.</p>
+              <div class="dev-kpi"><div><b>190°</b><span>Ego FOV</span></div><div><b>1920 × 1200</b><span>Ego stereo · 30 FPS</span></div><div><b>6D</b><span>Head pose</span></div></div>
+              <dl>
+                <dt>Who it's for</dt><dd>Data collection factories</dd>
+                <dt>What you get</dt><dd>Everything in PTV1, plus the Ego head unit, a base station, a waist pack with the capture PC and a swappable power bank, and the capture software</dd>
+                <dt>What it outputs</dt><dd>Records out of the box to the capture PC, with upload to the cloud or direct export of CoMaR data</dd>
+              </dl>
+            </div>
+            <a class="btn" href="mailto:jia.zuo@brainco.cn">Request a quote</a>
+          </div>
+        </div>
+      </div>
+      <div class="cmp-bar"><button type="button" class="cmp-link" aria-controls="cmp" aria-expanded="false"><span>Full spec comparison</span></button></div>
+      <details class="cmp-box in" id="cmp">
+        <summary><span>Full comparison</span></summary>
+        <div class="cmp-wrap" data-title="Full spec comparison">
+          <table class="cmp cmp2">
+            <colgroup><col class="gc"><col class="k"><col><col class="rec"><col></colgroup>
+            <thead><tr><th colspan="2"></th><th><b>RevoHuman P1</b><small>Exoskeleton glove</small></th><th class="rec"><b>RevoHuman PTV1</b><small>Exoskeleton glove with touch and vision</small></th><th><b>RevoHuman PTVE1</b><small>High-precision egocentric capture kit</small></th></tr></thead>
+            <tbody>
+              <tr class="ml"><th colspan="2">Model letters</th><td colspan="3" class="all"><b>P Position · T Tactile · V Video · E Ego</b></td></tr>
+              <tr class="g1"><th class="gl" rowspan="4"><span>Degrees of freedom</span></th><th>Hand encoders</th><td colspan="3" class="all"><b>21 DoF × 2</b><small>Same on all three</small></td></tr>
+              <tr><th>Joint sensors</th><td colspan="3" class="all"><b>Encoder accuracy ±0.5°</b><small>Same on all three</small></td></tr>
+              <tr><th>Wrist trackers</th><td colspan="3" class="all"><b>6-DoF pose × 2</b><small>Same on all three</small></td></tr>
+              <tr><th>Head tracker</th><td class="na" aria-label="—"><i></i></td><td class="na" aria-label="—"><i></i></td><td><b>6-DoF pose</b></td></tr>
+              <tr class="g1"><th class="gl" rowspan="3"><span>Other modalities</span></th><th>Touch</th><td class="na" aria-label="—"><i></i></td><td><b>241 taxels × 2</b><small>0.01 N resolution · 0–20 N range</small></td><td><b>241 taxels × 2</b><small>0.01 N resolution · 0–20 N range</small></td></tr>
+              <tr><th>Wrist camera</th><td class="na" aria-label="—"><i></i></td><td><b>VGA @ 30 FPS</b><small>FOV D 172° · H 136° · V 108° · rolling shutter</small></td><td><b>VGA @ 30 FPS</b><small>FOV D 172° · H 136° · V 108° · rolling shutter</small></td></tr>
+              <tr><th>Ego head unit</th><td class="na" aria-label="—"><i></i></td><td class="na" aria-label="—"><i></i></td><td><b>RGB 1920 × 1200 × 2</b><small>Global shutter · FOV H 190° · V 120°</small></td></tr>
+              <tr class="g1"><th class="gl" rowspan="5"><span>Product specs</span></th><th>Sampling</th><td><b>200 Hz</b><small>Joint angles</small></td><td><b>200 Hz / ≈215 Hz</b><small>Joints / touch · wrist camera 30 FPS</small></td><td><b>200 Hz / ≈215 Hz</b><small>Joints / touch · wrist camera 30 FPS · Ego head unit 30 FPS</small></td></tr>
+              <tr><th>Power</th><td><b>5 V wired</b></td><td><b>5 V wired</b></td><td><b>Gloves 5 V wired</b><small>Ego head unit 5500 mAh battery · swappable power bank</small></td></tr>
+              <tr><th>Interface</th><td><b>USB</b></td><td><b>USB</b></td><td><b>Stored on the capture PC</b><small>Upload to the cloud or export directly</small></td></tr>
+              <tr><th>Weight</th><td><b>160.85 g</b><small>Glove</small></td><td><b>288.10 g</b><small>Glove</small></td><td><b>288.10 g</b><small>Glove · Ego head unit 350 g · PC 500 g</small></td></tr>
+              <tr><th>Glove size</th><td colspan="3" class="all"><b>178.3 × 145.8 × 117 mm</b><small>Same on all three</small></td></tr>
+              <tr class="g1"><th class="gl" rowspan="2"><span>Choosing a model</span></th><th>Data output</th><td><b>USB, wired</b><small>Glove SDK and host software included</small></td><td><b>USB, wired</b><small>Glove SDK and host software included</small></td><td><b>Ready out of the box</b><small>A complete dexterous-manipulation capture solution</small></td></tr>
+              <tr><th>Recommended for</th><td><b>Robot teleoperation</b><small>Hand joint data capture</small></td><td><b>Multimodal hand data capture</b><small>Custom integration and development</small></td><td><b>Turnkey dexterous-manipulation capture</b><small>Ego view integrated with the tactile exoskeleton</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+    </div>
+  </section>
+
+  
+  <section class="sec" id="data">
+    <div class="wrap">
+      <header class="sec-h in">
+        <h2 class="grad">Data</h2>
+        <p>The <em>CoMaR</em> dataset records where both hands touch and how hard, frame by frame, on the glove surface.</p>
+        <p class="sec-note">Four clips, all captured with RevoHuman</p>
+      </header>
+      <div class="rp in" id="rp" data-mode="map">
+        <div class="rp-bar">
+          <b><span>Replay</span> · <span class="rp-task">Chemistry lab: grinding</span></b>
+          <div class="tasks" role="group" aria-label="Choose a task">
+            <button type="button" class="task" aria-pressed="true" data-clip="clip_lab"><img src="assets/media/icons/task_lab.svg" alt=""><span>Chemistry lab</span></button>
+            <button type="button" class="task" aria-pressed="false" data-clip="clip_obstacle"><img src="assets/media/icons/task_obstacle.svg" alt=""><span>Move obstacles, fetch the cube</span></button>
+            <button type="button" class="task" aria-pressed="false" data-clip="clip_kettle"><img src="assets/media/icons/task_kettle.svg" alt=""><span>Kettle onto its base</span></button>
+            <button type="button" class="task" aria-pressed="false" data-clip="clip_bowls"><img src="assets/media/icons/task_bowls.svg" alt=""><span>Nesting bowls</span></button>
+          </div>
+        </div>
+        <div class="rp-stage">
+          <canvas id="rp-canvas"></canvas>
+          <button type="button" class="cm-split" aria-pressed="false"><i aria-hidden="true"></i><span>Layers</span></button>
+          <button type="button" class="cm-split rp-camsw" aria-pressed="true"><i aria-hidden="true"></i><span>Camera views</span></button>
+          <span class="cm-label" data-layer="tracker">Wrist tracker</span>
+          <span class="cm-label" data-layer="exo">Exoskeleton</span>
+          <span class="cm-label" data-layer="cuff">Cuffs and contact map</span>
+          <div class="rp-peaks" aria-hidden="true"><span data-side="left"><em>Left peak (one taxel)</em><b>0.00 N</b></span><span data-side="right"><em>Right peak (one taxel)</em><b>0.00 N</b></span></div>
+          <div class="rp-rail" role="group" aria-label="Camera views of the same moment">
+            <div class="rp-rail-h"><b>Camera views</b><span>same moment</span><button type="button" class="rp-rail-x" aria-label="Close camera views">×</button></div>
+            <figure class="rp-view ego"><canvas data-view="ego"></canvas><figcaption>Ego view · orange = glove contact</figcaption></figure>
+            <div class="rp-wrists">
+              <figure class="rp-view wl"><canvas data-view="wl"></canvas><figcaption>Left wrist</figcaption></figure>
+              <figure class="rp-view wr"><canvas data-view="wr"></canvas><figcaption>Right wrist</figcaption></figure>
+            </div>
+          </div>
+          <span class="cm-hint">Drag to rotate · click, then scroll to zoom</span>
+        </div>
+        <video class="rp-video" muted playsinline preload="auto" src="assets/media/views/clip_lab.mp4"></video>
+        <div class="ctrl">
+          <button class="play" type="button" aria-label="Pause"></button>
+          <div class="scrub" role="slider" aria-label="Seek" tabindex="0"><i></i></div>
+          <span class="time"></span>
+          <span class="rp-meta">Real recording · scene frame, z up · tactile at one site</span>
+        </div>
+      </div>
+      <div class="facts in">
+        <div><b>3</b><span>Modalities</span></div>
+        <div><b>482</b><span>Taxels per frame, both hands</span></div>
+        <div><b>200 Hz</b><span>Joint sampling (touch ≈215 Hz)</span></div>
+      </div>
+      <div class="actions sec-f in">
+        <a class="btn" href="mailto:jia.zuo@brainco.cn">Request data access</a>
+        <a class="btn quiet" href="https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman" target="_blank" rel="noopener">Download open-source data</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="sys" id="system" data-step="1">
+    <div class="sys-pin">
+      <div class="sys-stage">
+        <canvas id="sys-canvas"></canvas>
+        <div class="sys-notes"></div>
+        <div class="sys-cm" aria-hidden="true"></div>
+        <div class="sys-zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="reset" aria-label="Reset view">↺</button></div>
+        <span class="sys-hint">Drag to rotate · Ctrl + scroll to zoom · double-click to reset</span>
+      </div>
+      <div class="sys-side">
+        <header class="sys-h">
+          <h2>Three modalities, one timeline</h2>
+          <p>Worn on the hand, the system records how it moves, where it touches and what it sees.</p>
+          <p class="sys-sub" aria-live="polite"></p>
+        </header>
+        <ol class="sys-steps">
+          <li data-step="1">
+            <img class="still" src="assets/media/sys_motion.webp" alt="" loading="lazy">
+            <h3>Motion</h3>
+            <div class="sys-body">
+              <p>Encoders on every joint read the finger pose directly.</p>
+              <dl><dt>Hand joints</dt><dd>21 DoF × 2</dd><dt>Encoder accuracy</dt><dd>±0.5°</dd><dt>Wrist pose</dt><dd>6 DoF × 2</dd></dl>
+            </div>
+          </li>
+          <li data-step="2">
+            <img class="still" src="assets/media/sys_touch.webp" alt="" loading="lazy">
+            <h3>Touch</h3>
+            <div class="sys-body">
+              <p>Thin-film sensors on the finger pads record where contact happens and how hard.</p>
+              <dl><dt>Taxels</dt><dd>241 × 2</dd><dt>Range</dt><dd>0–20 N</dd><dt>Resolution</dt><dd>0.01 N</dd></dl>
+            </div>
+          </li>
+          <li data-step="3">
+            <img class="still" src="assets/media/sys_vision.webp" alt="" loading="lazy">
+            <h3>Vision</h3>
+            <div class="sys-body">
+              <p>Wrist cameras capture the fingers and object up close. Stereo Ego cameras record the wearer’s view while the head unit tracks head pose.</p>
+              <dl><dt>Wrist cameras</dt><dd>VGA · 30 FPS · D 172°</dd><dt>Ego head unit</dt><dd>RGB 1920 × 1200 global shutter × 2 · 30 FPS · H 190° V 120°</dd><dt>Head pose</dt><dd>6 DoF</dd></dl>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="edge" id="edge" data-stage="0">
+    <div class="edge-pin">
+    <div class="wrap edge-in">
+      <h2 class="in">Success, precision and speed, all three</h2>
+      <div class="radar" id="radar"></div>
+      <div class="legend"></div>
+    </div>
+    </div>
+  </section>
+
+  
+  <section class="sec" id="access">
+    <div class="wrap">
+      <div class="ways in">
+        <h2>Two ways to get data</h2>
+        <a href="https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman" target="_blank" rel="noopener"><b>Open-source data</b><span>Complete episodes, free to download</span></a>
+        <a href="mailto:jia.zuo@brainco.cn"><b>Custom collection</b><span>Your tasks, recorded with our data-collection devices</span></a>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="sec closing">
+    <div class="wrap">
+      <header class="sec-h in">
+        <h2>RevoHuman: A System for <em>CoMaR</em> Dataset.</h2>
+        <p>From human contact to robot learning.</p>
+      </header>
+      <div class="actions in">
+        <a class="btn" href="mailto:jia.zuo@brainco.cn">Contact Us</a>
+        <a class="link" href="https://braincotech.github.io/brainco-revohuman-sdk/#hero-media" target="_blank" rel="noopener">Tech report</a>
+        <a class="link" href="https://arxiv.org/abs/2612.22294" target="_blank" rel="noopener">Paper</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="assets/stars.js?v=1217a"></script>
+<script src="assets/app.js?v=1222a"></script>
+<script src="assets/devpin.js?v=1217a"></script>
+<script type="module" src="assets/three/main.js?v=1222c"></script>
+</body>
+</html>
