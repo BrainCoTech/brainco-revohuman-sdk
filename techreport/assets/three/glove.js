@@ -2,7 +2,6 @@
 // and paints contact heat on the finger cuffs. Units are metres. Every 3D section of the page uses this module.
 import * as THREE from 'three';
 import { fk } from './fk.js';
-import { GLTFLoader } from '../vendor/loaders/GLTFLoader.js';
 
 // Heat on a cuff vertex = gaussian-weighted mean force of that cuff's loaded taxels (same rule as the report film).
 export const HEAT = { thr: 8, max: 255, sigma: 0.0034 };
@@ -19,27 +18,12 @@ export function ramp(x, out, o = 0) {
 }
 
 
-async function loadHandSkins(base = 'assets/data/') {
-  const loader = new GLTFLoader();
-  const one = async (f) => {
-    const ab = await fetch(base + f).then((r) => { if (!r.ok) throw new Error(f); return r.arrayBuffer(); });
-    const g = await new Promise((res, rej) => loader.parse(ab, '', res, rej));
-    let mesh = null;
-    g.scene.traverse((o) => { if (o.isSkinnedMesh) mesh = o; });
-    return { mesh, bones: mesh.skeleton.bones, inverses: mesh.skeleton.boneInverses };
-  };
-  const [left, right] = await Promise.all([one('hand_l.glb'), one('hand_r.glb')]);
-  return { left, right };
-}
-
 export async function loadGlove(base = 'assets/data/') {
-  const [json, buf, hands] = await Promise.all([
+  const [json, buf] = await Promise.all([
     fetch(base + 'glove.json').then(r => r.json()),
     fetch(base + 'glove.bin').then(r => r.arrayBuffer()),
-    // 12-09: no human hand anywhere on the page, only the SDK's DV3 glove (?hand=1 brings the WebXR hand back for comparison)
-    new URLSearchParams(location.search).has('hand') ? loadHandSkins(base).catch((e) => { console.warn('hand model not loaded', e); return null; }) : null,
   ]);
-  return { json, f32: new Float32Array(buf, 0, json.f32_count), u32: new Uint32Array(buf, json.f32_count * 4, json.u32_count), hands };
+  return { json, f32: new Float32Array(buf, 0, json.f32_count), u32: new Uint32Array(buf, json.f32_count * 4, json.u32_count) };
 }
 
 /** Knitted-fabric look for the glove: deep navy with a soft sheen and a fine knit normal map. */
@@ -101,52 +85,11 @@ export function exoMaterial() {
   return new THREE.MeshStandardMaterial({ color: 0xd3dae2, metalness: 0.35, roughness: 0.42, flatShading: true });
 }
 
-/** The hand inside the glove: the WebXR hand's own mesh and weights at one uniform scale, each bone =
- *  linkMatrix(link) @ C (its offset at the glove's reference pose), so the skin moves only with the glove's links. */
-class GloveSkin {
-  constructor(hand, src, material) {
-    this.hand = hand;
-    const by = new Map(hand.def.skin.bones.map((b) => [b.name, b]));
-    const armature = new THREE.Group();
-    this.bones = src.bones.map((b) => { const n = new THREE.Bone(); n.name = b.name; n.matrixAutoUpdate = false; return n; });
-    this.bones.forEach((b) => armature.add(b));
-    this.fit = src.bones.map((b) => {
-      const d = by.get(b.name);
-      if (!d) throw new Error('glove.json has no fit for bone ' + b.name);
-      const C = new THREE.Matrix4();
-      C.set(...d.C);                                      // row-major, as written by build_glove_sdk.py
-      return { link: d.link, C };
-    });
-    const geo = src.mesh.geometry;                       // the model's own surface, never reshaped
-    const mesh = new THREE.SkinnedMesh(geo, material);
-    mesh.frustumCulled = false;
-    armature.add(mesh);
-    mesh.bind(new THREE.Skeleton(this.bones, src.inverses), src.mesh.bindMatrix);
-    mesh.userData.layer = 'skin';
-    mesh.renderOrder = -1;                                // the skin first; the see-through worn parts test against its depth
-    hand.group.add(armature);
-    this.mesh = mesh;
-    this.armature = armature;
-    this.L = new THREE.Matrix4();
-  }
-
-  update() {
-    const M = this.hand.M, L = this.L;
-    this.fit.forEach(({ link, C }, i) => {
-      const o = link * 16;
-      L.set(M[o], M[o + 1], M[o + 2], M[o + 3], M[o + 4], M[o + 5], M[o + 6], M[o + 7], M[o + 8], M[o + 9], M[o + 10], M[o + 11], 0, 0, 0, 1);
-      this.bones[i].matrix.multiplyMatrices(L, C);
-      this.bones[i].matrixWorldNeedsUpdate = true;
-    });
-  }
-}
-
 export class Hand {
   /**
    * @param glove  result of loadGlove()
    * @param side   'left' | 'right'
-   * The glove is the SDK's latest model with its display geometry fitted to a natural hand (tools/sdk/build_glove_sdk.py):
-   * the WebXR generic hand keeps its proportions, every bone rides rigidly on one glove link (GloveSkin).
+   * Hardware and sensors only. MANO surfaces are loaded separately by the figures.
    */
   constructor(glove, side) {
     this.side = side;
@@ -220,11 +163,6 @@ export class Hand {
     // every layer can fade, so all are transparent from the first compile; only depthWrite follows the opacity
     for (const m of Object.values(this.mats)) m.transparent = true;
     this.skin = null;
-    const src = glove.hands && glove.hands[side];
-    if (src && this.def.skin) {
-      this.skin = new GloveSkin(this, src, this.mats.skin);
-      this.layers.skin.push(this.skin.mesh);
-    }
     this.setPose(new Float32Array(42));
   }
 
@@ -237,7 +175,6 @@ export class Hand {
         m[o + 8], m[o + 9], m[o + 10], m[o + 11], 0, 0, 0, 1);
       this.nodes[i].matrixWorldNeedsUpdate = true;
     }
-    if (this.skin) this.skin.update();
   }
 
   /** f: 241 taxel forces in mN for this hand. Recolours the cuffs and the taxel dots.
