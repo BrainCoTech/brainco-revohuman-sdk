@@ -145,7 +145,7 @@ header.nav .pill[aria-expanded="true"] .chv{transform:rotate(180deg)}
 .ov .hero-stage{margin-top:26px;position:relative}
 .ov .hero-media{aspect-ratio:4/3;width:100%;margin-inline:auto;background:#101010}
 @media (min-width:735px){.ov .hero-media{aspect-ratio:2/1;width:clamp(560px,calc((100svh - 460px) * 2),100%)}}
-.ov .hero-media .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--sm-ease)}
+.ov .hero-media .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000000;opacity:0;transition:opacity .9s var(--sm-ease)}
 .ov .hero-media .hv.on{opacity:1}
 .ov .hv-cap{position:absolute;left:18px;top:16px;z-index:2;height:30px;padding:0 13px;display:inline-flex;align-items:center;border-radius:999px;background:rgba(18,18,20,.82);
   font:500 12.5px/1 var(--sm-text);color:var(--sm-ink);transition:opacity .3s}
@@ -2877,7 +2877,7 @@ html,body{background:#000}
   <div class="hero-stage" id="hero-stage">
    <div class="hero-pin">
     <div class="ph hero-media" id="hero-media">
-      <video class="hv on" muted loop playsinline preload="auto" autoplay poster="assets/media/v2/hl_full.jpg?v=1080" src="assets/media/v2/hl_full.mp4?v=1080" aria-label="Toy assembly recorded with RevoHuman: the gloved hands on the real task, the glove separating into tracker, exoskeleton and 241 tactile sites, then the contact map overlaid on the head-camera view."></video>
+      <video class="hv on" muted loop playsinline preload="auto" autoplay poster="assets/media/v2/hl_full.jpg?v=comar-b3b72564f5" src="assets/media/v2/hl_full.mp4?v=comar-b3b72564f5" aria-label="CoMaR: Contact Map Representation. How RevoHuman captures hand motion and touch, compares with other collection methods, and records demonstrations for the CoMaR dataset."></video>
       <button class="vbtn" type="button" id="hero-play" aria-label="Pause the video"></button>
       <button class="vbtn snd" type="button" id="hero-sound" aria-pressed="false" aria-label="Turn sound on"></button>
     </div>
