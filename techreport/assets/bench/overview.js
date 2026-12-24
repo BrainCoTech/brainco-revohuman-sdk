@@ -39,8 +39,11 @@ export async function overview(fig,api){
   }
   movie.onloadedmetadata=()=>sync(true);
   movie.onloadeddata=movie.onseeked=stackFrames;
-  movie.src=api.asset('assets/bench/airplane.mp4');
-  movie.preload='auto';
+  function primeMovie(){
+    if(movie.hasAttribute('src'))return;
+    movie.preload='auto';
+    movie.src=api.asset('assets/bench/airplane.mp4');
+  }
   function showSite(i){
     if(!rows.length||current===i)return;
     current=i;
@@ -68,6 +71,7 @@ export async function overview(fig,api){
       showSite(Math.min(6,Math.floor((p-start)*7/(replay-start))));
       pad?.drift(.22*Math.sin((p-start)*1.5));
     }
+    if(k===2 || (k===1 && p>=replay-3))primeMovie();
     if(k===2){
       offset=p-replay;
       sync(entering||seek);
