@@ -2,12 +2,12 @@
 export async function overview(fig,api){
   const get=s=>fig.querySelector(s);
   const scenes=[...fig.querySelectorAll('.one-scene')];
-  const slider=get('.one-progress'),label=get('.one-bottom span');
+  const buttons=[...fig.querySelectorAll('.one-switch button')];
   const movie=get('.one-air video'),stack=get('.one-stack');
   const poster=get('.one-pad .br-poster');
   const context=stack.getContext('2d');
   const start=6.4,replay=15.5,end=20.7;
-  const labels=['Wearable','Mortar · contact','Toy airplane'];
+  const starts=[0,start,replay];
   let rows=[],wear,pad,section=-1,current=-1,visible=api.playing(),offset=0,lastFrame=-1;
   let stacked=false,blocked=false;
   function stackFrames(){
@@ -59,12 +59,10 @@ export async function overview(fig,api){
     if(entering){
       section=k;
       scenes.forEach((s,j)=>s.hidden=k!==j);
-      label.textContent=labels[k];
+      buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(k===j)));
       if(k!==2)movie.pause();
       else blocked=false;
     }
-    slider.value=p;
-    slider.style.setProperty('--progress',p/end*100+'%');
     if(k===0)wear?.drift(.75*Math.sin(p/start*Math.PI*2)-.1);
     if(k===1){
       showSite(Math.min(6,Math.floor((p-start)*7/(replay-start))));
@@ -74,16 +72,17 @@ export async function overview(fig,api){
       offset=p-replay;
       sync(entering||seek);
     }
-    const desc=k===1?get('.one-site').textContent:labels[k];
-    if(slider.getAttribute('aria-valuetext')!==desc)slider.setAttribute('aria-valuetext',desc);
   }
   function jump(t){
     api.seek(t);
     step(t,0,true);
   }
-  slider.oninput=()=>jump(slider.valueAsNumber);
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+    blocked=false;
+    jump(starts[i]);
+  }));
   step(0,0);
-  // Independent loading keeps the timeline usable without WebGL.
+  // Independent loading keeps the scene buttons usable without WebGL.
   api.view(get('.one-wear .br-stage'),async()=> (await import('./overview-scene.js')).buildOverview())
     .then(view=>{wear=view;}).catch(error=>console.warn('Wearable preview active',error));
   import('./overview-data.js').then(async({contact})=>{

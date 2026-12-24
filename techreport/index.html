@@ -2680,8 +2680,8 @@ html,body{background:#000}
 ::selection{background:rgba(255,106,43,.35);color:#fff}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231d1d1f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23ff6a2b%27/%3E%3C/svg%3E">
-<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/","./assets/bench/overview.js":"./assets/bench/overview.js?v=2412-flow","./assets/bench/overview-scene.js":"./assets/bench/overview-scene.js?v=2412-live","./assets/bench/scenes.js":"./assets/bench/scenes.js?v=2412-appendix","./assets/bench/lab-scenes.js":"./assets/bench/lab-scenes.js?v=2412-live","./assets/three/fourways3d.js":"./assets/three/fourways3d.js?v=2412-live","./assets/bench/flow.js":"./assets/bench/flow.js?v=2412-flow","./assets/bench/motion.js":"./assets/bench/motion.js?v=2412-orange","./assets/bench/powder.js":"./assets/bench/powder.js?v=2412-orange","./assets/bench/precision.js":"./assets/bench/precision.js?v=2412-flow","./assets/bench/lab.js":"./assets/bench/lab.js?v=2412-flow","./assets/bench/data-scenes.js":"./assets/bench/data-scenes.js?v=2412-pair","./assets/bench/snr.js":"./assets/bench/snr.js?v=2412-pair"}}</script>
-<link rel="stylesheet" href="assets/bench/figures.css?v=2412-appendix">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/","./assets/bench/overview.js":"./assets/bench/overview.js?v=2412-tabs","./assets/bench/overview-scene.js":"./assets/bench/overview-scene.js?v=2412-live","./assets/bench/scenes.js":"./assets/bench/scenes.js?v=2412-appendix","./assets/bench/lab-scenes.js":"./assets/bench/lab-scenes.js?v=2412-live","./assets/three/fourways3d.js":"./assets/three/fourways3d.js?v=2412-live","./assets/bench/flow.js":"./assets/bench/flow.js?v=2412-flow","./assets/bench/motion.js":"./assets/bench/motion.js?v=2412-orange","./assets/bench/powder.js":"./assets/bench/powder.js?v=2412-orange","./assets/bench/precision.js":"./assets/bench/precision.js?v=2412-flow","./assets/bench/lab.js":"./assets/bench/lab.js?v=2412-flow","./assets/bench/data-scenes.js":"./assets/bench/data-scenes.js?v=2412-pair","./assets/bench/snr.js":"./assets/bench/snr.js?v=2412-pair"}}</script>
+<link rel="stylesheet" href="assets/bench/figures.css?v=2412-tabs">
 <script>document.documentElement.classList.add('br-pending')</script>
 <script type="module" src="assets/bench/figures.js?v=2412-appendix" onload="document.documentElement.classList.remove('br-pending')" onerror="document.documentElement.classList.remove('br-pending')"></script>
 </head>
@@ -2870,7 +2870,7 @@ html,body{background:#000}
   <div class="one-scene one-pad" hidden>
     <div class="br-stage">
       <img class="br-poster" loading="lazy" src="assets/bench/pads/19.webp" alt="Fingertip sensor ring and selected surface normal">
-      <canvas hidden tabindex="0" role="img" aria-label="Right fingertip. Select an orange site or use the timeline."></canvas>
+      <canvas hidden tabindex="0" role="img" aria-label="Right fingertip. Select an orange site to inspect its contact reading."></canvas>
     </div>
     <div class="one-copy">
       <strong class="one-site">Thumb · 19</strong>
@@ -2886,8 +2886,14 @@ html,body{background:#000}
     <span>Recorded</span><span>Simulated</span>
   </div>
 </div>
-<input type="range" class="one-progress" aria-label="Overview timeline" min="0" max="20.69" step="0.01" value="0">
-<div class="one-bottom"><span>Wearable</span><a href="#fig-bench75">Results ↗</a><a href="#fig-dataset">Dataset ↗</a></div>
+<div class="one-bottom">
+  <div class="one-switch" role="group" aria-label="Overview scenes">
+    <button type="button" aria-pressed="true">Wearable</button>
+    <button type="button" aria-pressed="false">Contact</button>
+    <button type="button" aria-pressed="false">Real to Sim</button>
+  </div>
+  <a href="#fig-bench75">Results ↗</a><a href="#fig-dataset">Dataset ↗</a>
+</div>
   </div>
   <div class="br-results"><img src="assets/bench/overview.webp" loading="lazy" alt="RevoHuman with 241 tactile sites per hand"></div>
   <figcaption>RevoHuman captures synchronized motion and contact. Grinding and assembly are separate recordings.</figcaption>
