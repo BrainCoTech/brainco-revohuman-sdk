@@ -525,7 +525,7 @@ dialog.film video{display:block;width:100%;max-height:82vh;border-radius:0}
 .ov .stats.spec dd{margin:0;font:500 13px/1 var(--sm-text);color:var(--sm-ink2);white-space:nowrap;text-align:right}
 .ov .stats.spec b{font:600 26px/1 var(--sm-display);letter-spacing:-.02em;color:var(--sm-ink);margin-right:3px}
 /* Both the desktop still and the interactive model label the specifications. */
-@media (min-width:768px){
+@media (min-width:735px){
   #system .stats.spec{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
 }
 .ov .kits-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;margin-top:72px}
@@ -2350,14 +2350,14 @@ html,body,main{overflow-x:clip}
 @media (max-width:734px){ .rss-f1-bench{grid-template-columns:minmax(0,1fr)} .rss-radar-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px} .rss-radar-leg li{white-space:nowrap} }
 
 /* dark:keep */
-.rf-sys-g,.rf-3d-sys{position:relative;width:100%;aspect-ratio:16/10;margin:2px 0 12px}
+.rf-sys-g,.rf-3d-sys,.report #system.in-report .grow .frame{position:relative;width:100%;aspect-ratio:16/10;margin:2px 0 12px}
 .rf-3d-sys{cursor:grab}
 .rf-3d-sys:active{cursor:grabbing}
 .rf-3d-sys canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .rf-3d-sys .ov2{pointer-events:none}
 .rf-3d-sys .rf-hint{position:absolute;left:8px;bottom:6px;font:400 12px/1 var(--sm-text,Inter,system-ui,sans-serif);color:#8e8e93;pointer-events:none;transition:opacity .4s}
 .rf-3d-sys .rf-hint.off{opacity:0}
-@media (max-width:734px){.rf-sys-g,.rf-3d-sys{aspect-ratio:4/5}}
+@media (max-width:734px){.rf-sys-g,.rf-3d-sys,.report #system.in-report .grow .frame{aspect-ratio:4/5}}
 
 
 .report figure.ov.in-report{padding:0!important;margin:28px 0!important;min-height:0!important;height:auto!important;background:transparent!important;border:0!important;font-family:var(--sm-text,Inter,system-ui,sans-serif)}
@@ -2375,7 +2375,9 @@ html,body,main{overflow-x:clip}
 .report #loop.in-report .cap3d{aspect-ratio:16/10;border-radius:18px;overflow:hidden}
 /* 02 Glove (#system) in Chapter 4 */
 .report #system.in-report .grow{margin:0;padding:0;max-width:none}
-.report #system.in-report .grow .frame{border-radius:18px}
+.report #system.in-report .grow .frame{height:auto;padding:0;border-radius:18px;transform:none;will-change:auto}
+.report #system.in-report .frame :is(canvas,img){transition:none}
+.report #system.in-report .frame canvas{width:100%!important;height:100%!important}
 /* 06 Open dataset (#data) in Chapter 8 */
 .report #data.in-report .rp-wrap{margin:0;padding:0;max-width:none}
 .report #data.in-report .rp-stage{height:clamp(340px,46vw,440px);min-height:300px}
@@ -3386,8 +3388,8 @@ html,body{background:#000}
 </figure><p><strong>A three-way trade-off across existing approaches.</strong> Taken together, the four collection paths split the three requirements of CoMaR data—<strong>contact fidelity</strong>, <strong>task capability</strong>, and <strong>collection efficiency</strong>. Robot teleoperation measures real touch on a calibrated kinematic chain, but ties capture to one robot hand at limited dexterity and throughput. Simulation scales freely with exact geometry, yet models rather than measures real-world contact. Egocentric video preserves bare-hand dexterity and speed, but leaves occluded contact inferred and force unmeasured. Handheld interfaces and prior gloves each give up at least one axis: robot-matched rigs constrain the hand, motion-capture gloves omit touch, and soft tactile gloves lack verified 3D site positions as flexible layers shift. <strong>Is there a way to satisfy all three at once—measuring real full-finger touch on a calibrated 3D chain while preserving natural human dexterity and collection speed?</strong></p></section><section id="chapter-4" aria-labelledby="heading-4"><h2 id="heading-4"><span class="section-number">04</span>Designing RevoHuman</h2><p class="chapter-lead">To satisfy all three requirements at once, we designed RevoHuman—a wearable capture system that records CoMaR while preserving near bare-hand dexterity and collection speed.</p><p>RevoHuman fixes each tactile ring to a measured lateral exoskeleton, keeping every site on a calibrated kinematic chain without tying capture to a specific robot hand (site-level contact identification remains to be validated separately). Early prototypes used rigid tactile modules whose bulk made it difficult to pick up a phone from a table. Balancing geometric accuracy against natural manipulation shaped two design goals:</p><ol class="design-principles"><li>The <strong>contact-site positions</strong> must be <strong>accurately reconstructable</strong> while the hand moves. Evidence: the measurement chain (Section 5) and the contact-accuracy test (Section 6).</li><li>The capture device must remain thin, closely fitted, and <strong>easy to manipulate</strong> with. Evidence: task success and recording time against the bare hand (Section 6).</li></ol><figure class="rf ov sysx in-report" id="system" aria-label="RevoHuman glove structure and specifications">
   <div class="grow" id="rh-grow">
     <div class="frame"><picture>
-      <source media="(min-width:768px)" srcset="assets/media/previews/glove.png">
-      <img src="assets/media/glove_mg.jpg?v=1215" alt="The RevoHuman exoskeleton: trackers, joint encoders, exoskeleton, tactile finger rings and wrist camera" loading="lazy"></source></picture><canvas class="mg-gl" aria-hidden="true"></canvas><canvas class="mg-2d" aria-hidden="true"></canvas></div>
+      <source media="(max-width:734px)" srcset="assets/media/previews/glove-portrait.webp">
+      <img src="assets/media/previews/glove-landscape.webp" alt="The RevoHuman exoskeleton: trackers, joint encoders, exoskeleton, tactile finger rings and wrist camera" loading="lazy"></source></picture><canvas class="mg-gl" aria-hidden="true"></canvas><canvas class="mg-2d" aria-hidden="true"></canvas></div>
     <dl class="stats spec">
       <div><dt>Joint angles<small>Magnetic encoders, ±0.5°</small></dt><dd><b>200</b> Hz</dd></div>
       <div><dt>Tactile rings<small>Compliant, ≈215 Hz</small></dt><dd><b>14</b> per hand</dd></div>
@@ -5025,29 +5027,27 @@ html,body{background:#000}
 </script>
 
 <script type="module">
-// TL;DR “Human hands as the actuators.”: the glove as a plaster sculpture with MG annotations.
-// Order on first view: the links assemble, then the ultramarine joint skeleton grows, the contact sites light,
-// and four numbered leaders name the parts. Hovering a stat on the right highlights its annotation.
-// Phones, reduced motion and no WebGL keep the photo.
+// Use the same pose and layout as the poster until a complete WebGL frame is ready.
 const grow = document.getElementById('rh-grow');
-if (grow) {
+if (grow && new URLSearchParams(location.search).get('3d') !== '0') {
   const boot = async () => {
-    if (innerWidth < 768 || new URLSearchParams(location.search).get('3d') === '0') return;
+    if (innerWidth < 768) return;
     try {
-      const { canRun3D } = await import('./assets/three/stage.js');
-      if (canRun3D()) await mgGlove(grow);
+      const stage = await import('./assets/three/stage.js');
+      if (stage.canRun3D()) await mgGlove(grow, stage.createStage);
     } catch (e) { console.warn('Keeping the glove preview', e); grow.classList.remove('mg-on'); }
   };
-  if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); boot(); } }, { rootMargin: '600px 0px' }).observe(grow);
+  if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => {
+    if (es.some(e => e.isIntersecting)) { o.disconnect(); boot(); }
+  }, { rootMargin: '600px 0px' }).observe(grow);
   else boot();
 }
 
-async function mgGlove(grow) {
-  const THREE = await import('three');
-  const { RoomEnvironment } = await import('./assets/vendor/RoomEnvironment.js');
-  const { loadGlove, loadClip, Hand } = await import('./assets/three/glove.js');
-  const { createStage } = await import('./assets/three/stage.js');
-  const M = await import('./assets/three/mg.js');
+async function mgGlove(grow, createStage) {
+  const [THREE, { RoomEnvironment }, { loadGlove, loadClip, Hand }, M] = await Promise.all([
+    import('three'), import('./assets/vendor/RoomEnvironment.js'),
+    import('./assets/three/glove.js'), import('./assets/three/mg.js')
+  ]);
   const q = new URLSearchParams(location.search);
   const [glove, clip] = await Promise.all([loadGlove('assets/data/'), loadClip('assets/data/', 'clip_cap')]);
 
@@ -5085,11 +5085,12 @@ async function mgGlove(grow) {
     { key: 'joints', num: '02', label: 'Joint angles', val: '200', unit: 'Hz', sub: 'Magnetic encoders, ±0.5°', at: () => M.linkWorld(h, L('middle_MCP_Link')) },
     { key: 'exo', num: '03', label: 'Exoskeleton', val: '≈5', unit: 'mm', sub: 'Clear of the grasping surfaces', at: () => meshCentre(L('index_PIP_Link')) },
     { key: 'ring', num: '04', label: 'Tactile rings', val: '14', unit: 'per hand', sub: 'Every finger segment, palm side', at: () => M.cuffCentre(h, ringCuff) },
-    { key: 'cam', num: '05', label: 'RGB cameras', val: '4', unit: 'views', sub: 'A stereo pair on the head, one on each wrist', at: () => new THREE.Vector3(0.013, 0, 0).applyMatrix4(camMount.matrixWorld) },
+    { key: 'cam', num: '05', label: 'RGB cameras', val: '4', unit: 'views', sub: ['A stereo pair on the head,', 'one on each wrist'], at: () => new THREE.Vector3(0.013, 0, 0).applyMatrix4(camMount.matrixWorld) },
   ];
   let fcam = 0;
 
-  let tStart = -1, focus = null, W = 1, H = 1, dpr = 1;
+  const H = 550;
+  let focus = null, W = 880;
   const stage = createStage(gl, { fov: 26, onFrame: (dt, t) => draw(t) });
   const { renderer, scene, camera } = stage;
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -5099,7 +5100,7 @@ async function mgGlove(grow) {
   const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(-0.6, 0.9, 0.5); scene.add(key);
   const rim = new THREE.DirectionalLight(0xffffff, 0.45); rim.position.set(0.5, -0.3, -0.6); scene.add(rim);
   scene.add(h.group);
-  h.group.visible = false;
+  gl.addEventListener('webglcontextlost', () => grow.classList.remove('mg-on'));
 
   const rows = [...document.querySelectorAll('#system .stats > div')], ROWKEY = ['joints', 'ring', 'exo', 'cam', 'tracker'];
   let rowFocus = null, padFocus = null, shown = null;
@@ -5127,7 +5128,7 @@ async function mgGlove(grow) {
     try { frame.setPointerCapture(e.pointerId); } catch (_) {} frame.classList.add('dragging'); e.preventDefault();
   });
   frame.addEventListener('pointermove', e => {
-    const r = frame.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+    const r = frame.getBoundingClientRect(); mx = (e.clientX - r.left) * W / r.width; my = (e.clientY - r.top) * H / r.height;
     if (!drag) return;
     tgY = M.clamp(drag.y0 - (e.clientX - drag.x) * 0.004, -0.85, 0.85);
     tgP = M.clamp(drag.p0 + (e.clientY - drag.y) * 0.004, 0.45 - vp, 1.35 - vp);
@@ -5137,25 +5138,20 @@ async function mgGlove(grow) {
   frame.addEventListener('pointerup', end); frame.addEventListener('pointercancel', end);
   frame.addEventListener('pointerleave', () => { mx = my = -1; if (!drag && padFocus) { padFocus = null; syncRows(); } });
   frame.addEventListener('dblclick', () => { tgY = tgP = 0; });
-  const io = new IntersectionObserver(es => { if (tStart < 0 && es.some(e => e.intersectionRatio > 0.35)) tStart = -2; }, { threshold: [0, 0.35, 0.6] });
-  io.observe(frame);
-
-  const fa = {};   // eased focus alpha per key
+  const fa = {};
   function draw(t) {
-    if (tStart === -2) tStart = t;
-    const u = q.get('mgt') ? Number(q.get('mgt')) : (tStart < 0 ? 0 : t - tStart);
-    const box2 = frame.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
-    if (Math.round(box2.width) !== W || Math.round(box2.height) !== H || d !== dpr) {
-      W = Math.max(1, Math.round(box2.width)); H = Math.max(1, Math.round(box2.height)); dpr = d;
-      c2.width = W * dpr; c2.height = H * dpr;
+    // Both the poster and the live drawing use the same design coordinates.
+    // Keep the drawing sharp at the actual display resolution, including browser zoom.
+    W = gl.width < gl.height ? 440 : 880;
+    if (c2.width !== gl.width || c2.height !== gl.height) {
+      c2.width = gl.width;
+      c2.height = gl.height;
     }
-    // pose, assembly, a slow sway (no full orbit: the palm side must stay in view)
+    const u = q.has('mgt') ? Number(q.get('mgt')) : 4;
     h.setPose(clip.q(peak));
-    h.group.visible = tStart >= 0 || !!q.get('mgt');
-    if (h.group.visible && u > 0.1 && !grow.classList.contains('mg-on')) grow.classList.add('mg-on');
     M.assemble(h, u, 0.9, 0.03);
     offY += (tgY - offY) * 0.14; offP += (tgP - offP) * 0.14;
-    const yaw = vy + offY + (touched ? 0 : Math.sin(t * 0.32) * 0.12), pit = vp + offP;
+    const yaw = vy + offY + (touched || q.has('mgt') ? 0 : Math.sin(t * 0.32) * 0.12), pit = vp + offP;
     camera.fov = 26; camera.aspect = W / H;
     camera.setViewOffset(W, H, 0, 0.08 * H, W, H);
     camera.updateProjectionMatrix();
@@ -5163,10 +5159,12 @@ async function mgGlove(grow) {
     camera.position.set(ctr.x + dist * Math.cos(pit) * Math.sin(yaw), ctr.y + dist * Math.sin(pit), ctr.z + dist * Math.cos(pit) * Math.cos(yaw));
     camera.lookAt(ctr); camera.updateMatrixWorld(true);
 
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.setTransform(c2.width / W, 0, 0, c2.height / H, 0, 0);
     g.clearRect(0, 0, W, H);
     M.dotGrid(g, W, H, 'rgba(255,255,255,.13)', 26, 1.15);
-    if (!h.group.visible) return;
+    if (stage.frames && !grow.classList.contains('mg-on') && !renderer.getContext().isContextLost()) {
+      grow.classList.add('mg-on');
+    }
     for (const k of ['tracker', 'joints', 'exo', 'ring', 'cam']) { const want = focus == null || focus === k ? 1 : 0.16; fa[k] = (fa[k] ?? 1) + (want - (fa[k] ?? 1)) * 0.18; }
     const P = v => M.proj(v, camera, W, H);
 
@@ -5201,20 +5199,18 @@ async function mgGlove(grow) {
       g.font = `500 13px ${M.MG.mono}`; g.fillStyle = M.MG.ultra; g.fillText('172°', cs[0][0] + 6, cs[0][1]);
       g.restore();
     }
-    // numbered leaders: anchors on the left half label to the left margin, the rest to the right margin
+    // Anchors follow the model. Keep each label on its own side while rotating.
     const placed = ANCH.map(a => ({ a, p: P(a.at()) }));
-
-    const byY = (x, y) => x.p[1] - y.p[1];
-    let left = placed.filter(o => o.p[0] < W / 2).sort(byY), right = placed.filter(o => o.p[0] >= W / 2).sort(byY);
-    while (left.length > 3) { right.push(left.pop()); right.sort(byY); }
-    while (right.length > 3) { left.push(right.pop()); left.sort(byY); }
+    const left = placed.slice(0, 3), right = [placed[4], placed[3]];
     const FONT = 'Inter, "Segoe UI", sans-serif', BLK = 84, GAP = Math.max(BLK + 8, Math.min(132, (H - 80) / 2.4));
     hits.length = 0;
     const spec = (o, side, ly, k) => {
       const a = o.a, lx = side > 0 ? 24 : W - 24;
       g.font = `600 17px ${FONT}`; const tw = g.measureText(a.label).width + 24;
       g.font = `600 30px ${FONT}`; const vw = g.measureText(a.val).width; g.font = `400 14px ${FONT}`; const uw = g.measureText(a.unit).width;
-      g.font = `400 13.5px ${FONT}`; const sw = g.measureText(a.sub).width;
+      g.font = `400 13.5px ${FONT}`;
+      const sub = Array.isArray(a.sub) ? a.sub : [a.sub];
+      const sw = Math.max(...sub.map(line => g.measureText(line).width));
       const L = Math.max(tw, vw + 8 + uw, sw) + 10, inner = lx + side * L, x0 = side > 0 ? lx : lx - L + 10;
       const ty = ly - BLK / 2 + 14;
       const lineY = ty + 8;
@@ -5228,9 +5224,9 @@ async function mgGlove(grow) {
       g.fillStyle = M.MG.ink; g.font = `600 17px ${FONT}`; g.fillText(a.label, x0 + 24, ty);
       g.font = `600 30px ${FONT}`; g.fillText(a.val, x0, ty + 40);
       g.fillStyle = '#a1a1a6'; g.font = `400 14px ${FONT}`; g.fillText(a.unit, x0 + vw + 8, ty + 40);
-      g.fillStyle = '#a1a1a6'; g.font = `400 13.5px ${FONT}`; g.fillText(a.sub, x0, ty + 62);
+      g.fillStyle = '#a1a1a6'; g.font = `400 13.5px ${FONT}`; sub.forEach((line, i) => g.fillText(line, x0, ty + 62 + 17 * i));
       g.restore();
-      hits.push({ key: a.key, x: o.p[0], y: o.p[1], box: [x0 - 8, ty - 22, x0 + L, ty + 70] });
+      hits.push({ key: a.key, x: o.p[0], y: o.p[1], box: [x0 - 8, ty - 22, x0 + L, ty + 70 + 17 * (sub.length - 1)] });
     };
     const lay = (list, side) => {
       const n = list.length, ys = list.map(o => o.p[1]);
