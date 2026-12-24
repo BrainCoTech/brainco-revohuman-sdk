@@ -1,10 +1,9 @@
 import {prepareLab} from './lab.js';
-
-import {prepareData} from './data.js';
-
-import {prepareOverview} from './overview.js';
-const labs=new WeakMap();
-// Chapter 6 views read the report's original, printable tables.
+import {overview} from './overview.js';
+import {precision} from './precision.js';
+import {snr} from './snr.js';
+import {attach,grinding,dataset,reprojection} from './flow.js';
+const controllers=new WeakMap();
 const select = (root, selector) => root.querySelector(selector);
 function choices(root, name, onChange) {
   const group = select(root, '[data-choice="' + name + '"]');
@@ -36,27 +35,6 @@ function plot(item, value, unit, start, end, max, fraction = 1, note = '') {
   select(item, 'small').textContent = note;
 }
 
-function precision(fig, add) {
-  const rows = [...fig.querySelector('tbody').rows];
-  const items = ['Egocentric video', 'RevoHuman'].map(add);
-  const ruler = select(fig, '.br-ruler');
-  function render(index) {
-    const max = index === 2 ? 50 : 20;
-    items.forEach((item, i) => {
-      const value = rows[index].cells[i + 1].textContent.trim();
-      const range = value.split('–').map(Number);
-      plot(item, value, 'mm', range.length === 2 ? range[0] : 0, range.at(-1), max);
-    });
-    ruler.replaceChildren(...[0, 1, 2, 3, 4].map(i => {
-      const tick = document.createElement('span');
-      tick.textContent = max * i / 4;
-      return tick;
-    }));
-  }
-  choices(fig, 'metric', render);
-  render(0);
-}
-
 function benchmark(fig, add) {
   const rows = [...fig.querySelector('tbody').rows];
   const times = [...fig.querySelectorAll('.eff-row')].map(row => ({
@@ -80,93 +58,52 @@ function benchmark(fig, add) {
       }
     });
   }
-  const levels = choices(fig, 'level', i => { level = i; render(0); });
+  const levels=select(fig,'.bench-level');
+  levels.onchange=()=>{level=levels.selectedIndex;render(0);};
   choices(fig, 'mode', render);
   render(0);
 }
 
-// Load the 3D renderer near the viewport. A loss of WebGL does not affect the data.
-const observer = new IntersectionObserver(entries => {
-  for (const {target: fig, isIntersecting} of entries) {
-    if (!isIntersecting || fig.closest('.collapsed')) continue;
-    observer.unobserve(fig);
-    fig.dataset.loaded = 'true';
-    mount(fig);
-  }
-}, {rootMargin: '360px 0px'});
 
-async function mount(fig) {
-  if(fig.id==='fig-overview')return labs.get(fig).mount();
-  const canvas = select(fig, 'canvas');
-  const hint = select(fig, '.br-hint');
-  const reset = select(fig, '.br-reset');
-  const targets = select(fig, '.br-targets');
-  const lab=labs.get(fig);
-  function fallback() {
-    lab?.bind(null);
-    canvas.hidden = reset.hidden = true;
-    if (targets) targets.hidden = true;
-    hint.textContent = 'Static view';
-  }
-  if (new URLSearchParams(location.search).get('3d') === '0') return fallback();
-  try {
-    const { makeView } = await import('./scenes.js');
-    const dataset = fig.classList.contains('ds-figure');
-    const build = lab && (dataset ? (await import('./data-scenes.js')).buildDataScene :
-      (await import('./lab-scenes.js')).buildLab);
-    const view = await makeView(canvas, !!targets, fallback, lab && (()=>build(fig.id, lab.actions)));
-    lab?.bind(view);
-    if (targets) {
-      let face = 0, target = 2;
-      const points = choices(fig, 'target', i => {
-        target = i;
-        view.touch(face, target);
-      });
-      choices(fig, 'face', i => {
-        face = i;
-        [...points.children].forEach((el, j) => el.textContent = (i ? 'F' : 'T') + (j + 1));
-        view.touch(face, target);
-      });
-      targets.hidden = false;
-    }
-    reset.onclick = view.reset;
-    canvas.hidden = reset.hidden = false;
-    hint.textContent = targets ? 'Drag to rotate' : 'Drag to rotate all three hands';
-    if(lab) hint.textContent=fig.id==='fig-encoder'?'Drag the linkage to bend · Drag around it to rotate':fig.id==='ts-rss'?'Select a device · Drag to rotate':'Drag to rotate · Illustrative motion';
-    if(dataset) hint.textContent=fig.id==='fig-reproj'?'Drag to rotate · Select a camera to enlarge':'Drag to rotate';
-    view.draw();
-  } catch (e) {
-    console.warn('3D figure unavailable', e);
-    fallback();
-  }
+function chapter5(fig){
+  const lab=prepareLab(fig,choices);
+  return async (fig,api)=>{
+    const view=await api.view(select(fig,'.br-stage'),async()=>{
+      const {buildLab}=await import('./lab-scenes.js');
+      return buildLab(fig.id,lab.actions);
+    },false,()=>lab.bind(null));
+    lab.bind(view);
+    return lab;
+  };
 }
-
-for (const fig of document.querySelectorAll('.br-figure')) {
-  const results = select(fig, '.br-results');
-  const more = select(fig, '.br-more');
-  const fill = fig.id === 'fig-utit' ? precision : benchmark;
-  if(fig.id==='fig-overview') labs.set(fig,prepareOverview(fig,choices));
-  else if(fig.classList.contains('lab-figure')) labs.set(fig,prepareLab(fig,choices));
-  else if(fig.classList.contains('ds-figure')) labs.set(fig,prepareData(fig,choices));
-  else fill(fig, (label, index) => {
-    const item = reading(label, index === 1);
-    select(fig, '.br-readings').append(item);
+function chapter6(fig){
+  benchmark(fig,(label,index)=>{
+    const item=reading(label,index===1);
+    select(fig,'.br-readings').append(item);
     return item;
   });
-  more.onclick = () => {
-    results.hidden = !results.hidden;
-    more.setAttribute('aria-expanded', String(!results.hidden));
+  return async(fig,api)=>{
+    const view=await api.view(select(fig,'.br-stage'));
+    return {step(t){view?.drift(.5*Math.sin(.52*t));}};
   };
-  results.hidden = true;
-  select(fig, '.br-interactive').hidden = false;
-  observer.observe(fig);
 }
-const reader = document.getElementById('reader');
-new MutationObserver(() => {
-  if (!reader.classList.contains('collapsed')) {
-    for (const fig of document.querySelectorAll('.br-figure:not([data-loaded])')) {
-      observer.unobserve(fig);
-      observer.observe(fig);
-    }
+const setup={'fig-overview':overview,'loop':grinding,'fig-utit':precision,
+  'fig-dataset':dataset,'fig-reproj':reprojection,'fig-snr':snr};
+const reader=document.getElementById('reader');
+const near=new IntersectionObserver(entries=>{
+  for(const e of entries)if(e.isIntersecting&&!reader.classList.contains('collapsed')){
+    near.unobserve(e.target);
+    controllers.get(e.target).load();
   }
-}).observe(reader, {attributes:true, attributeFilter:['class']});
+},{rootMargin:'360px 0px'});
+for(const fig of document.querySelectorAll('.br-figure')){
+  try {
+    const init=setup[fig.id]||(fig.id==='fig-bench75'?chapter6(fig):chapter5(fig));
+    const ctl=attach(fig,init);
+    const results=select(fig,'.br-results');
+    if(results)results.hidden=true;
+    select(fig,'.br-interactive').hidden=false;
+    controllers.set(fig,ctl);
+    near.observe(fig);
+  }catch(error){console.warn('Using original figure',fig.id,error);}
+}

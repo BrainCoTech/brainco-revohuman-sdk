@@ -145,27 +145,46 @@ function fixture(scene) {
 }
 
 async function precision() {
-  const scene = new T.Group();
-  const targets = fixture(scene);
-  // CoMaR pressure shot, mirrored as an entire assembly. Origin = distal index contact.
+  const scene = new T.Group(), targets = fixture(scene);
+  // The origin is the distal index contact. Move the fitted assembly as a unit.
   const pose = await mano(new URL('./mano-press-left.glb',import.meta.url).href);
   scene.add(pose);
-  const center=v(-.047,0,-.055);
-  function touch(face,point) {
-    const active=targets[face*5+point];
-    for(const t of targets) {
-      t.dot.material = t === active ? orange : rim;
-      t.halo.visible = t === active;
-    }
-    pose.rotation.set(0,0,face ? -.12 : .34);
-    if (face) pose.rotateOnWorldAxis(v(1,0,0),Math.PI/2);
-    pose.position.copy(active.position);
-    center.set(-.048,face ? -.026 : 0,face ? -.045 : -.041);
-    const normal = face ? v(0,-1,0) : Z;
-    pose.position.addScaledVector(normal,.0004);
-  }
-  touch(0,2);
-  return {scene,span:.459,center,elevation:.41,yaw:.39,touch};
+  const center=v(), normal=v();
+  const path=[2,4,3,0,6,9,7,8,5,1];
+  const ease=x=>x*x*x*(10+x*(-15+6*x));
+  const clamp=x=>Math.max(0,Math.min(x,1));
+  const model={scene,center,yaw:.39,elevation:.41,
+    fit(aspect){return Math.max(.482,aspect*.476);},
+    update(_,time){
+      // Dwell on a marked point, lift, travel, then settle. Both face
+      // changes use adjacent targets on opposite sides of the same edge.
+      const beat=time/1.86, index=Math.floor(beat)%path.length;
+      const i=path[index],j=path[(index+1)%path.length];
+      const a=targets[i],b=targets[j],frontA=+(i>=5),frontB=+(j>=5);
+      const travel=clamp((beat%1-.34)/.66);
+      const u=ease(clamp((travel-.12)/.76));
+      const face=frontA+(frontB-frontA)*u;
+      const theta=face*Math.PI/2;
+      const lift=(frontA===frontB ? .023 : .052)*Math.sin(travel*Math.PI)**2;
+      normal.set(0,-Math.sin(theta),Math.cos(theta));
+      pose.rotation.set(theta,0,.34-.46*face);
+      pose.position.lerpVectors(a.position,b.position,u);
+      // Keep the fingertip outside the rotating support plane through the
+      // cube's leading edge. All of the remaining hand is behind the tip.
+      const inset=(pose.position.y+.049025)*Math.sin(theta)-pose.position.z*Math.cos(theta);
+      pose.position.addScaledVector(normal,.0004+lift+Math.max(0,inset));
+      center.set(-.052+.17*pose.position.x,-.033*face,-.041-.013*face+.26*lift);
+      model.yaw=.39+.18*face;
+      model.elevation=.41-.22*face;
+      const active=travel<.42?a:b;
+      for(const target of targets){
+        target.dot.material=target===active?orange:rim;
+        target.halo.visible=target===active;
+      }
+      active.halo.scale.setScalar(1+.22*Math.sin(travel*Math.PI)**2);
+    }};
+  model.update(null,0);
+  return model;
 }
 
 export {v, material, glow, orange, rim, black, steel, rubber, dark, add, cylinder, mano};
@@ -226,7 +245,7 @@ export async function makeView(canvas,rig,fallback,build) {
   const context = canvas.getContext('2d');
   const camera = new T.OrthographicCamera(-1,1,1,-1,.01,5);
   camera.up.copy(Z);
-  let yaw=0, pitch=0, face=0, frame;
+  let yaw=0, pitch=0, face=0, frame, drift=0,manual=false;
   const stage=canvas.parentElement;
 
   function paint() {
@@ -234,21 +253,22 @@ export async function makeView(canvas,rig,fallback,build) {
     const width=stage.clientWidth, height=stage.clientHeight;
     if (!width || !height || !canvas.isConnected || canvas.hidden) return;
     if (renderer.getContext().isContextLost()) { fallback(); return; }
-    const density=Math.min(2,Math.max(1.5,devicePixelRatio));
+    const density=Math.min(1.7,Math.max(1.35,devicePixelRatio));
     const w=Math.round(width*density),h=Math.round(height*density);
     if (canvas.width!==w || canvas.height!==h) {canvas.width=w;canvas.height=h;}
     if (renderer.domElement.width!==w || renderer.domElement.height!==h)
       renderer.setSize(w,h,false);
-    const span=model.fit?.(w/h,yaw,pitch) ?? (face ? .473 : model.span);
+    const rotation=yaw+(manual?0:drift);
+    const span=model.fit?.(w/h,rotation,pitch) ?? (face ? .473 : model.span);
     camera.right=span/2;camera.left=-camera.right;
     camera.top=span*h/(2*w);camera.bottom=-camera.top;
     camera.updateProjectionMatrix();
-    const az=model.yaw+(rig || (build && !model.turn) ? yaw : 0)+(face ? .18 : 0);
+    const az=model.yaw+(rig || (build && !model.turn) ? rotation : 0)+(face ? .18 : 0);
     const el=model.elevation+pitch;
     const center=model.center;
     camera.position.set(Math.sin(az)*Math.cos(el),-Math.cos(az)*Math.cos(el),Math.sin(el)).add(center);
     camera.lookAt(center);
-    model.turn?.(build ? -yaw : yaw);
+    model.turn?.(build ? -rotation : rotation);
     renderer.render(scene,camera);
     model.camera=camera;
     context.clearRect(0,0,w,h);
@@ -257,8 +277,9 @@ export async function makeView(canvas,rig,fallback,build) {
   function draw() {
     if (!frame) frame=requestAnimationFrame(paint);
   }
-  function reset() {yaw=0;pitch=face ? -.22 : 0;draw();}
+  function reset() {manual=false;yaw=0;pitch=face ? -.22 : 0;draw();}
   function orbit(x,y) {
+    if(!manual){yaw+=drift;manual=true;}
     yaw+=x;
     pitch=T.MathUtils.clamp(pitch+y,build ? -.1-model.elevation : rig ? -.38 : -.15,
       build ? 1.48-model.elevation : rig ? .95 : .33);
@@ -297,8 +318,9 @@ export async function makeView(canvas,rig,fallback,build) {
   });
   new ResizeObserver(draw).observe(stage);
   views.add({fallback});
-  return {draw:paint,reset,update(state,t) {model.update(state,t);draw();},touch(surface,point) {
-    model.touch(surface,point);
+  return {draw:paint,reset,drift(value){drift=value;if(!manual)draw();},
+    update(state,t) {model.update(state,t);draw();},touch(surface,point,lift) {
+    model.touch(surface,point,lift);
     if (face !== surface) { face=surface; reset(); }
     else draw();
   }};

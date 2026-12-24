@@ -483,11 +483,6 @@ dialog.film video{display:block;width:100%;max-height:82vh;border-radius:0}
 .ov .cm-copy .eyebrow{text-align:left;margin-bottom:10px}
 .ov .cm-copy .hx{text-align:left;font-size:clamp(32px,3.3vw,50px);line-height:1.08;letter-spacing:-.025em}
 .ov .cm-copy .lede{text-align:left;margin:16px 0 0;font-size:clamp(16px,1.25vw,19px);max-width:34em}
-.ov .cap3d{position:relative;width:100%;height:min(calc(100svh - 200px),640px);min-height:360px}
-.ov .cap3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.ov .cap3d canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
-.ov .cap3d.on img{visibility:hidden}
-.ov .cap3d.on canvas{display:block}
 .ov .eq{display:flex;align-items:baseline;gap:.14em;margin-top:clamp(18px,3vh,32px);font:500 clamp(28px,2.6vw,40px)/1 var(--sm-display);letter-spacing:-.02em;white-space:nowrap}
 .ov .eq i{font-family:var(--serif);font-weight:400}
 .ov .eq .sym{color:#b0b0b0;font-weight:400}
@@ -503,7 +498,7 @@ dialog.film video{display:block;width:100%;max-height:82vh;border-radius:0}
 .ov .terms button[data-s="4"] b{color:var(--contact-ink)}
 .ov .terms strong{font:600 16px/1.3 var(--sm-display);color:var(--sm-ink)}
 .ov .terms span{color:var(--sm-ink2);font-size:15px;line-height:1.35}
-@media (max-width:1068px){.ov .cm-grid{grid-template-columns:1fr}.ov .cap3d{height:auto;aspect-ratio:4/3;min-height:0}}
+@media (max-width:1068px){.ov .cm-grid{grid-template-columns:1fr}}
 @media (max-width:734px){.ov .terms button{grid-template-columns:28px 92px 1fr}.ov .terms span{font-size:14px}}
 
 
@@ -648,7 +643,6 @@ dialog.film video{display:block;width:100%;max-height:82vh;border-radius:0}
 .ov .terms button{padding:10px 4px}
 .ov .cm-grid{gap:9px}
 .ov .lab-stage{position:relative}
-.ov .cap3d:not(.on) img{object-fit:contain}
 }
 
 
@@ -687,7 +681,6 @@ section.ov:not(.band) + section.ov:not(.band)::before{content:"";position:absolu
 #loop .terms > div[data-s="4"] b{color:var(--contact-ink,#f06f38)}
 #loop .terms > div strong{font:600 16px/1.3 var(--sm-text)}
 #loop .terms > div span{font:400 15px/1.4 var(--sm-text);color:var(--sm-ink2)}
-@media (min-width:1069px){#loop .cap3d{height:min(calc(100svh - 150px),680px)}}
 
 @media (min-width:735px){#system .grow .frame{aspect-ratio:auto;height:min(calc(100svh - 230px),680px)}}
 
@@ -797,7 +790,6 @@ section.ov:not(.band) + section.ov:not(.band)::before{content:"";position:absolu
 @media (min-width:1069px){#insights .ins-grid .wtile.w .wtile-img{max-height:calc(100svh - 480px)}#insights .ins-grid .wtile.w .v{font-size:52px;margin:8px 0 4px}}
 
 @media (min-width:735px){.ov .hero-media{width:clamp(420px,calc((100svh - 260px) * 16 / 9),100%)}}
-@media (min-width:1069px){#loop .cap3d{height:min(calc(100svh - 200px),680px)}}
 @media (min-width:861px){#data .rp-stage{height:min(calc(100svh - 500px),560px);min-height:250px}}
 @media (min-width:735px){.ov .hero-media{width:clamp(420px,calc((100svh - 320px) * 16 / 9),100%)}}
 @media (min-width:861px){#data .rp .rp-stage{height:min(calc(100svh - 500px),560px);min-height:250px}}
@@ -838,7 +830,6 @@ section.ov:not(.band) + section.ov:not(.band)::before{content:"";position:absolu
 #cm-run[data-phase] .terms > div[data-s="4"].now{box-shadow:inset 2px 0 0 var(--contact,#ff6a2b)}
 #cm-run .terms > div{padding-left:12px}
 #cm-run[data-phase] .eq .v:not(.on){color:#d3d3d3}
-@media (min-width:1069px){#loop .cap3d{height:min(calc(100svh - 300px),640px)}}
 #cm-run:not([data-phase]) .eq .v{color:var(--sm-blue)}
 #cm-run:not([data-phase]) .eq .v[data-s="4"]{color:var(--contact-ink)}
 .ov.hx2 .hero-stage{padding-top:72px}
@@ -1305,12 +1296,10 @@ main > section.ov:not(#top),#top .hero-copy,#hero-stage,#report{scroll-snap-alig
   .ov .chap-head{margin-bottom:clamp(14px,2.4svh,28px)}
   #loop .chap-head .hx,#system .chap-head .hx,.ov.fit .chap-head .hx,.ov .chap-head .hx{font-size:clamp(40px,min(6.6vw,9.5svh),104px)}
   .ov .chap-head .clede{margin-top:clamp(6px,1.2svh,14px)}
-  #loop .cap3d{height:min(calc(100svh - 330px),680px)}
   #system .grow{margin-top:0}
   main > section.ov:not(#top) .chap-head{margin-bottom:clamp(14px,2.4svh,26px)}
   main > section.ov:not(#top) > .chap-head + *{margin-top:0}
   main > section.ov:not(#top) .chap-head .clede{max-width:62ch}
-  #loop .cap3d{height:min(calc(100svh - 360px),680px)}
   #system .grow .frame{height:clamp(320px,calc(100svh - 290px),680px)}
   #accuracy .ax-fig img{max-height:calc(100svh - 380px)}
   #r2s .r2x-stage{max-height:calc(100svh - 470px)}
@@ -1578,96 +1567,6 @@ body.hide-notes .editorial-note{display:none}
 #recorded-examples{margin:22px 0 30px}.examples-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}.examples-grid figure{margin:0}.examples-grid img{width:100%;height:auto;display:block;border-radius:4px}.examples-grid figcaption{font:inherit;margin-top:5px}@media(max-width:960px){.examples-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.examples-grid{grid-template-columns:1fr}}@media print{.examples-grid figure{break-inside:avoid}}#tracker-setup{margin:26px 0 32px;break-inside:avoid}#tracker-setup .setup-panels{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);gap:14px;align-items:start}#tracker-setup img{display:block;width:100%;height:auto;border-radius:4px;background:#090909}#tracker-setup .setup-panel>span{display:block;font:13px/1.5 var(--sans);color:#a0a0a0;margin-top:6px}#tracker-setup figcaption{font:14px/1.55 var(--sans);color:#9f9f9f;margin-top:10px}#tracker-setup figcaption strong{color:#c8c8c8}@media(max-width:640px){#tracker-setup .setup-panels{grid-template-columns:1fr}}.appendix-link{margin:2px 0 16px;font:13px/1.6 var(--sans);color:#949494}.appendix-link a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(129,58,23,.4)}.appendix-link a:hover{border-bottom-color:var(--accent)}.examples-grid video{width:100%;height:auto;display:block;border-radius:4px;background:#121212}.utit{margin:26px 0 8px}.utit-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.utit-photos figure{margin:0}.utit-photos img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--line);background:#090909}.utit-photos figcaption{font:13px/1.5 var(--sans);color:#9f9f9f;margin-top:7px}.utit-h{font:600 15px/1.4 var(--sans);color:#cacaca;margin:26px 0 4px}.utit .metric-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 10px}.utit .metric-card{border:1px solid var(--line);border-radius:8px;padding:14px 15px;background:#0b0b0b}.utit .metric-name{font:13px/1.4 var(--sans);color:#a2a2a2}.utit .metric-value{font:700 26px/1.2 var(--sans);color:#f1c4ad;margin:6px 0 9px}.utit .metric-value span{font:400 13px var(--sans);color:#8c8c8c}.utit .metric-grade{font:12px/1 var(--sans);padding:4px 9px;border-radius:20px;display:inline-block;border:1px solid}.utit .metric-grade.g1{color:#f2b394;border-color:#444444;background:#0d0d0d}.utit .metric-grade.g2{color:#e0c075;border-color:#685524;background:#0d0d0d}.utit .metric-grade.g3{color:#cb7963;border-color:#3a3a3a;background:#0c0c0c}.utit-note{font:13px/1.6 var(--sans);color:#949494;margin:2px 0 4px}@media(max-width:760px){.utit .metric-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.utit-photos{grid-template-columns:1fr}.utit .metric-cards{grid-template-columns:1fr}}.ts-figure{margin:22px 0 26px;break-inside:avoid}.ts-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#090909}.ts-figure figcaption{font:13.5px/1.55 var(--sans);color:#9f9f9f;margin-top:8px}
 
 
-#data .rp{
-  --rp-line:rgba(255,255,255,.14);--rp-muted:#a3a3a3;--rp-soft:#161616;--rp-accent:#ff6a2b;
-  background:#090909;color:#e1e1e1;font:14.5px/1.45 var(--sm-text,var(--sans));border-radius:28px;padding:14px;
-  box-shadow:0 0 0 1px rgba(0,0,0,.04),0 12px 40px rgba(0,0,0,.06)
-}
-#data .rp-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:4px 6px 14px}
-#data .rp-bar b{font:600 17px/1.3 var(--sm-display,var(--display));letter-spacing:-.01em;color:#e1e1e1}
-#data .rp-bar .tasks{display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;margin:0;border-radius:999px;background:#0f0f0f}
-#data .rp-bar .task{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 6px;border:0;border-radius:999px;background:transparent;color:#8e8e8e;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
-#data .rp-bar .task img{width:22px;height:22px;border-radius:50%;object-fit:cover}
-#data .rp-bar .task span{font:500 13px/1 var(--sm-text,var(--sans));color:inherit}
-#data .rp-bar .task:hover{color:#e1e1e1}
-#data .rp-bar .task[aria-pressed="true"]{background:#090909;color:#e1e1e1;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-
-#data .rp-stage{position:relative;height:clamp(420px,56vh,560px);overflow:hidden;border-radius:20px;background:radial-gradient(48% 54% at 50% 50%,rgba(255,255,255,.06),rgba(255,255,255,0) 74%),#0d0d0d}
-#data .rp-3d{position:absolute;inset:0}
-#data .rp-3d canvas#rp-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
-#data .rp.zooming .rp-stage{box-shadow:inset 0 0 0 2px var(--rp-accent)}
-
-#data .rp .cm-split,#data .rp .rp-cambtn{
-  position:absolute;left:16px;top:16px;z-index:3;display:inline-flex;align-items:center;gap:8px;
-  height:32px;padding:0 14px 0 10px;border:0;border-radius:999px;
-  background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#f6f6f6;font:500 12.5px/1 var(--sm-text,var(--sans));cursor:pointer;transition:background .2s,color .2s
-}
-#data .rp .rp-cambtn{top:56px}
-#data .rp .rp-cambtn svg{width:15px;height:15px}
-#data .rp .cm-split i{position:relative;width:26px;height:14px;border-radius:999px;background:rgba(255,255,255,.25);transition:background .2s}
-#data .rp .cm-split i::after{content:"";position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#090909;transition:transform .2s}
-#data .rp .cm-split:hover,#data .rp .rp-cambtn:hover{background:rgba(255,255,255,.24)}
-#data .rp .cm-split[aria-pressed="true"] i{background:var(--ultra)}
-#data .rp .cm-split[aria-pressed="true"] i::after{transform:translateX(12px)}
-#data .rp .rp-cambtn[aria-pressed="true"],#data .rp .rp-cambtn[aria-pressed="true"]:hover{background:var(--ultra);color:#ffffff}
-
-#data .rp-peaks{position:absolute;left:16px;top:100px;z-index:3;display:grid;gap:4px;padding:9px 13px;border-radius:14px;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);pointer-events:none}
-#data .rp-peaks span{display:flex;align-items:baseline;gap:8px;font:400 11.5px/1.4 var(--sm-text,var(--sans));color:var(--rp-muted)}
-#data .rp-peaks em{font-style:normal}
-#data .rp-peaks b{color:#ff8a4c;font-weight:600;font-variant-numeric:tabular-nums}
-#data .rp-peaks small{font-size:10.5px;color:#888888}
-
-#data .rp .cm-label{position:absolute;left:0;top:0;z-index:2;margin:-14px 0 0 24px;display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:rgba(18,18,20,.92);color:#e1e1e1;font:500 12px/1 var(--sm-text,var(--sans));white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s}
-#data .rp .cm-label::before{content:"";position:absolute;left:-20px;top:50%;width:16px;height:1px;background:#090909}
-#data .rp .cm-label.flip{margin-left:-24px}
-#data .rp .cm-label.flip::before{left:auto;right:-20px}
-#data .rp .cm-label.is-on{opacity:1}
-#data .rp:not([data-mode="layers"]) .cm-label{opacity:0}
-#data .rp .cm-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;color:#888888;font:400 12px/1 var(--sm-text,var(--sans));white-space:nowrap;pointer-events:none}
-
-#data .rp-rail{position:absolute;right:14px;top:14px;z-index:4;width:clamp(220px,22vw,286px);max-height:calc(100% - 28px);overflow:auto;padding:12px;background:rgba(20,22,28,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:18px;display:flex;flex-direction:column;gap:10px;opacity:1;transform:none;transition:opacity .22s,transform .22s}
-#data .rp.nocams .rp-rail{opacity:0;transform:translateY(-6px);pointer-events:none}
-#data .rp-rail-h{display:flex;align-items:baseline;gap:8px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.1);font-family:var(--sm-text,var(--sans))}
-#data .rp-rail-h b{font-size:12.5px;color:#ffffff}
-#data .rp-rail-h span{font-size:11px;color:#888888;flex:1}
-#data .rp-rail-x{border:0;background:none;font:400 18px/1 var(--sm-text,var(--sans));color:#a3a3a3;cursor:pointer;padding:0 2px}
-#data .rp-rail-x:hover{color:#ffffff}
-#data .rp-rail .rp-view{margin:0;position:relative}
-#data .rp-rail .rp-view canvas{display:block;width:100%;aspect-ratio:16/9;background:#0d0d0d;border-radius:10px}
-#data .rp-rail .rp-wrists{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#data .rp-rail .rp-wrists canvas{aspect-ratio:16/10}
-#data .rp-rail figcaption{margin-top:4px;font:400 11px/1.3 var(--sm-text,var(--sans));color:var(--rp-muted)}
-
-#data .rp.loading .rp-stage::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;border:2px solid rgba(255,255,255,.15);border-top-color:var(--rp-accent);animation:rpspin .8s linear infinite}
-@keyframes rpspin{to{transform:rotate(360deg)}}
-#data .rp-video{display:none}
-#data .rp[data-mode="video"] .rp-video{display:block;width:100%;aspect-ratio:16/10;background:#000000;border-radius:20px}
-#data .rp[data-mode="video"] .rp-stage,#data .rp[data-mode="video"] .ctrl{display:none}
-#data .rp .ctrl{display:flex;align-items:center;gap:16px;padding:14px 6px 2px}
-#data .rp .play{flex:0 0 44px;width:44px;height:44px;border:0;border-radius:50%;background:#0f0f0f;display:grid;place-items:center;color:#e1e1e1;cursor:pointer;transition:background .2s}
-#data .rp .play:hover{background:#131313}
-#data .rp .play svg{width:13px;height:13px;fill:currentColor}
-#data .rp .scrub{position:relative;flex:1;height:24px;cursor:pointer;touch-action:none}
-#data .rp .scrub::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:999px;background:#161616}
-#data .rp .scrub i{position:absolute;left:0;top:50%;height:6px;margin-top:-3px;width:0;border-radius:999px;background:#1e1e1e}
-#data .rp .time{flex:0 0 auto;min-width:96px;text-align:right;color:#e1e1e1;font:500 13px/1 var(--mono);font-variant-numeric:tabular-nums}
-#data .rp .rp-meta{flex:0 1 auto;color:#888888;font:400 12px/1 var(--sm-text,var(--sans));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rp-print{display:none}
-
-@media (max-width:860px){
-  #data .rp{padding:10px;border-radius:22px}
-  #data .rp-stage{height:auto}
-  #data .rp-3d{position:relative;inset:auto;aspect-ratio:4/3}
-  #data .rp-rail{position:static;width:auto;max-height:none;margin:10px}
-  #data .rp .rp-meta{display:none}
-  #data .rp-bar .tasks{width:100%;justify-content:space-between}
-  #data .rp-bar .task{padding:0 10px 0 5px}
-}
-@media (max-width:480px){#data .rp-bar .task img{display:none}#data .rp-bar .task{padding:0 10px}}
-@media print{#data .rp{display:none}.rp-print{display:block;width:100%;border-radius:12px}}
-
-
-@media (max-width:734px){#data .rp-peaks,#data .cm-hint{display:none}}
 
 
 .report .lede{font:500 21px/1.42 var(--display);letter-spacing:-.012em;color:var(--ink);margin:6px 0 18px;max-width:680px}
@@ -2781,9 +2680,10 @@ html,body{background:#000}
 ::selection{background:rgba(255,106,43,.35);color:#fff}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231d1d1f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23ff6a2b%27/%3E%3C/svg%3E">
-<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/","./assets/bench/overview.js":"./assets/bench/overview.js?v=2412-live","./assets/bench/overview-scene.js":"./assets/bench/overview-scene.js?v=2412-live","./assets/bench/scenes.js":"./assets/bench/scenes.js?v=2412-live","./assets/bench/lab-scenes.js":"./assets/bench/lab-scenes.js?v=2412-live","./assets/three/fourways3d.js":"./assets/three/fourways3d.js?v=2412-live"}}</script>
-<link rel="stylesheet" href="assets/bench/figures.css?v=2412-live">
-<script type="module" src="assets/bench/figures.js?v=2412-live"></script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/","./assets/bench/overview.js":"./assets/bench/overview.js?v=2412-flow","./assets/bench/overview-scene.js":"./assets/bench/overview-scene.js?v=2412-live","./assets/bench/scenes.js":"./assets/bench/scenes.js?v=2412-flow","./assets/bench/lab-scenes.js":"./assets/bench/lab-scenes.js?v=2412-live","./assets/three/fourways3d.js":"./assets/three/fourways3d.js?v=2412-live","./assets/bench/flow.js":"./assets/bench/flow.js?v=2412-flow","./assets/bench/motion.js":"./assets/bench/motion.js?v=2412-flow","./assets/bench/precision.js":"./assets/bench/precision.js?v=2412-flow","./assets/bench/lab.js":"./assets/bench/lab.js?v=2412-flow","./assets/bench/data-scenes.js":"./assets/bench/data-scenes.js?v=2412-flow","./assets/bench/snr.js":"./assets/bench/snr.js?v=2412-flow"}}</script>
+<link rel="stylesheet" href="assets/bench/figures.css?v=2412-flow">
+<script>document.documentElement.classList.add('br-pending')</script>
+<script type="module" src="assets/bench/figures.js?v=2412-flow" onload="document.documentElement.classList.remove('br-pending')" onerror="document.documentElement.classList.remove('br-pending')"></script>
 </head>
 <body class="hide-notes">
 <a class="skip" href="#report">Skip to the full report</a>
@@ -2950,179 +2850,54 @@ html,body{background:#000}
   <article class="report" id="content">
 <section id="overview" aria-labelledby="heading-0"><h2 id="heading-0"><span class="section-number">—</span>Abstract</h2><p>Most manipulation datasets describe hand motion. Contact Map Representation (CoMaR) records how fingers act on an object. Each sample (t, p, n, f) pairs a timestamp and normal response with the site’s 3D position and surface normal in the head-camera frame. It excludes shear and object pose. RevoHuman synchronizes 241 tactile sites per hand, a 21-joint lateral exoskeleton, head and wrist cameras and three trackers. Mean static fingertip error was 5.26 mm with RevoHuman and 19.82 mm with egocentric video. Across 75 household tasks, RevoHuman achieved 98.5% success (bare hand: 99.6%) and recorded 1,000 successful demonstrations in 4.6 h, 4.4 times faster than teleoperation. We release about 100 hours of CoMaR data spanning 104 tasks. Transfer across robot hands remains untested.</p></section><section id="chapter-1" aria-labelledby="heading-1"><h2 id="heading-1"><span class="section-number">01</span>What Data Do Embodied Models Actually Need?</h2><p>Teleoperation, handheld interfaces such as UMI [1] and TacUMI [2], simulation pipelines such as TouchTwin [11], and egocentric video [6, 12, 13] capture different aspects of manipulation. <strong>What should a demonstration preserve when the hand changes?</strong></p><p>As people fold a shirt or pass a tool between hands, they adjust both where they touch the object and how hard they press.</p>
 <p>Human hands differ in size and proportion; robot hands differ further in link lengths, joint limits and finger count. This is the <strong>cross-embodiment gap</strong>. Classical retargeting copies joint angles, as in DexPilot [14], or fingertip keypoints, as in ManipTrans [15], DexTrack [16] and DexMachina [17]. When finger lengths differ, the first misplaces the fingertips and the second the rest of the finger. People use the whole finger, its sides and tools, and still finish the same task with differently shaped hands.</p><div class="physics"><details class="full"><summary>Read the physics</summary><p>Manipulation changes or holds the state of an object. The object’s motion follows the net force and net torque acting on it:</p><div class="law" role="math" aria-label="Net force equals mass times acceleration; net torque equals inertia times angular acceleration plus the gyroscopic term"><b>F</b> = <i>m</i><b>a</b>,   <b>τ</b> = <b>I</b><b>α</b> + <b>ω</b> × <b>I</b><b>ω</b></div><p>Here <b>F</b> and <b>τ</b> sum every contact on the object: the hand, gravity and the supporting surfaces. Much of a grasp’s contact load is internal — squeezing that cancels out but supplies the friction the task needs. To turn a cap, the fingers press on its rim, and friction at those contacts produces the torque. CoMaR does not record that friction, but the normal load bounds it: a contact can supply at most its friction coefficient times its normal load in the tangential direction, so the normal map limits the torque the grip can produce.</p></details><p><strong>The hand acts on an object only through its contacts.</strong> A demonstration should therefore preserve where the hand touches the object and how the contact load evolves, because these bound the force and torque the hand can apply. Two hands of different kinematics can move an object the same way by reproducing the same contact forces with different finger postures.</p></div><p>We introduce <strong>Contact Map Representation (CoMaR)</strong>, pairing each tactile reading with its site’s 3D position and outward surface normal in the head-camera frame. The underlying hypothesis is that <strong>where the hand presses and how hard</strong> is the part of a demonstration least tied to a specific hand morphology; testing that hypothesis on robot hardware is future work (Section 7).</p><p>Collecting CoMaR from people requires both <strong>known 3D contact-site positions</strong> during motion and <strong>near bare-hand dexterity</strong>. Existing collection methods trade off contact fidelity, task capability, and efficiency (Section 3); Section 6 benchmarks all three.</p><p>This report makes three contributions:</p><ul class="contrib"><li><strong>A unified contact map representation</strong> (Section 2): CoMaR encodes timed 3D contact positions, surface normals and normal responses in the head-camera frame, independent of hand skeletons and object poses.</li><li><strong>A wearable capture system and its evaluation</strong> (Sections 4 to 6, 8): component tests of the measurement chain, a contact-driven Real-to-Sim replay, and a benchmark against egocentric video and teleoperation on contact accuracy, task success and collection time.</li><li><strong>An open CoMaR dataset</strong> (Section 8) spanning eight manipulation families; its whole-hand contact distribution informs the design of dexterous hands and capture hardware.</li></ul><figure class="fx rss-fig rss-f1 ov-figure br-figure rv" id="fig-overview" aria-label="CoMaR and RevoHuman at a glance">
-  <div class="rss-phd br-heading"><span>FIG 1.1</span><b>CoMaR at a glance</b><em>From motion to contact</em></div>
+  <div class="rss-phd br-heading"><span>FIG 1.1</span><b>CoMaR at a glance</b></div>
   <div class="br-interactive" hidden>
-    <div class="ov-nav" data-choice="part" role="group" aria-label="Overview">
-      <button type="button" aria-pressed="true"><span>01</span>Wearable</button>
-      <button type="button" aria-pressed="false"><span>02</span>Contact</button>
-      <button type="button" aria-pressed="false"><span>03</span>Real to sim</button>
-      <button type="button" aria-pressed="false"><span>04</span>Dataset</button>
+<div class="one-frame">
+  <div class="one-scene one-wear">
+    <div class="br-stage">
+      <img class="br-poster" loading="lazy" src="assets/bench/overview.webp" alt="RevoHuman worn on the right hand. Orange dots show the tactile sites.">
+      <canvas hidden tabindex="0" role="img" aria-label="RevoHuman. Use arrow keys to rotate and Home to reset."></canvas>
     </div>
-    <div class="ov-panel ov-wear">
-      <div>
-        <div class="br-stage">
-          <img class="br-poster" src="assets/bench/overview.webp" loading="lazy" alt="RevoHuman on a right hand with 241 tactile sites marked in orange">
-          <canvas tabindex="0" role="img" aria-label="RevoHuman right hand. Drag or use arrow keys to rotate. Home resets the view." hidden></canvas>
-          <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewbox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"></path></svg></button>
-        </div>
-      </div>
-      <div class="ov-detail">
-        <strong>RevoHuman</strong>
-        <img src="assets/rss/rss_f1_wearable.jpg" width="627" height="435" loading="lazy" alt="Operator wearing the gloves, head camera and trackers">
-        <div class="ov-line">6-DoF wrist tracker <b>125 Hz</b></div>
-        <div class="ov-line">21-DoF exoskeleton <b>200 Hz</b></div>
-        <div class="ov-line ov-orange">241 sites per hand <b>≈215 Hz</b></div>
-        <button class="ov-next" type="button">Inspect a fingertip <span>→</span></button>
-      </div>
-    </div>
-    <div class="ov-panel ov-touch" hidden>
-      <div>
-        <div class="br-options" data-choice="finger" role="group" aria-label="Right fingertip"><button type="button" aria-pressed="true">Thumb</button><button type="button" aria-pressed="false">Index</button></div>
-        <div class="br-stage">
-          <img class="br-poster" loading="lazy" src="assets/bench/pads/19.webp" alt="Right fingertip ring with outward surface normal at the selected site">
-          <canvas tabindex="0" role="img" aria-label="Active tactile sites on the sensor ring. Drag to rotate. Select a lit site or use the numbered buttons." hidden></canvas>
-          <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewbox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"></path></svg></button>
-        </div>
-        <div class="ov-sites" role="group" aria-label="Active sites on this ring"></div>
-      </div>
-      <div class="ov-detail">
-        <strong>Grinding in a mortar</strong>
-        <img src="assets/bench/mortar.webp" width="480" height="240" loading="lazy" alt="Head camera at the selected instant, right hand holding the pestle">
-        <div class="ov-fields" aria-live="polite"></div>
-        <small>Head camera · x, y, z<br>Force is the nominal sensor reading.</small>
-      </div>
-    </div>
-    <div class="ov-panel ov-compare" hidden>
-      <strong>Assembling a toy airplane</strong>
-      <div class="ov-movie">
-        <video preload="none" muted playsinline poster="assets/bench/airplane.webp" width="1480" height="520" aria-label="Side-by-side video of the same assembly in the real world and simulation" data-movie="assets/bench/airplane.mp4"></video>
-        <span>Recorded</span><span>Simulated</span>
-      </div>
-      <div class="ov-controls">
-        <button type="button" aria-label="Play comparison">Play</button>
-        <input type="range" aria-label="Comparison frame" min="0" max="155" step="1" value="0">
-        <output>0.00 s</output>
-      </div>
-    </div>
-    <div class="ov-panel ov-data" hidden>
-      <div><strong>104 tasks across 8 families</strong>
-        <div class="ov-images"><img src="assets/rss/rss_f1_ds_1.jpg" width="700" height="530" loading="lazy" alt="Dataset sample 1"><img src="assets/rss/rss_f1_ds_2.jpg" width="700" height="530" loading="lazy" alt="Dataset sample 2"><img src="assets/rss/rss_f1_ds_3.jpg" width="700" height="530" loading="lazy" alt="Dataset sample 3"><img src="assets/rss/rss_f1_ds_4.jpg" width="700" height="530" loading="lazy" alt="Dataset sample 4"></div>
-      </div>
-      <div class="ov-detail">
-        <strong>Recording time</strong>
-        <div class="ov-bars"><div style="--share:100.00%"><span>Screwing &amp; insertion</span><b>21.5%</b></div><div style="--share:75.35%"><span>Multi-step</span><b>16.2%</b></div><div style="--share:73.49%"><span>In-hand reorientation</span><b>15.8%</b></div><div style="--share:58.60%"><span>Fine pinching</span><b>12.6%</b></div><div style="--share:58.60%"><span>Tool use</span><b>12.6%</b></div><div style="--share:35.35%"><span>Bimanual coordination</span><b>7.6%</b></div><div style="--share:34.88%"><span>Grasp &amp; place</span><b>7.5%</b></div><div style="--share:29.30%"><span>Deformable objects</span><b>6.3%</b></div></div>
-        <a href="#fig-dataset" class="ov-next">Explore the dataset <span>→</span></a>
-      </div>
-    </div>
-    <div class="ov-links">
-      <a href="#fig-bench75"><b>98.5%</b><span>Success across 75 tasks</span><i>↗</i></a>
-      <a href="#fig-dataset"><b>≈100 h</b><span>≈18,000 demonstrations</span><i>↗</i></a>
-    </div>
-    <div class="br-foot"><span class="br-hint">RevoHuman · right hand</span><button type="button" class="br-more" aria-expanded="false" aria-controls="ov-original">Original figure</button></div>
-  </div>
-  <div class="br-results" id="ov-original">
-<div class="rss-f1-grid">
-    <!-- Column 1: Wearable Capture System -->
-    <div class="rss-panel">
-      <div class="rss-phd"><span class="rss-tag">01</span><b>Wearable Capture System</b></div>
-      <div class="rss-f1-worn"><img src="assets/rss/rss_f1_wearable.jpg" width="627" height="435" loading="lazy" alt="Operator wearing the RevoHuman capture system with IR base station, stereo RGB camera, head tracker, and waist-pack compute"></div>
-      <div class="rss-f1-layers">
-        <img src="assets/rss/rss_f1_exploded_dk.png" width="280" height="625" loading="lazy" alt="Exploded layers of the RevoHuman glove: 6-DoF wrist tracker, 21-DoF lateral exoskeleton, 241 taxels per hand, and reconstructed contact map">
-        <ol class="rss-f1-llist">
-          <li><b>6-DoF wrist tracker</b><span>HV · 125 Hz</span></li>
-          <li><b>21-DoF lateral exoskeleton</b><span>200 Hz · 0.0383° RMSE</span></li>
-          <li><b>241 taxels per hand</b><span>14 finger rings · ≈215 Hz</span></li>
-          <li class="hot"><b>Contact Map</b><span>(<i>t</i>, <b>p</b><sub>k</sub>, <b>n</b><sub>k</sub>, <i>f</i><sub>k</sub>)</span></li>
-        </ol>
-      </div>
-    </div>
-
-    <!-- Column 2: CoMaR & System-Level Benchmark -->
-    <div class="rss-panel rss-panel-hi">
-      <div class="rss-phd hi"><span class="rss-tag hi">02</span><b>CoMaR: Contact Map Representation</b><em>(<i>t</i>, <b>p</b>, <b>n</b>, <i>f</i>) in frame <i>c</i><sub>t</sub></em></div>
-      <div class="rss-subhd"><span>1</span><b>Contact Map in Action</b><code>cₖ = (t, pₖ, nₖ, fₖ)</code></div>
-      <div class="rss-f1-action"><img src="assets/rss/rss_f1_contact_action.jpg" width="724" height="461" loading="lazy" alt="Contact map in action during bimanual manipulation showing contact point p_k, surface normal n_k, and force f_k"></div>
-      <div class="rss-subhd"><span>2</span><b>System-Level Benchmark</b></div>
-      <div class="rss-f1-bench">
-        <svg class="rss-radar" viewbox="0 0 132 116" role="img" aria-label="Triangular benchmark profile showing RevoHuman combining high success, precision, and speed">
-          <polygon points="66,18 110,92 22,92" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.26)" stroke-width="1"></polygon>
-          <polygon points="66,43 88,80 44,80" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="0.9"></polygon>
-          <line x1="66" y1="68" x2="66" y2="18" stroke="rgba(255,255,255,0.19)" stroke-width="0.8"></line>
-          <line x1="66" y1="68" x2="110" y2="92" stroke="rgba(255,255,255,0.19)" stroke-width="0.8"></line>
-          <line x1="66" y1="68" x2="22" y2="92" stroke="rgba(255,255,255,0.19)" stroke-width="0.8"></line>
-          <!-- Ego: high success, high speed, low precision -->
-          <polygon points="66,19 79,75 24,91" fill="none" stroke="#64748B" stroke-width="1.4" stroke-dasharray="3 2"></polygon>
-          <!-- Teleop: low success, low speed, exact precision -->
-          <polygon points="66,44 109,91 56,74" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="1.5 2"></polygon>
-          <!-- Ours (RevoHuman): balanced high on all 3 -->
-          <polygon points="66,20 100,86 30,88" fill="rgba(230,106,48,0.16)" stroke="#E66A30" stroke-width="2"></polygon>
-          <circle cx="66" cy="20" r="2.6" fill="#E66A30"></circle><circle cx="100" cy="86" r="2.6" fill="#E66A30"></circle><circle cx="30" cy="88" r="2.6" fill="#E66A30"></circle>
-          <text x="66" y="11" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="600" fill="#F5F5F7">Success</text>
-          <text x="16" y="106" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="600" fill="#F5F5F7">Speed</text>
-          <text x="110" y="106" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="600" fill="#F5F5F7">Precision</text>
-        </svg>
-        <ul class="rss-radar-leg"><li class="us"><i></i>RevoHuman</li><li><i class="d"></i>Egocentric video</li><li><i class="o"></i>Teleoperation</li></ul>
-      </div>
-    </div>
-
-    <!-- Column 3: Real-to-Sim & Open-Source Dataset -->
-    <div class="rss-panel">
-      <div class="rss-phd"><span class="rss-tag">03</span><b>Real-to-Sim Replay</b><em>Wrist poses and joint angles drive the hands; contact moves the object</em></div>
-      <div class="rss-r2s-rows">
-        <div class="rss-r2s-lbl">Recorded in real</div>
-        <div class="rss-r2s-row">
-          <img src="assets/rss/rss_f1_r2s_real_1.jpg" width="520" height="419" loading="lazy" alt="Real recording frame 1">
-          <img src="assets/rss/rss_f1_r2s_real_2.jpg" width="520" height="419" loading="lazy" alt="Real recording frame 2">
-          <img src="assets/rss/rss_f1_r2s_real_3.jpg" width="520" height="419" loading="lazy" alt="Real recording frame 3">
-        </div>
-        <div class="rss-r2s-lbl sim">Replayed in sim</div>
-        <div class="rss-r2s-row">
-          <img src="assets/rss/rss_f1_r2s_sim_1.jpg" width="520" height="419" loading="lazy" alt="Simulation replay frame 1">
-          <img src="assets/rss/rss_f1_r2s_sim_2.jpg" width="520" height="419" loading="lazy" alt="Simulation replay frame 2">
-          <img src="assets/rss/rss_f1_r2s_sim_3.jpg" width="520" height="419" loading="lazy" alt="Simulation replay frame 3">
-        </div>
-      </div>
-    </div>
-    <div class="rss-panel">
-      <div class="rss-phd"><span class="rss-tag">04</span><b>Open-Source CoMaR Dataset</b></div>
-      <div class="rss-f1-dsbody">
-        <div class="rss-f1-donut"><svg viewbox="0 0 144 144" role="img" aria-label="Dataset composition donut"><path d="M72.8,8.0 A64,64 0 0 1 134.3,57.2 L107.0,63.7 A36,36 0 0 0 72.4,36.0 Z" fill="#1A74BF"></path><path d="M134.6,58.7 A64,64 0 0 1 118.5,116.0 L98.1,96.7 A36,36 0 0 0 107.2,64.5 Z" fill="#2F88D1"></path><path d="M117.4,117.1 A64,64 0 0 1 73.4,136.0 L72.8,108.0 A36,36 0 0 0 97.5,97.4 Z" fill="#5DA1E6"></path><path d="M71.8,136.0 A64,64 0 0 1 27.5,118.0 L47.0,97.9 A36,36 0 0 0 71.9,108.0 Z" fill="#E66A30"></path><path d="M26.4,116.9 A64,64 0 0 1 9.5,58.3 L36.8,64.3 A36,36 0 0 0 46.3,97.2 Z" fill="#F08655"></path><path d="M9.8,56.8 A64,64 0 0 1 22.7,31.2 L44.3,49.0 A36,36 0 0 0 37.0,63.4 Z" fill="#64748B"></path><path d="M23.8,29.9 A64,64 0 0 1 46.6,13.3 L57.7,39.0 A36,36 0 0 0 44.9,48.3 Z" fill="#94A3B8"></path><path d="M48.1,12.6 A64,64 0 0 1 71.2,8.0 L71.6,36.0 A36,36 0 0 0 58.5,38.6 Z" fill="#CBD5E1"></path><text x="72.0" y="73.0" text-anchor="middle" font-family="Roboto Flex,Inter,sans-serif" font-size="22" font-weight="800" fill="#F5F5F7">8</text><text x="72.0" y="87.0" text-anchor="middle" font-family="Roboto Flex,Inter,sans-serif" font-size="10" font-weight="500" fill="#F5F5F7">task types</text></svg></div>
-        <ul class="rss-f1-dsleg"><li><i style="background:#1A74BF"></i><span>Screwing &amp; insertion</span><b>21.5%</b></li><li><i style="background:#F08655"></i><span>Multi-step</span><b>16.2%</b></li><li><i style="background:#2F88D1"></i><span>In-hand reorientation</span><b>15.8%</b></li><li><i style="background:#5DA1E6"></i><span>Fine pinching</span><b>12.6%</b></li><li><i style="background:#E66A30"></i><span>Tool use</span><b>12.6%</b></li><li><i style="background:#64748B"></i><span>Bimanual coordination</span><b>7.6%</b></li><li><i style="background:#94A3B8"></i><span>Grasp &amp; place</span><b>7.5%</b></li><li><i style="background:#CBD5E1"></i><span>Deformable objects</span><b>6.3%</b></li></ul>
-      </div>
-      <div class="rss-f1-thumbs">
-        <img src="assets/rss/rss_f1_ds_1.jpg" width="700" height="530" loading="lazy" alt="Dataset sample 1">
-        <img src="assets/rss/rss_f1_ds_2.jpg" width="700" height="530" loading="lazy" alt="Dataset sample 2">
-        <img src="assets/rss/rss_f1_ds_3.jpg" width="700" height="530" loading="lazy" alt="Dataset sample 3">
-        <img src="assets/rss/rss_f1_ds_4.jpg" width="700" height="530" loading="lazy" alt="Dataset sample 4">
+    <div class="one-copy">
+      <strong>RevoHuman</strong>
+      <div class="one-specs">
+        <div><b>6 <small>DoF</small></b><span>Wrist tracking</span></div>
+        <div><b>21 <small>DoF</small></b><span>Exoskeleton</span></div>
+        <div><b>241</b><span>Tactile sites per hand</span></div>
       </div>
     </div>
   </div>
-  <figcaption><strong>Figure 1.1 · CoMaR and RevoHuman at a glance.</strong> Left: 241 tactile sites per hand on a 21-joint lateral exoskeleton, cameras and trackers on one clock. Center: CoMaR (<i>t</i>, <b>p</b><sub>k</sub>, <b>n</b><sub>k</sub>, <i>f</i><sub>k</sub>) in the head-camera frame <i>c</i><sub>t</sub>, benchmarked against egocentric video and teleoperation. Right: Real-to-Sim replay and the open dataset.</figcaption>
-  </div>
-  <figcaption>Figure 1.1 · RevoHuman records hand motion and contact. CoMaR represents each contact by its time, position, surface normal and force. The mortar and airplane examples show two separate tasks.</figcaption>
-</figure></section><section id="chapter-2" aria-labelledby="heading-2"><h2 id="heading-2"><span class="section-number">02</span>Contact Map Representation</h2><p>A <strong>CoMaR sample</strong> pairs a tactile reading with its geometry. For site <i>k</i> at time <i>t</i>,</p><div class="equation primary-equation" role="math"><i>c</i><sub>k</sub>(<i>t</i>) = (<i>t</i>, <b>p</b><sub>k</sub>(<i>t</i>), <b>n</b><sub>k</sub>(<i>t</i>), <i>f</i><sub>k</sub>(<i>t</i>)),</div><p>Here <b>p</b><sub>k</sub> is the 3D position of sensing site <i>k</i>, <b>n</b><sub>k</sub> the unit normal of its sensing surface, pointing out of the hand toward the touched object, and <i>f</i><sub>k</sub> ≥ 0 its normal tactile response, zero when the site is not in contact. Position and normal share one declared reference frame, the head-camera frame <i>c</i><sub>t</sub> described below. <b>p</b><sub>k</sub> is a contact position only while site <i>k</i> is in the active contact set <i>S</i>(<i>t</i>).</p><p>The <strong>contact map</strong> at time <i>t</i> spans all <i>N</i> sensing sites of the hand:</p><div class="equation" role="math"><i>M</i>(<i>t</i>) = {<i>c</i><sub>k</sub>(<i>t</i>)}<sub><i>k</i>=1</sub><sup><i>N</i></sup>,   <i>f</i><sub>k</sub>(<i>t</i>) = 0 for <i>k</i> ∉ <i>S</i>(<i>t</i>),</div><p>where <i>S</i>(<i>t</i>) is the active contact set, the sites in contact at <i>t</i>. In this report a site enters <i>S</i>(<i>t</i>) when its rest-referenced response reaches <i>τ</i><sub>c</sub> = 0.05 N (Section 8). An episode stores the maps in time order with their timestamps, frame definitions and calibration. Which readings are valid and which surfaces the sites cover are documented separately; neither is part of <i>S</i>(<i>t</i>).</p><figure class="rf ov cmx in-report" id="loop" aria-label="Interactive CoMaR contact anatomy">
-  <div class="cm-grid" id="cm-run">
-    <div class="cm-copy">
-      <div class="eq" aria-label="c k of t equals t, p k, n k, f k">
-        <span class="sym"><i>c</i><sub>k</sub>(<i>t</i>) =</span><span class="sym">(</span>
-        <span class="v" data-s="1"><i>t</i></span><span class="sym">,</span>
-        <span class="v" data-s="2"><i>p</i><sub>k</sub></span><span class="sym">,</span>
-        <span class="v" data-s="3"><i>n</i><sub>k</sub></span><span class="sym">,</span>
-        <span class="v" data-s="4"><i>f</i><sub>k</sub></span><span class="sym">)</span>
-      </div>
-      <div class="terms">
-        <div data-s="1"><b>t</b><strong>When</strong><span>Shared clock</span></div>
-        <div data-s="2"><b>p</b><strong>Where</strong><span>Head-camera frame</span></div>
-        <div data-s="3"><b>n</b><strong>Which way</strong><span>Surface normal</span></div>
-        <div data-s="4"><b>f</b><strong>How hard</strong><span>Sensor units</span></div>
-      </div>
+  <div class="one-scene one-pad" hidden>
+    <div class="br-stage">
+      <img class="br-poster" loading="lazy" src="assets/bench/pads/19.webp" alt="Fingertip sensor ring and selected surface normal">
+      <canvas hidden tabindex="0" role="img" aria-label="Right fingertip. Select an orange site or use the timeline."></canvas>
     </div>
-    <div class="lab-stage"><div class="cap3d" id="cap3d" role="img" aria-label="A recording of grinding in a mortar, replayed on the RevoHuman glove model. The hardest-pressed site is marked with its time, site, surface normal and normal response.">
-      <img src="assets/media/previews/contact.png" alt="" loading="lazy"><canvas class="g" aria-hidden="true"></canvas><canvas class="a" aria-hidden="true"></canvas></div>
-      <div class="lab-key"><span>Grinding in a mortar · thumb and index fingertip</span><button type="button" id="cm-play" disabled>Replay</button></div>
+    <div class="one-copy">
+      <strong class="one-site">Thumb · 19</strong>
+      <div class="one-force"><b>959.0</b> mN</div>
+      <div class="one-pair"><span>Time</span><b>446.690 s</b></div>
+      <div class="one-pair"><span>Position · mm</span><b>53.9  122.0  353.5</b></div>
+      <div class="one-pair"><span>Normal</span><b>0.615  -0.440  0.654</b></div>
     </div>
   </div>
-  <figcaption><strong>Interactive · Anatomy of a contact.</strong> Real recording of grinding in a mortar replayed on the RevoHuman glove model, stepping through time <em>t</em>, 3D site position <em>p<sub>k</sub></em>, surface normal <em>n<sub>k</sub></em>, and normal response <em>f<sub>k</sub></em>.</figcaption>
+  <div class="one-scene one-air" hidden>
+    <video muted playsinline preload="none" poster="assets/bench/airplane.webp" width="1480" height="520" aria-label="Assembling a toy airplane, recorded and simulated in sync"></video>
+    <canvas class="one-stack" width="740" height="1040" aria-hidden="true"></canvas>
+    <span>Recorded</span><span>Simulated</span>
+  </div>
+</div>
+<input type="range" class="one-progress" aria-label="Overview timeline" min="0" max="20.69" step="0.01" value="0">
+<div class="one-bottom"><span>Wearable</span><a href="#fig-bench75">Results ↗</a><a href="#fig-dataset">Dataset ↗</a></div>
+  </div>
+  <div class="br-results"><img src="assets/bench/overview.webp" loading="lazy" alt="RevoHuman with 241 tactile sites per hand"></div>
+  <figcaption>RevoHuman captures synchronized motion and contact. Grinding and assembly are separate recordings.</figcaption>
+</figure></section><section id="chapter-2" aria-labelledby="heading-2"><h2 id="heading-2"><span class="section-number">02</span>Contact Map Representation</h2><p>A <strong>CoMaR sample</strong> pairs a tactile reading with its geometry. For site <i>k</i> at time <i>t</i>,</p><div class="equation primary-equation" role="math"><i>c</i><sub>k</sub>(<i>t</i>) = (<i>t</i>, <b>p</b><sub>k</sub>(<i>t</i>), <b>n</b><sub>k</sub>(<i>t</i>), <i>f</i><sub>k</sub>(<i>t</i>)),</div><p>Here <b>p</b><sub>k</sub> is the 3D position of sensing site <i>k</i>, <b>n</b><sub>k</sub> the unit normal of its sensing surface, pointing out of the hand toward the touched object, and <i>f</i><sub>k</sub> ≥ 0 its normal tactile response, zero when the site is not in contact. Position and normal share one declared reference frame, the head-camera frame <i>c</i><sub>t</sub> described below. <b>p</b><sub>k</sub> is a contact position only while site <i>k</i> is in the active contact set <i>S</i>(<i>t</i>).</p><p>The <strong>contact map</strong> at time <i>t</i> spans all <i>N</i> sensing sites of the hand:</p><div class="equation" role="math"><i>M</i>(<i>t</i>) = {<i>c</i><sub>k</sub>(<i>t</i>)}<sub><i>k</i>=1</sub><sup><i>N</i></sup>,   <i>f</i><sub>k</sub>(<i>t</i>) = 0 for <i>k</i> ∉ <i>S</i>(<i>t</i>),</div><p>where <i>S</i>(<i>t</i>) is the active contact set, the sites in contact at <i>t</i>. In this report a site enters <i>S</i>(<i>t</i>) when its rest-referenced response reaches <i>τ</i><sub>c</sub> = 0.05 N (Section 8). An episode stores the maps in time order with their timestamps, frame definitions and calibration. Which readings are valid and which surfaces the sites cover are documented separately; neither is part of <i>S</i>(<i>t</i>).</p><figure class="fx rss-fig br-figure grip-figure rv" id="loop" aria-label="Grinding in a mortar">
+  <div class="rss-phd br-heading"><span>CoMaR</span><b>Grinding in a mortar</b><em>Right hand · fingertip contact</em></div>
+  <div class="br-interactive" hidden>
+    <div class="br-stage"><img class="br-poster" src="assets/bench/flow/lab0.webp" alt="Two hands in RevoHuman gloves grinding a sample. The arrow follows the surface normal." loading="lazy"><canvas tabindex="0" hidden role="img" aria-label="Two hands in RevoHuman gloves grinding a sample. The arrow follows the surface normal."></canvas></div>
+    <div class="grip-values"><span class="grip-site"></span><span><b class="grip-force"></b> <small>sensor units</small></span><span class="grip-time"></span></div>
+  </div>
+  <div class="br-results"><img width="660" height="488" loading="lazy" src="assets/bench/flow/lab0.webp" alt="RevoHuman hands holding the mortar and pestle"></div>
 </figure><p><strong>Head-camera frame.</strong> Sites are placed by the forward kinematics of the hand that carries them (Section 4); the same chain works for any articulated hand, human or robot. The map is expressed in the head-camera frame <i>c</i><sub>t</sub>. It therefore needs no object pose, applies to deformable objects too, and is tied to egocentric vision rather than to a hand skeleton: a policy can predict it from head-camera images, and a robot maps <i>c</i><sub>t</sub> into its own base frame through its head kinematics.</p><div class="table-scroll"><table class="notation"><caption>Notation used throughout this report.</caption><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><i>k</i>, <i>N</i></td><td>A tactile sensing site, <i>k</i> = 1, …, <i>N</i>; <i>N</i> = 241 per hand</td></tr><tr><td>(<i>j</i>, <i>i</i>)</td><td>The same site addressed on the glove: the <i>i</i>-th site on finger segment <i>j</i>, 14 segments per hand (Section 4)</td></tr><tr><td><i>t</i></td><td>Time on the acquisition-board clock</td></tr><tr><td><b>p</b><sub>k</sub>, <b>n</b><sub>k</sub></td><td>Site position and unit outward normal; computed in the world frame <i>W</i> (Section 4) and released in the head-camera frame <i>c</i><sub>t</sub></td></tr><tr><td><i>f</i><sub>k</sub></td><td>Normal response in sensor units (Scope, item 3); zero outside <i>S</i>(<i>t</i>)</td></tr><tr><td><i>c</i><sub>t</sub>, <i>W</i>, <i>H</i>, <i>B</i>, <i>L</i><sub>j</sub></td><td>Head-camera frame at time <i>t</i>; world frame of a recording; tracker frame on the back of the hand; hand-base frame of the exoskeleton; local frame of segment <i>j</i></td></tr><tr><td><i>τ</i><sub>c</sub></td><td>Contact threshold, 0.05 N in this report: site <i>k</i> enters <i>S</i>(<i>t</i>) when <i>f</i><sub>k</sub> ≥ <i>τ</i><sub>c</sub></td></tr><tr><td><i>S</i>(<i>t</i>)</td><td>Active contact set at <i>t</i>: the sites with <i>f</i><sub>k</sub> ≥ <i>τ</i><sub>c</sub></td></tr><tr><td><i>M</i>(<i>t</i>)</td><td>Contact map at <i>t</i>: <i>c</i><sub>k</sub>(<i>t</i>) for all <i>N</i> sites</td></tr><tr><td>Display threshold</td><td>Used only to draw figures; not part of the representation</td></tr></tbody></table></div><p class="scope"><strong>Scope.</strong> Three limits apply throughout this report. (1) CoMaR records the normal component of the contact load only; tangential (shear) forces, which produce most of the torque when twisting a cap, are not measured, and the normal map bounds but does not determine the friction at each contact. (2) It describes contact on the hand, not on the object: expressing it in the object’s frame requires the object pose, which is not part of the representation. (3) <i>f</i><sub>k</sub> is reported in sensor units on the device’s nominal scale; per-site force calibration has not been validated.</p><p>Once per-site force calibration is validated (Scope, item 3), the normal force exerted on the object at site <i>k</i> follows as</p><div class="equation" role="math"><b>F</b><sub>k</sub><sup>normal</sup>(<i>t</i>) = <i>f</i><sub>k</sub><sup>N</sup>(<i>t</i>) <b>n</b><sub>k</sub>(<i>t</i>),</div></section><section id="chapter-3" aria-labelledby="heading-3"><h2 id="heading-3"><span class="section-number">03</span>Collecting CoMaR: Four Approaches</h2><p class="chapter-lead">Collecting CoMaR requires keeping every tactile site anchored to a known 3D position as the hand moves. Each existing approach meets only part of this requirement (Figure 3.1).</p><figure class="fx rf rf-four rv" id="fig-four-ways" aria-label="Four existing collection approaches and where each misses verified contact">
   <ol class="rf-four-g">
     <li style="--i:0">
@@ -3206,7 +2981,7 @@ html,body{background:#000}
         <div class="br-stage">
         <img class="br-poster" src="assets/bench/joint.webp" loading="lazy" alt="Exoskeleton finger linkage coupled to a reference encoder">
         <canvas hidden tabindex="0" role="img" aria-label="Exoskeleton finger linkage coupled to a reference encoder. Drag or use the arrow keys to rotate. Home resets the view."></canvas>
-        <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"></path></svg></button>
+
       </div>
         <label class="lab-slide">Target angle <input type="range" min="0" max="80" step="10" value="20"><output>20°</output></label>
       </div>
@@ -3219,7 +2994,7 @@ html,body{background:#000}
         <div class="lab-cycles" aria-live="polite"></div>
       </div>
     </div>
-    <div class="br-foot"><span class="br-hint">Loading 3D view…</span><button class="br-more" type="button" aria-expanded="false" aria-controls="fig-encoder-results">Setup photos &amp; measurements</button></div>
+
   </div>
   <div class="br-results" id="fig-encoder-results">
   <div class="rss-f2ef-grid">
@@ -3277,17 +3052,17 @@ html,body{background:#000}
   <div class="br-interactive" hidden>
     <div class="br-filters">
       <div class="br-options" data-choice="motion" role="group" aria-label="Test motion"><button type="button" aria-pressed="true">Translation</button><button type="button" aria-pressed="false">Figure-8</button></div>
-      <button type="button" class="lab-play" hidden><svg aria-hidden="true" viewBox="0 0 14 14" width="12" height="12" fill="currentColor"><path d="M3 1l10 6-10 6z"/></svg><span>Play motion</span></button>
+
     </div>
     <div class="br-stage">
         <img class="br-poster" src="assets/bench/bar.webp" loading="lazy" alt="Marker cluster and wrist tracker on opposite ends of the 500 mm bar">
         <canvas hidden tabindex="0" role="img" aria-label="Marker cluster and wrist tracker on opposite ends of the 500 mm bar. Drag or use the arrow keys to rotate. Home resets the view."></canvas>
-        <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"></path></svg></button>
+
       </div>
     <div class="lab-chart-title lab-comparison"><span>Position RMSE</span><span class="lab-trials"></span></div>
     <div class="lab-devices" role="group" aria-label="Tracker on the bar"></div>
     <div class="lab-details" aria-live="polite"></div>
-    <div class="br-foot"><span class="br-hint">Loading 3D view…</span><button class="br-more" type="button" aria-expanded="false" aria-controls="tracker-setup-results">Setup photos &amp; measurements</button></div>
+
   </div>
   <div class="br-results" id="tracker-setup-results">
   <div class="rss-f2ad-photos">
@@ -3333,16 +3108,16 @@ html,body{background:#000}
         <div class="br-stage">
         <img class="br-poster" src="assets/bench/sync.webp" loading="lazy" alt="Two fitted RevoHuman hands and a head unit facing an LED and a checkerboard">
         <canvas hidden tabindex="0" role="img" aria-label="Two fitted RevoHuman hands and a head unit facing an LED and a checkerboard. Drag or use the arrow keys to rotate. Home resets the view."></canvas>
-        <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"></path></svg></button>
+
       </div>
-        <div class="lab-demo"><button type="button" class="lab-play" hidden><svg aria-hidden="true" viewBox="0 0 14 14" width="12" height="12" fill="currentColor"><path d="M3 1l10 6-10 6z"/></svg><span>Show events</span></button><span class="lab-event"></span></div>
+        <div class="lab-demo"><span class="lab-event"></span></div>
       </div>
       <div class="lab-panel">
         <div class="br-options" data-choice="clock" role="group" aria-label="Timing test"><button type="button" aria-pressed="true">End-to-end</button><button type="button" aria-pressed="false">Clock mapping</button></div>
         <div class="lab-streams" role="group" aria-label="Measured timing residuals"></div>
       </div>
     </div>
-    <div class="br-foot"><span class="br-hint">Loading 3D view…</span><button class="br-more" type="button" aria-expanded="false" aria-controls="ts-rss-results">Setup photos &amp; measurements</button></div>
+
   </div>
   <div class="br-results" id="ts-rss-results">
   <div class="rss-f3-photos">
@@ -3427,27 +3202,13 @@ html,body{background:#000}
 </details><figure class="fx rss-fig rss-f6 br-figure rv" id="fig-utit" aria-label="UTIT contact-point error over 50 finger-target holds comparing egocentric video and RevoHuman">
   <div class="rss-phd br-heading"><span>FIG 6.1</span><b>UTIT contact-point error</b><em>Left hand · 50 holds per method</em></div>
   <div class="br-interactive" hidden>
-    <div class="br-measure">
-      <div class="br-visual"><div class="br-stage">
-        <img class="br-poster" src="assets/bench/precision.webp" loading="lazy" alt="Left RevoHuman index finger touching the ten-target UTIT fixture">
-        <canvas hidden tabindex="0" role="img" aria-label="Left RevoHuman index finger touching the ten-target UTIT fixture. Drag or use left and right arrows to rotate. Home resets the view."></canvas>
-        <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
-      </div>
-        <div class="br-targets" hidden>
-          <div class="br-options" data-choice="face" role="group" aria-label="Target surface"><button type="button" aria-pressed="true">Top</button><button type="button" aria-pressed="false">Front</button></div>
-          <div class="br-options" data-choice="target" role="group" aria-label="Target on the selected surface"><button type="button" aria-pressed="false">T1</button><button type="button" aria-pressed="false">T2</button><button type="button" aria-pressed="true">T3</button><button type="button" aria-pressed="false">T4</button><button type="button" aria-pressed="false">T5</button></div>
-        </div>
-      </div>
-      <div class="br-scale">
-        <div class="br-options" data-choice="metric" role="group" aria-label="Contact error statistic"><button type="button" aria-pressed="true">Mean</button><button type="button" aria-pressed="false">Median</button><button type="button" aria-pressed="false">Range</button></div>
-        <div class="br-readings" aria-live="polite" aria-atomic="true"></div>
-        <div class="br-ruler" aria-hidden="true"></div>
-      </div>
-    </div>
-    <div class="br-foot">
-      <span class="br-hint" aria-live="polite"></span>
-      <button type="button" class="br-more" aria-expanded="false" aria-controls="fig-utit-results">Setup photos & measurements</button>
-    </div>
+<div class="six-compare">
+  <div class="br-stage">
+    <img class="br-poster" src="assets/bench/precision.webp" alt="The left index fingertip on the calibrated UTIT fixture" loading="lazy">
+    <canvas hidden tabindex="0" aria-label="RevoHuman touching ten targets on two faces of the fixture"></canvas>
+  </div>
+  <div class="six-metrics" role="table" aria-label="Contact-point error in millimetres"></div>
+</div>
   </div>
   <div id="fig-utit-results" class="br-results">
   <div class="rss-f6-photos">
@@ -3464,7 +3225,7 @@ html,body{background:#000}
     </tbody>
   </table>
   </div>
-  <figcaption><strong>Figure 6.1 · UTIT contact accuracy.</strong> Select a target to see how the left hand touches the fixture. Distances summarize all 50 holds per method, across five fingers and ten targets. Teleoperation was not tested.</figcaption>
+  <figcaption>Mean, median and range of contact-point error across the tasks. Motion illustrates the ten target locations.</figcaption>
 </figure><p>RevoHuman lies a mean <strong>5.26 mm</strong> from the target (median 4.50 mm, range 1.8 to 14.2 mm); the hand estimated from egocentric video lies a mean <strong>19.82 mm</strong> away (median 17.45 mm, range 4.5 to 48.4 mm). Both results cover the left hand, static fingertip holds on one fixture, and the complete input chain of each system with its own mounting; they describe that chain, not the intrinsic accuracy of a device. Force and the middle, proximal and lateral finger surfaces are not yet tested.</p>
 <p class="appendix-link">Summary statistics and the rendered scenes: <a href="#appendix-a3">Appendix A.3 →</a></p>
 
@@ -3475,19 +3236,16 @@ html,body{background:#000}
   <div class="br-interactive" hidden>
     <div class="br-filters">
       <div class="br-options" data-choice="mode" role="group" aria-label="Benchmark metric"><button type="button" aria-pressed="true">Success rate</button><button type="button" aria-pressed="false">Time for 1,000 successes</button></div>
-      <div class="br-options" data-choice="level" role="group" aria-label="Task difficulty"><button type="button" aria-pressed="true">All tasks</button><button type="button" aria-pressed="false">Low</button><button type="button" aria-pressed="false">Medium</button><button type="button" aria-pressed="false">High</button></div>
+      <select class="bench-level" aria-label="Task difficulty"><option>All tasks</option><option>Low</option><option>Medium</option><option>High</option></select>
       <span class="br-time-key" hidden>All tasks · <i></i>Recording <i></i>Lost time</span>
     </div>
     <div class="br-stage">
         <img class="br-poster" src="assets/bench/collection.webp" loading="lazy" alt="Bare hand, RevoHuman exoskeleton and teleoperated robotic hand on three turntables">
         <canvas hidden tabindex="0" role="img" aria-label="Bare hand, RevoHuman exoskeleton and teleoperated robotic hand on three turntables. Drag or use left and right arrows to rotate. Home resets the view."></canvas>
-        <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+
       </div>
     <div class="br-readings" aria-live="polite" aria-atomic="true"></div>
-    <div class="br-foot">
-      <span class="br-hint" aria-live="polite"></span>
-      <button type="button" class="br-more" aria-expanded="false" aria-controls="fig-bench75-results">All results & recording times</button>
-    </div>
+
   </div>
   <div id="fig-bench75-results" class="br-results">
   <div class="rss-f7-wrap">
@@ -3522,24 +3280,12 @@ html,body{background:#000}
 <figure class="fx rss-fig rss-f8 ds-figure br-figure rv" id="fig-dataset" aria-label="The CoMaR dataset">
   <div class="rss-phd br-heading"><span>FIG 8.1</span><b>The CoMaR dataset</b><em>≈100 h · 104 tasks · ≈18,000 demonstrations</em></div>
   <div class="br-interactive" hidden>
-    <div class="ds-atlas">
-      <div class="ds-gear">
-        <div class="br-options" data-choice="side" role="group" aria-label="Hand view"><button type="button" aria-pressed="true">Palm</button><button type="button" aria-pressed="false">Back</button><button type="button" aria-pressed="false">Contact map</button></div>
-        <div class="br-stage">
-      <img class="br-poster" src="assets/bench/ch8/palm.webp" loading="lazy" alt="Sensor layout on the fitted left and right RevoHuman gloves">
-      <canvas hidden tabindex="0" role="img" aria-label="Sensor layout on the fitted left and right RevoHuman gloves. Drag or use arrow keys to rotate, Home resets the view."></canvas>
-      <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"></path></svg></button>
-    </div>
-        <div class="ds-map" hidden></div>
-        <div class="ds-note" aria-live="polite"></div>
-      </div>
-      <div class="ds-family">
-        <div class="ds-sample"><img alt=""><strong></strong></div>
-        <div class="ds-metrics" aria-live="polite"></div>
-      </div>
-    </div>
-    <div class="ds-families" role="group" aria-label="Task family"></div>
-    <div class="br-foot"><span class="br-hint">Loading 3D view…</span><button class="br-more" type="button" aria-expanded="false" aria-controls="fig-dataset-results">Original figure &amp; measurements</button></div>
+<div class="flow-atlas"><div class="flow-map"></div>
+  <div class="flow-family">
+    <div class="family-shot"><video muted playsinline loop preload="none" width="608" height="380" data-reel="assets/bench/flow/families.mp4" poster="assets/bench/flow/families.webp" aria-label="Eight recorded examples of manipulation"></video><strong class="flow-name"></strong></div>
+    <div class="family-values"><div>Recording share<b class="flow-share"></b></div><div>Time in contact<b class="flow-contact"></b></div></div>
+  </div>
+</div><input class="flow-range" type="range" step="0.01" min="0" max="31.99" value="0" aria-label="Task examples">
   </div>
   <div class="br-results" id="fig-dataset-results">
     <div class="rss-f8-grid">
@@ -3565,7 +3311,7 @@ html,body{background:#000}
   </div>
     <div class="lab-legend"><strong>Figure 8.1 · The open CoMaR dataset.</strong> (a) ≈100 h, 104 tasks, ≈18,000 demonstrations in eight skill families. (b) Time with a hand in contact (≥ 0.05 N): 33% for grasp and place to 58% for tool use. (c) Where contact lands across the 241 sites of each hand, palm view.</div>
   </div>
-  <figcaption><strong>Figure 8.1 · The CoMaR dataset.</strong> Choose a skill family to compare its share of recording time and the time either hand is in contact (≥ 0.05 N). The 3D view shows the sensor layout. The published contact map covers all families.</figcaption>
+  <figcaption>The contact map summarizes all tasks. Video examples are grouped by skill family.</figcaption>
 </figure><h3>What each record contains</h3>
 <p>Each recording is released with:</p>
 <ul class="record-list">
@@ -3575,78 +3321,18 @@ html,body{background:#000}
 <li><strong>Coordinate frames</strong>: documentation of every frame used.</li>
 </ul>
 
-<figure class="rf ov fit in-report" id="data" aria-label="Interactive 3D dataset replay">
-  <div class="rp-wrap">
-    <div class="rp nocams" id="rp" data-mode="map">
-      <div class="rp-bar">
-        <b><span class="rp-task">Bimanual: pouring water</span></b>
-        <div class="tasks" role="group" aria-label="Choose a task">
-          <button type="button" class="task" aria-pressed="true" data-clip="clip_pour"><img src="assets/media/icons/task_pour.svg" alt="" loading="lazy"><span>Pouring</span></button>
-          <button type="button" class="task" aria-pressed="false" data-clip="clip_kettle"><img src="assets/media/icons/task_kettle.svg" alt="" loading="lazy"><span>Kettle</span></button>
-          <button type="button" class="task" aria-pressed="false" data-clip="clip_obstacle"><img src="assets/media/icons/task_obstacle.svg" alt="" loading="lazy"><span>Obstacles</span></button>
-          <button type="button" class="task" aria-pressed="false" data-clip="clip_bowls"><img src="assets/media/icons/task_bowls.svg" alt="" loading="lazy"><span>Bowls</span></button>
-        </div>
-      </div>
-      <div class="rp-stage">
-        <div class="rp-3d">
-          <canvas id="rp-canvas" aria-label="3D replay of both gloves, the head unit and the objects"></canvas>
-          <button type="button" class="cm-split" aria-pressed="false"><i aria-hidden="true"></i><span>Layers</span></button>
-          <button type="button" class="rp-cambtn rp-camsw" aria-pressed="false" aria-controls="rp-rail"><svg viewbox="0 0 20 20" aria-hidden="true"><rect x="2" y="5" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M14 9l4-2.5v7L14 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg><span>Cameras</span></button>
-          <span class="cm-label" data-layer="tracker">Wrist tracker</span>
-          <span class="cm-label" data-layer="exo">Exoskeleton</span>
-          <span class="cm-label" data-layer="cuff">Finger rings &amp; contact map</span>
-          <div class="rp-peaks" aria-hidden="true"><span data-side="left"><em>Left peak</em><b>0</b><small>sensor units</small></span><span data-side="right"><em>Right peak</em><b>0</b><small>sensor units</small></span></div>
-          <span class="cm-hint">Drag to turn · click, then scroll to zoom</span>
-        </div>
-        <div class="rp-rail" id="rp-rail" role="dialog" aria-label="Camera views of the same moment">
-          <div class="rp-rail-h"><b>Cameras</b><span>synced</span><button type="button" class="rp-rail-x" aria-label="Close camera views">×</button></div>
-          <figure class="rp-view ego"><canvas data-view="ego"></canvas><figcaption>Head camera · orange = contact</figcaption></figure>
-          <div class="rp-wrists">
-            <figure class="rp-view wl"><canvas data-view="wl"></canvas><figcaption>Left wrist</figcaption></figure>
-            <figure class="rp-view wr"><canvas data-view="wr"></canvas><figcaption>Right wrist</figcaption></figure>
-          </div>
-        </div>
-      </div>
-      <video class="rp-video" muted playsinline preload="none" poster="assets/media/views/clip_pour.jpg" aria-label="The four camera views of the selected task"></video>
-      <div class="ctrl">
-        <button class="play" type="button" aria-label="Pause"></button>
-        <div class="scrub" role="slider" aria-label="Seek" tabindex="0"><i></i></div>
-        <span class="time">0.0 s / 8.0 s</span>
-        <span class="rp-meta">Real recording · world-frame view</span>
-      </div>
-    </div>
-    <img class="rp-print" src="assets/media/views/clip_pour.jpg" alt="Camera views from the pouring recording">
-  </div>
-  <figcaption><strong>Interactive · Synchronized 3D dataset replay.</strong> Switch between four recorded household tasks, separate hardware layers, or open the synchronized head and wrist camera views.</figcaption>
-</figure><h3>Cross-sensor consistency</h3>
+<h3>Cross-sensor consistency</h3>
 <p>We check whether the streams describe the same event by projecting the tracked hand into the camera views. In rectified head-camera frames, the hand model posed by trackers and exoskeleton encoders outlines the gloved hands, and active tactile sites project onto finger–object contacts in both wrist-camera views (Figure 8.2).</p><p>A policy learns from camera images, so the posed hand must also land where the cameras see it. Each wrist tracker is projected into the head camera and compared with its image position, found by matching its mesh silhouette to a segmentation, on still frames not used for registration. Over the recordings checked, the worse hand’s median offset is 4.2 px at the median and 7.3 px at the 90th percentile in the 1920-pixel-wide fisheye image, about 0.4° and 0.7°.</p>
+<span id="data" class="flow-anchor" aria-hidden="true"></span>
 <figure class="fx rss-fig rss-f5 ds-figure br-figure rv" id="fig-reproj" aria-label="Cross-sensor reprojection">
   <div class="rss-phd br-heading"><span>FIG 8.2</span><b>Cross-sensor reprojection</b><em>Median offset 4.2 px · P90 7.3 px</em></div>
   <div class="br-interactive" hidden>
-    <div class="br-filters"><div class="ds-title">Pouring water <span>Sample recording</span></div>
-      <div class="br-options" data-choice="layer" role="group" aria-label="Head camera and 3D overlays"><button type="button" aria-pressed="false">Original</button><button type="button" aria-pressed="true">Overlay</button></div>
+<div class="flow-duo">
+    <div class="br-stage"><img class="br-poster" src="assets/bench/flow/pour0.webp" alt="Synchronized 3D reconstruction of pouring water" loading="lazy"><canvas tabindex="0" hidden role="img" aria-label="Synchronized 3D reconstruction of pouring water"></canvas></div>
+    <div class="flow-cameras"><video muted playsinline loop preload="none" width="640" height="560" data-reel="assets/bench/flow/views.mp4" poster="assets/bench/flow/views.webp" aria-label="Head camera with projected contacts and the two wrist cameras"></video>
+      <span>Head</span><span>Left wrist</span><span>Right wrist</span>
     </div>
-    <div class="ds-pair">
-      <div class="ds-world"><div class="ds-caption">3D reconstruction</div>
-        <div class="br-stage">
-      <img class="br-poster" src="assets/bench/ch8/pour-3-1.webp" loading="lazy" alt="A synchronized reconstruction of pouring water with both fitted gloves">
-      <canvas hidden tabindex="0" role="img" aria-label="A synchronized reconstruction of pouring water with both fitted gloves. Drag or use arrow keys to rotate, Home resets the view."></canvas>
-      <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"></path></svg></button>
-    </div>
-      </div>
-      <div class="ds-views">
-        <button type="button" data-cam="0"><span>Head camera</span><img alt="Head camera during pouring"></button>
-        <button type="button" data-cam="1"><span>Left wrist</span><img alt="Left wrist camera"></button>
-        <button type="button" data-cam="2"><span>Right wrist</span><img alt="Right wrist camera"></button>
-      </div>
-    </div>
-    <div class="ds-scrub">
-      <button type="button" aria-label="Previous frame">‹</button>
-      <input type="range" min="0" max="8" step="1" value="3" aria-label="Synchronized sample">
-      <button type="button" aria-label="Next frame">›</button>
-      <output>2.93 s</output>
-    </div>
-    <div class="br-foot"><span class="br-hint">Loading 3D view…</span><button class="br-more" type="button" aria-expanded="false" aria-controls="fig-reproj-results">Original figure &amp; measurements</button></div>
+  </div><input class="flow-range" type="range" step="0.01" min="0" max="7.99" value="0" aria-label="Pouring timeline">
   </div>
   <div class="br-results" id="fig-reproj-results">
     <div class="rss-f5-grid">
@@ -3663,7 +3349,7 @@ html,body{background:#000}
   </div>
     <div class="lab-legend"><strong>Figure 8.2 · Cross-sensor consistency.</strong> Top: head-camera view with the hand model posed by trackers and encoders (outline: slate left hand, orange right hand), and the posed models alone. Bottom: wrist-camera views with tactile sites projected through the kinematic chain; filled dots are active contacts.</div>
   </div>
-  <figcaption><strong>Figure 8.2 · Cross-sensor reprojection.</strong> Step through nine matched moments from a pouring demonstration. Overlay shows tracker outlines and contact signals in the head view, with active sites in 3D. Wrist views stay unaltered. The reported offsets summarize a separate check on held-out frames from the 1920 px head camera.</figcaption>
+  <figcaption>Tracker outlines and contacts are projected in the head view. The offset statistics come from a separate held-out evaluation.</figcaption>
 </figure><h3>Real-to-Sim physics replay</h3>
 <p>We replayed bimanual demonstrations using only wrist poses and joint angles (Figure 1.1). The simulated hands lifted and moved the object through contact, without a prescribed object trajectory or measured tactile input. This checks physical consistency beyond image alignment.</p>
 
@@ -3671,29 +3357,29 @@ html,body{background:#000}
 <p>Rest referencing raises the signal-to-noise ratio of the tactile response. A site’s rest reading varies between recordings, so each site is referenced offline to its own rest level, interpolated between still, contact-free windows at the start and end of the recording, and a referenced response below 0.05 N is set to zero. Contact frames (any site ≥ 0.05 N) and air frames (all sites below 0.02 N, outside the rest windows) are classified from the raw readings of unreferenced sites. Over 80 tasks, the contact-to-air ratio of the whole-hand response rises from 22.9 to 37.9 dB; it rises on every task, and the contact amplitude changes by less than 2% (Figure 8.3).</p>
 
 <figure class="fx rss-fig rss-f4 ds-figure br-figure rv" id="fig-snr" aria-label="Rest referencing &amp; tactile SNR">
-  <div class="rss-phd br-heading"><span>FIG 8.3</span><b>Rest referencing &amp; tactile SNR</b><em>80 tasks · 22.9 → 37.9 dB</em></div>
+  <div class="rss-phd br-heading"><span>FIG 8.3</span><b>Rest referencing &amp; tactile SNR</b><em>80 tasks</em></div>
   <div class="br-interactive" hidden>
-    <div class="ds-examples" role="group" aria-label="Contact example"></div>
-    <div class="ds-compare">
-      <div class="ds-hand">
-        <div class="br-stage">
-      <img class="br-poster" src="assets/bench/ch8/ref-1-0.webp" loading="lazy" alt="RevoHuman hand with highlighted sensing regions">
-      <canvas hidden tabindex="0" role="img" aria-label="RevoHuman hand with highlighted sensing regions. Drag or use arrow keys to rotate, Home resets the view."></canvas>
-      <button type="button" class="br-reset" aria-label="Reset view" title="Reset view" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"></path></svg></button>
+<div class="snr-flow">
+  <div class="br-stage snr-stage">
+    <img class="br-poster" src="assets/bench/ch8/ref-1-0.webp" alt="RevoHuman with thumb and index contact" loading="lazy">
+    <canvas hidden tabindex="0" role="img" aria-label="Tactile regions on RevoHuman. Orange indicates contact. White rings indicate offsets."></canvas>
+  </div>
+  <div class="snr-proof">
+    <div class="snr-shot">
+      <img loading="lazy" src="assets/rss/rss_f4_rgb_2.jpg" width="624" height="312" alt="Thumb + index">
+      <strong>Thumb + index</strong>
     </div>
-        <div class="ds-key"><span>Contact region</span><span>Offset region</span></div>
-      </div>
-      <div class="ds-record">
-        <div class="br-options" data-choice="reference" role="group" aria-label="Rest referencing"><button type="button" aria-pressed="true">Before</button><button type="button" aria-pressed="false">After</button></div>
-        <div class="ds-images">
-          <img class="ds-rgb" alt="">
-          <img class="ds-signal" alt="">
-        </div>
-        <div class="ds-count" aria-live="polite"></div>
+    <div class="snr-counts">
+      <span>Active sites</span>
+      <div class="snr-values">
+        <div><small>Before</small><b></b></div>
+        <i aria-hidden="true">→</i>
+        <div><small>After</small><b></b></div>
       </div>
     </div>
-    <div class="ds-gain"><span>Contact-to-air SNR</span><select aria-label="SNR by skill family"></select><strong aria-live="polite"></strong></div>
-    <div class="br-foot"><span class="br-hint">Loading 3D view…</span><button class="br-more" type="button" aria-expanded="false" aria-controls="fig-snr-results">Original figure &amp; measurements</button></div>
+  </div>
+</div>
+<div class="snr-total"><span>Contact-to-air SNR</span><strong>22.9 <i>→</i> <b>37.9</b> <small>dB</small></strong></div>
   </div>
   <div class="br-results" id="fig-snr-results">
     <div class="rss-f4-grid">
@@ -3737,7 +3423,7 @@ html,body{background:#000}
   </div>
     <div class="lab-legend"><strong>Figure 8.3 · Touch SNR before and after rest referencing.</strong> (a) Contact-to-air SNR over 80 tasks by skill family: 22.9 → 37.9 dB overall. (b) Raw active sites (top row; grey rings are offset only) against rest-referenced maps (bottom row): real contact stays, air offsets disappear.</div>
   </div>
-  <figcaption><strong>Figure 8.3 · Rest referencing &amp; tactile SNR.</strong> Switch between the original and rest-referenced readings. The 3D hand identifies finger regions. The adjacent map and count show the measured sites (≥ 0.05 N) for that frame. SNR is computed across tasks.</figcaption>
+  <figcaption>The 3D hand shows finger regions. Counts are measured at a 0.05 N threshold. The signal-to-noise ratio summarizes all 80 tasks.</figcaption>
 </figure><h3>Where contact lands on the hand</h3>
 <p>Contact is not confined to the fingertips (Figure 8.1c):</p><ul class="record-list"><li><strong>Beyond the fingertips:</strong> 22–35% of the tactile response falls on the middle and proximal phalanges.</li><li><strong>Several segments at once:</strong> about half of contact frames involve two or more finger segments.</li><li><strong>Shifts within the pad:</strong> in over a third of sustained fingertip contacts, the contact centre moves within the pad.</li><li><strong>Facing sides:</strong> the sides of the fingers and thumb that face each other are touched 2–5× as often as their outer sides.</li></ul><figure class="rf ov fit in-report" id="insights" aria-label="Contact distribution along the fingers">
   <div class="ins-grid" id="ins-track">
@@ -4866,307 +4552,12 @@ html,body{background:#000}
 })();
 
 </script>
-<script type="module">
 
-
-const box = document.getElementById('rp');
-if (box) {
-  const q = new URLSearchParams(location.search);
-  const reduce = matchMedia('(max-width:0px)').matches;
-  const hasGL = (() => {
-    try { const c = document.createElement('canvas'), g = window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')); g?.getExtension('WEBGL_lose_context')?.loseContext(); return !!g; }
-    catch (e) { return false; }
-  })();
-  const tasks = [...box.querySelectorAll('.task')], title = box.querySelector('.rp-task');
-  const video = box.querySelector('.rp-video');
-
-  const fallback = () => {
-    box.dataset.mode = 'video';
-    box.classList.remove('loading');
-    video.controls = true; video.loop = true; video.preload = 'metadata';
-    const pick = t => {
-      tasks.forEach(x => x.setAttribute('aria-pressed', String(x === t)));
-      title.textContent = t.querySelector('span').textContent;
-      video.poster = `assets/media/views/${t.dataset.clip}.jpg`;
-      video.src = `assets/media/views/${t.dataset.clip}.mp4`;
-      if (!reduce) video.play().catch(() => {});
-    };
-    tasks.forEach(t => t.addEventListener('click', () => pick(t)));
-    pick(tasks[0]);
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (!e.isIntersecting) video.pause(); else if (!reduce && !window.FILM_OPEN) video.play().catch(() => {}); }).observe(box);
-  };
-
-  let started = false;
-  const start = async () => {
-    if (started) return;
-    started = true;
-    if (!hasGL || q.get('3d') === '0') { fallback(); return; }
-    box.classList.add('loading');
-    try {
-      const { loadGlove } = await import('./assets/three/web/glove.js');
-      const glove = await loadGlove();
-      const { initReplay } = await import('./assets/three/web/replay.js');
-      window.RP = initReplay(box, glove);
-
-      const camsw = box.querySelector('.rp-camsw');
-      box.querySelector('.rp-rail-x')?.addEventListener('click', () => { if (camsw.getAttribute('aria-pressed') === 'true') camsw.click(); camsw.focus(); });
-      box.addEventListener('keydown', e => { if (e.key === 'Escape' && camsw.getAttribute('aria-pressed') === 'true') camsw.click(); });
-
-      const scrub = box.querySelector('.scrub'), v = window.RP.video;
-      scrub.setAttribute('aria-valuemin', '0'); scrub.setAttribute('aria-valuemax', '8');
-      scrub.addEventListener('keydown', e => {
-        const d = v.duration || 8, step = { ArrowRight: 0.5, ArrowLeft: -0.5 }[e.key];
-        if (step !== undefined) v.currentTime = Math.min(d - 0.05, Math.max(0, v.currentTime + step));
-        else if (e.key === 'Home') v.currentTime = 0; else if (e.key === 'End') v.currentTime = d - 0.05; else return;
-        e.preventDefault();
-      });
-      v.addEventListener('timeupdate', () => { scrub.setAttribute('aria-valuenow', v.currentTime.toFixed(1)); scrub.setAttribute('aria-valuetext', v.currentTime.toFixed(1) + ' seconds'); if (window.FILM_OPEN) v.pause(); });
-    } catch (e) {
-      console.error('Replay 3D failed, showing the camera video instead', e);
-      fallback();
-    }
-  };
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); start(); } }, { rootMargin: '900px 0px' }).observe(box);
-  } else start();
-  if (q.get('task') || q.get('rp')) start();
-}
-</script>
 <script type="module">
 
 
 </script>
-<script type="module">
 
-
-
-
-const cap = document.getElementById('cap3d');
-if (cap) {
-  const boot = async () => {
-    if (new URLSearchParams(location.search).get('3d') === '0') return;
-    try {
-      const { canRun3D } = await import('./assets/three/stage.js');
-      if (innerWidth < 768) {
-        const probe = document.createElement('canvas');
-        const gl = probe.getContext('webgl2') || probe.getContext('webgl');
-        if (!gl) return;
-        gl.getExtension('WEBGL_lose_context')?.loseContext();
-      } else if (!canRun3D()) return;
-      await capScene(cap);
-    } catch (e) { console.warn('Keeping the contact preview', e); cap.classList.remove('on'); }
-  };
-  if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); boot(); } }, { rootMargin: '800px 0px' }).observe(cap);
-  else boot();
-}
-
-async function capScene(box) {
-  const THREE = await import('three');
-  const { GLTFLoader } = await import('./assets/vendor/loaders/GLTFLoader.js');
-  const { RoomEnvironment } = await import('./assets/vendor/RoomEnvironment.js');
-  const { loadGlove, loadClip, Hand, HEAT } = await import('./assets/three/web/glove.js');
-  const { createStage } = await import('./assets/three/stage.js');
-  const M = await import('./assets/three/mg.js');
-  const BASE = 'assets/data/', q = new URLSearchParams(location.search);
-
-  const CLIP = q.get('capclip') || 'clip_lab';
-  const NOTE = { clip_lab: 'Recorded: grinding in a mortar', clip_obstacle: 'Recorded: moving obstacles to fetch a cube', clip_kettle: 'Recorded: setting a kettle back on its base', clip_bowls: 'Recorded: nesting bowls', clip_cube: "Recorded: a Rubik's cube turned in hand", clip_pour: 'Recorded: pouring water', clip_tool: 'Recorded: brushing a bottle', clip_pick: 'Recorded: picking small objects' }[CLIP] || 'Recorded task';
-  const [glove, C, S] = await Promise.all([loadGlove(BASE), loadClip(BASE, CLIP), fetch(BASE + `scene_${CLIP}.json`).then(r => r.json())]);
-  const run = document.getElementById('cm-run');
-  const gl = box.querySelector('.g'), c2 = box.querySelector('.a'), g = c2.getContext('2d');
-
-
-  const sides = ['left', 'right'], world = new THREE.Group(), hands = {};
-  sides.forEach(s => { const h = M.plasterize(new Hand(glove, s)); h.setLayer('skin', { visible: false }); world.add(h.group); hands[s] = h; });
-
-  const site = {};
-  sides.forEach(s => {
-    const def = glove.json.hands[s], f32 = glove.f32;
-    const loc = f32.subarray(def.taxels.local[0], def.taxels.local[0] + def.taxels.local[1]);
-    const nrm = f32.subarray(def.taxels.normal[0], def.taxels.normal[0] + def.taxels.normal[1]);
-    const link = new Int16Array(241);
-    def.cuffs.forEach(c => { for (let i = 0; i < c.taxels[1]; i++) link[c.taxels[0] + i] = c.link; });
-    site[s] = { loc, nrm, link };
-  });
-
-
-  S.objects = S.objects.filter(o => !String(o.asset).startsWith('prim:'));
-  const objs = S.objects.map(o => ({ T: o.T, node: null }));
-  const glass = new THREE.MeshStandardMaterial({ color: 0xc9d2dc, roughness: 0.4, metalness: 0, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide });
-  const loader = new GLTFLoader();
-
-  await Promise.all(S.objects.map((o, k) => new Promise(done => loader.load(`${BASE}objects/${o.asset}.glb`, gltf => {
-    const inner = gltf.scene; inner.rotation.x = Math.PI / 2;
-    const wrap = new THREE.Group(); wrap.add(inner); wrap.updateMatrixWorld(true);
-    inner.position.sub(new THREE.Box3().setFromObject(inner).getCenter(new THREE.Vector3()));
-    inner.traverse(m => { if (m.isMesh) { m.material = glass; m.renderOrder = 2; } });
-    const R = new THREE.Matrix4().set(...o.fix[0], 0, ...o.fix[1], 0, ...o.fix[2], 0, 0, 0, 0, 1);
-    const fixG = new THREE.Group(); fixG.quaternion.setFromRotationMatrix(R); fixG.add(wrap);
-    if (o.scale) wrap.scale.setScalar(o.scale);
-    const node = new THREE.Group(); node.add(fixG); world.add(node); objs[k].node = node;
-    done();
-  }, undefined, done))));
-
-  const setPQ = (o, p) => { o.position.set(p[0], p[1], p[2]); o.quaternion.set(p[3], p[4], p[5], p[6]).normalize(); };
-  const lerpPQ = (a, b, w, r) => {
-    for (let k = 0; k < 3; k++) r[k] = a[k] + (b[k] - a[k]) * w;
-    const dot = a[3] * b[3] + a[4] * b[4] + a[5] * b[5] + a[6] * b[6], sg = dot < 0 ? -1 : 1;
-    for (let k = 3; k < 7; k++) r[k] = a[k] + (sg * b[k] - a[k]) * w;
-    return r;
-  };
-  const pq = new Float32Array(7), qv = new Float32Array(42);
-  let fi = 0;
-  function pose(t) {
-    const x = Math.min(Math.max(t * S.fps, 0), S.frames - 1.001), i = Math.floor(x), w = x - i;
-    fi = Math.round(x);
-    const a = C.q(i), b = C.q(Math.min(i + 1, C.frames - 1));
-    for (let k = 0; k < 42; k++) qv[k] = a[k] + (b[k] - a[k]) * w;
-    sides.forEach(s => { hands[s].setPose(qv); setPQ(hands[s].group, lerpPQ(S.palm[s][i], S.palm[s][i + 1], w, pq)); });
-    for (const o of objs) if (o.node) setPQ(o.node, lerpPQ(o.T[i], o.T[i + 1], w, pq));
-    world.updateMatrixWorld(true);
-  }
-
-  const stage = createStage(gl, { fov: 30, onFrame: (dt, t) => frame(dt, t) });
-  const { renderer, scene, camera } = stage;
-  renderer.toneMapping = THREE.NeutralToneMapping;
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.3;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x9a9fa6, 0.9));
-  const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(-0.4, -0.6, 1.0); scene.add(key);
-  scene.add(world);
-  camera.up.set(0, 0, 1);
-
-
-
-  const trace0 = (() => { const sd = sides.includes('right') ? 'right' : sides[0], n = C.frames, a = new Float32Array(n); let mx = 1e-6;
-    for (let i = 0; i < n; i++) { const f = C.f(sd, i); let sm = 0; for (let k = 0; k < 241; k++) if (f[k] >= HEAT.thr) sm += f[k]; a[i] = sm; if (sm > mx) mx = sm; }
-    for (let i = 0; i < n; i++) a[i] /= mx; return a; })();
-
-
-  const win = Math.max(1, Math.round(C.fps));
-  let i0 = trace0.findIndex((_, i) => { if (i + win > trace0.length) return false; let m = 0; for (let j = i; j < i + win; j++) m += trace0[j]; return m / win >= 0.5; });
-  i0 = i0 < 0 ? 0 : Math.max(0, i0 - Math.round(0.25 * C.fps));
-  const TS = i0 / C.fps, trace = trace0.slice(i0), D = (C.frames - i0) / C.fps;
-  const b3 = new THREE.Box3();
-  for (let k = 0; k <= 8; k++) { pose(TS + D * k / 8); sides.forEach(s => b3.expandByObject(hands[s].group)); objs.forEach(o => o.node && b3.expandByObject(o.node)); }
-  const sphere = b3.getBoundingSphere(new THREE.Sphere()), ctr = sphere.center, rad = Math.max(sphere.radius, 0.1);
-  const hp = new THREE.Vector3(...S.head[Math.floor(S.frames * 0.55)].slice(0, 3));
-  const fwd = ctr.clone().sub(hp); fwd.z = 0; fwd.normalize();
-  const side = new THREE.Vector3(-fwd.y, fwd.x, 0);
-  const [cs, cu, cd] = (q.get('capv') || '0.15,0.55,0.5').split(',').map(Number);
-  const base = fwd.clone().multiplyScalar(-0.8).add(new THREE.Vector3(0, 0, cu)).add(side.clone().multiplyScalar(cs)).normalize();
-
-  let W = 1, H = 1, dpr = 1, t = 0;
-  const v = new THREE.Vector3(), nv = new THREE.Vector3(), m3 = new THREE.Matrix3(), tip = new THREE.Vector3();
-  const P = p => M.proj(p, camera, W, H);
-  const memo = {};
-  box.classList.add('on');
-
-
-
-
-
-
-
-  const T0 = Math.min(2.5, D * 0.3), SEQ = 10000;
-  const clamp01 = x => Math.max(0, Math.min(1, x));
-  const seg = (ms, a, b) => clamp01((ms - a) / (b - a));
-  const eOut = x => 1 - Math.pow(1 - x, 3), eIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-  const pop = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2);
-  const parts = run ? [...run.querySelectorAll('[data-s]')] : [];
-  let seqStart = null, phase = -1, live = 0;
-  const setPhase = ph => {
-    if (ph === phase) return; phase = ph;
-    if (run) run.dataset.phase = ph;
-    parts.forEach(p => { const s = +p.dataset.s; p.classList.toggle('on', s <= ph); p.classList.toggle('now', s === ph); });
-  };
-  setPhase(0);
-  const start = () => { seqStart = performance.now(); live = 0; setPhase(0); };
-  const replay = document.getElementById('cm-play');
-  replay.disabled = false;
-  replay.addEventListener('click', start);
-  if (q.get('capq') == null) new IntersectionObserver((es, o) => { if (es.some(e => e.intersectionRatio >= 0.5)) { o.disconnect(); start(); } }, { threshold: [0, 0.5] }).observe(box);
-
-  function frame(dt, now) {
-    const r = box.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
-    if (Math.round(r.width) !== W || Math.round(r.height) !== H || d !== dpr) { W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height)); dpr = d; c2.width = W * dpr; c2.height = H * dpr; }
-
-    const ms = q.get('capq') != null ? Number(q.get('capq')) * 1000 : seqStart == null ? 0 : performance.now() - seqStart;
-    if (ms < SEQ) t = T0 * eIO(seg(ms, 0, 2600));
-    else { live += dt; t = (T0 + live) % D; }
-    setPhase(ms >= SEQ ? 5 : ms >= 6800 ? 4 : ms >= 5000 ? 3 : ms >= 2600 ? 2 : seqStart == null && q.get('capq') == null ? 0 : 1);
-    const kAxis = eOut(seg(ms, 0, 800));
-    const kBox = i => eOut(seg(ms, 2600 + i * 300, 3000 + i * 300));
-    const kLead = i => seg(ms, 2800 + i * 300, 3900 + i * 300);
-    const kN = i => eOut(seg(ms, 5000 + i * 250, 5600 + i * 250));
-    const kDot = k => pop(seg(ms, 6800 + (k % 12) * 40, 7300 + (k % 12) * 40));
-    const kF = eOut(seg(ms, 7200, 8600));
-
-    pose(TS + t);
-    const sway = Math.sin(now * 0.25) * 0.08;
-    const dir = base.clone().applyAxisAngle(new THREE.Vector3(0, 0, 1), sway);
-    camera.aspect = W / H;
-    camera.clearViewOffset(); camera.updateProjectionMatrix();
-    const half = Math.min(THREE.MathUtils.degToRad(camera.fov / 2), Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect));
-    camera.position.copy(ctr).addScaledVector(dir, cd * rad / Math.sin(half) * 1.1);
-    camera.lookAt(ctr); camera.updateMatrixWorld(true);
-
-
-    { const c0 = P(ctr);
-      camera.setViewOffset(W, H, c0[0] - W / 2, c0[1] - (H - 56) / 2, W, H); camera.updateProjectionMatrix(); }
-
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    M.dotGrid(g, W, H, 'rgba(255,255,255,.08)', 26, 1.15);
-
-
-    const bests = [];
-    for (const [fn, nm] of [['thumb', 'thumb'], ['index', 'index finger']]) {
-      const sd = sides.includes('right') ? 'right' : sides[0], f = C.f(sd, fi), st = site[sd], L = hands[sd].def.links;
-      let bk = -1, bv = -1;
-      for (let k = 0; k < 241; k++) if (L[st.link[k]].name.includes('_' + fn + '_DIP') && f[k] > bv) { bv = f[k]; bk = k; }
-      const key = sd + fn; memo[key] = bv >= HEAT.thr || memo[key] == null ? bk : memo[key];
-      if (memo[key] >= 0) bests.push([sd, memo[key], f[memo[key]], nm]);
-    }
-    const at = (s, k) => {
-      const st = site[s], node = hands[s].nodes[st.link[k]];
-      v.set(st.loc[k * 3], st.loc[k * 3 + 1], st.loc[k * 3 + 2]).applyMatrix4(node.matrixWorld);
-      nv.set(st.nrm[k * 3], st.nrm[k * 3 + 1], st.nrm[k * 3 + 2]).applyMatrix3(m3.setFromMatrix4(node.matrixWorld)).normalize();
-    };
-    const unit = (S && S.tactile_mN_per_unit) || 1;
-
-
-    if (ms >= 6800) for (const s of sides) { const f = C.f(s, fi); for (let k = 0; k < 241; k++) { if (f[k] < HEAT.thr) continue; const kk = kDot(k); if (kk <= 0) continue; at(s, k); const p = P(v); M.dot(g, p[0], p[1], (1.2 + 3 * Math.min(f[k] / 220, 1)) * kk, M.MG.contact); } }
-
-    const marks = bests.map(([s, k, f, nm]) => { at(s, k); const p0 = P(v); tip.copy(v).addScaledVector(nv, 0.05); return { s, f, nm, p0, p1: P(tip) }; }).sort((m1, m2) => (m1.nm === 'thumb') - (m2.nm === 'thumb'));
-    marks.forEach((m, i) => {
-      const { p0, p1 } = m, kn = kN(i);
-      if (kn > 0) {
-        const x1 = p0[0] + (p1[0] - p0[0]) * kn, y1 = p0[1] + (p1[1] - p0[1]) * kn;
-        g.save(); g.strokeStyle = M.MG.ultra; g.fillStyle = M.MG.ultra; g.lineWidth = 1.5;
-        g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(x1, y1); g.stroke();
-        const an = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]);
-        g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - 8 * Math.cos(an - 0.4), y1 - 8 * Math.sin(an - 0.4)); g.moveTo(x1, y1); g.lineTo(x1 - 8 * Math.cos(an + 0.4), y1 - 8 * Math.sin(an + 0.4)); g.stroke();
-        g.globalAlpha = seg(kn, 0.6, 1); g.font = `italic 400 20px "Source Serif 4", Georgia, serif`; g.fillText('n', x1 + 7, y1 - 5);
-        g.restore();
-      }
-      M.trackBox(g, p0[0], p0[1], M.MG.ultra, 26 + 30 * (1 - kBox(i)), kBox(i));
-      const right = marks.length === 1 || i === 1;
-      const narrow = W < 520;
-      const lx = right ? W - (narrow ? 12 : 24) : (narrow ? 12 : 24), ly = Math.max(narrow ? 60 : 66, Math.round(H * 0.17));
-      const fv = (m.f * unit / 1000) * (ms >= SEQ ? 1 : kF);
-      const fTxt = ms >= 7200 ? (narrow ? `f = ${fv.toFixed(2)}` : `f = ${fv.toFixed(2)}  (sensor units)`) : '';
-      M.leader(g, p0[0], p0[1], lx, ly, 'p', narrow && m.nm === 'index finger' ? 'index' : m.nm, fTxt, M.MG.ultra, kLead(i), right ? -1 : 1, undefined, { ls: narrow ? 13 : 16, ss: narrow ? 11.5 : 14, ns: narrow ? 12 : 14, sub: '#a1a1a6' });
-    });
-
-    if (kAxis > 0) {
-      g.save(); g.globalAlpha = kAxis;
-      g.font = `500 17px ${M.MG.mono}`; g.fillStyle = M.MG.ink; g.textBaseline = 'alphabetic';
-      g.fillText(`t = ${t.toFixed(2)} s`, 24, 38);
-      g.restore();
-    }
-  }
-}
-</script>
 <script type="module">
 // TL;DR “Human hands as the actuators.”: the glove as a plaster sculpture with MG annotations.
 // Order on first view: the links assemble, then the ultramarine joint skeleton grows, the contact sites light,

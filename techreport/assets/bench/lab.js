@@ -97,7 +97,6 @@ function sync(fig, choices, redraw) {
   function select(i) {
     index=i;
     streams.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===index)));
-    demo.querySelector('.lab-play span').textContent=i<3?'Pulse LED':'Move board';
     caption.textContent=clock?'Clock mapping · '+(index===6?'both hands':labels[i]):i<3?'LED · camera exposure':'Checkerboard · tracker pose';
     redraw({clock,index});
   }
@@ -134,9 +133,8 @@ function sync(fig, choices, redraw) {
 }
 
 export function prepareLab(fig,choices) {
-  let view,state,frame=0;
-  const play=fig.querySelector('.lab-play');
-  let name;
+  let view,state;
+
   const move=fig.id==='tracker-setup';
   const poster=fig.querySelector('.br-poster');
   let staticMode=false;
@@ -150,39 +148,20 @@ export function prepareLab(fig,choices) {
     poster.src=window.assets?.[path] || path;
     if (move) poster.alt=['HV tracker','MQ3 controller','Optical ring'][device]+' on the reference bar';
   }
-  function stop() {
-    cancelAnimationFrame(frame);
-    frame=0;
-    if (name && play.textContent==='Stop') play.querySelector('span').textContent=name;
-    if(staticMode) showStill();
-    view?.update(state,0);
-  }
   function set(next) {
     state=next;
-    stop();
+    if(staticMode)showStill();
+    view?.update(state,0);
   }
   const setup={'fig-encoder':joint,'tracker-setup':bar,'ts-rss':sync}[fig.id];
   const actions=setup(fig,choices,set);
-  if (play) {
-    play.onclick=()=>{
-      if (frame) return stop();
-      const start=performance.now();
-      name=play.textContent;
-      play.querySelector('span').textContent='Stop';
-      function tick(time) {
-        const t=Math.max(0,(time-start)/(move?4200:3200));
-        if(t>=1 || document.hidden) return stop();
-        view.update(state,t);
-        frame=requestAnimationFrame(tick);
-      }
-      frame=requestAnimationFrame(tick);
-    };
-    new IntersectionObserver(([entry])=>{if (!entry.isIntersecting && frame) stop();}).observe(fig);
-  }
-  return {actions,bind(next) {
+  return {actions,bind(next){
     view=next;
     staticMode=!view;
-    if(play) play.hidden=!next;
-    stop();
+    set(state);
+  },step(t){
+    if(!view)return;
+    if(fig.id==='fig-encoder')view.drift(.14*Math.sin(.6*t));
+    else if(!state.clock)view.update(state,(t/(move?5.2:4.5))%1);
   }};
 }
