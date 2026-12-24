@@ -144,7 +144,58 @@ function fixture(scene) {
   return targets;
 }
 
-async function precision() {
+// The left and right supports are the two reference rests in Figure A.1.
+function addRests(scene){
+  for(const side of [-1,1]){
+    const plate=document.createElement('canvas');
+    plate.width=128;plate.height=192;
+    const c=plate.getContext('2d');
+    c.fillStyle='#41444a';c.fillRect(0,0,128,192);
+    c.fillStyle='#dedfe0';c.font='500 80px Arial';
+    c.textAlign='center';c.textBaseline='middle';
+    c.fillText(side<0?'L':'R',64,98);
+    const map=new T.CanvasTexture(plate);
+    map.colorSpace=T.SRGBColorSpace;
+    add(scene,new T.PlaneGeometry(.028,.044),new T.MeshStandardMaterial({map,roughness:.53}),side*.09,0,-.08935);
+  }
+  const shadow=document.createElement('canvas');
+  shadow.width=shadow.height=256;
+  const c=shadow.getContext('2d');
+  c.fillStyle='#000';c.filter='blur(10px)';
+  c.fillRect(58,63,140,130);
+  add(scene,new T.PlaneGeometry(.32,.32),new T.MeshBasicMaterial({
+    map:new T.CanvasTexture(shadow),transparent:true,depthWrite:false,opacity:.83
+  }),0,0,-.2081);
+}
+
+// In A.1 label one point at a time, in the fixture's own coordinate frame.
+// Suppress the callout when the user has rotated that face out of sight.
+function annotateTarget(ctx,camera,w,h,point,index,alpha){
+  const front=index>=5;
+  const facing=front?-camera.matrixWorld.elements[9]:camera.matrixWorld.elements[10];
+  if(facing<.12||!alpha)return;
+  const p=point.clone().project(camera);
+  const x=(p.x+1)*w/2,y=(1-p.y)*h/2;
+  const size=Math.min(.05*w,.044*h);
+  const right=Math.min(w*.96,w*.78+size*4),end=right-size*1.72;
+  if(end-x<size)return;
+  ctx.save();
+  ctx.globalAlpha=alpha*Math.min(1,(facing-.12)*5);
+  ctx.lineWidth=Math.max(1,h*.002);
+  ctx.beginPath();
+  ctx.moveTo(x+size*.4,y);
+  ctx.lineTo(end,y);
+  ctx.strokeStyle='#ffa563';
+  ctx.stroke();
+  ctx.font='600 '+size+'px Arial, sans-serif';
+  ctx.textAlign='right';
+  ctx.textBaseline='middle';
+  ctx.fillStyle='#ff9551';
+  ctx.fillText((front?'F':'T')+(index%5+1),right,y+size*.04);
+  ctx.restore();
+}
+
+export async function precision(layout = false) {
   const scene = new T.Group(), targets = fixture(scene);
   // The origin is the distal index contact. Move the fitted assembly as a unit.
   const pose = await mano(new URL('./mano-press-left.glb',import.meta.url).href);
@@ -153,8 +204,13 @@ async function precision() {
   const path=[2,4,3,0,6,9,7,8,5,1];
   const ease=x=>x*x*x*(10+x*(-15+6*x));
   const clamp=x=>Math.max(0,Math.min(x,1));
+  let selected=2,opacity=1;
   const model={scene,center,yaw:.39,elevation:.41,
-    fit(aspect){return Math.max(.482,aspect*.476);},
+    fit(aspect,yaw=0,pitch=0){
+      if(!layout)return Math.max(.482,aspect*.476);
+      const margin=Math.min(1,Math.abs(yaw)+Math.abs(pitch))*.112;
+      return Math.max(.504+margin,aspect*(.468+margin));
+    },
     update(_,time){
       // Dwell on a marked point, lift, travel, then settle. Both face
       // changes use adjacent targets on opposite sides of the same edge.
@@ -173,16 +229,28 @@ async function precision() {
       // cube's leading edge. All of the remaining hand is behind the tip.
       const inset=(pose.position.y+.049025)*Math.sin(theta)-pose.position.z*Math.cos(theta);
       pose.position.addScaledVector(normal,.0004+lift+Math.max(0,inset));
-      center.set(-.052+.17*pose.position.x,-.033*face,-.041-.013*face+.26*lift);
-      model.yaw=.39+.18*face;
-      model.elevation=.41-.22*face;
-      const active=travel<.42?a:b;
+      if(layout){
+        center.set(-.034-.013*face,-.014-.031*face,-.024-.047*face);
+        model.yaw=.42+.29*face;
+        model.elevation=.68-.39*face;
+        opacity=ease(clamp((Math.abs(travel-.42)-.025)*5));
+      }else{
+        center.set(-.052+.17*pose.position.x,-.033*face,-.041-.013*face+.26*lift);
+        model.yaw=.39+.18*face;
+        model.elevation=.41-.22*face;
+      }
+      selected=travel<.42?i:j;
+      const active=targets[selected];
       for(const target of targets){
         target.dot.material=target===active?orange:rim;
         target.halo.visible=target===active;
       }
       active.halo.scale.setScalar(1+.22*Math.sin(travel*Math.PI)**2);
     }};
+  if(layout){
+    addRests(scene);
+    model.annotate=(ctx,cam,w,h)=>annotateTarget(ctx,cam,w,h,targets[selected].position,selected,opacity);
+  }
   model.update(null,0);
   return model;
 }
@@ -273,6 +341,7 @@ export async function makeView(canvas,rig,fallback,build) {
     model.camera=camera;
     context.clearRect(0,0,w,h);
     context.drawImage(renderer.domElement,0,0);
+    model.annotate?.(context,camera,w,h);
   }
   function draw() {
     if (!frame) frame=requestAnimationFrame(paint);

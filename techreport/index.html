@@ -839,7 +839,7 @@ section.ov:not(.band) + section.ov:not(.band)::before{content:"";position:absolu
 .ov .chap-head{text-align:left}
 .ov .chap-head .ub{color:var(--ultra,#eb773c)}
 .ov .chap-head .lede{margin:18px 0 0;max-width:640px;font:400 clamp(17px,1.4vw,20px)/1.5 var(--sm-text);color:var(--sm-ink2);text-align:left}
-#system,#benchmark,#accuracy,#r2s,#data,#insights,#side{padding-top:clamp(72px,11svh,128px);padding-bottom:clamp(48px,7svh,88px)}
+#system,#benchmark,#accuracy,#r2s,#insights,#side{padding-top:clamp(72px,11svh,128px);padding-bottom:clamp(48px,7svh,88px)}
 #r2s .frame-wrap,#data .rp-wrap,#benchmark .bx,#accuracy .bx,#system .grow,#insights .ins-grid,#side .ctable{margin-top:clamp(20px,3svh,36px)}
 
 .ov .bx .hbar i{transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
@@ -2680,10 +2680,10 @@ html,body{background:#000}
 ::selection{background:rgba(255,106,43,.35);color:#fff}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231d1d1f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23ff6a2b%27/%3E%3C/svg%3E">
-<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/","./assets/bench/overview.js":"./assets/bench/overview.js?v=2412-flow","./assets/bench/overview-scene.js":"./assets/bench/overview-scene.js?v=2412-live","./assets/bench/scenes.js":"./assets/bench/scenes.js?v=2412-flow","./assets/bench/lab-scenes.js":"./assets/bench/lab-scenes.js?v=2412-live","./assets/three/fourways3d.js":"./assets/three/fourways3d.js?v=2412-live","./assets/bench/flow.js":"./assets/bench/flow.js?v=2412-flow","./assets/bench/motion.js":"./assets/bench/motion.js?v=2412-orange","./assets/bench/powder.js":"./assets/bench/powder.js?v=2412-orange","./assets/bench/precision.js":"./assets/bench/precision.js?v=2412-flow","./assets/bench/lab.js":"./assets/bench/lab.js?v=2412-flow","./assets/bench/data-scenes.js":"./assets/bench/data-scenes.js?v=2412-pair","./assets/bench/snr.js":"./assets/bench/snr.js?v=2412-pair"}}</script>
-<link rel="stylesheet" href="assets/bench/figures.css?v=2412-pair">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/","./assets/bench/overview.js":"./assets/bench/overview.js?v=2412-flow","./assets/bench/overview-scene.js":"./assets/bench/overview-scene.js?v=2412-live","./assets/bench/scenes.js":"./assets/bench/scenes.js?v=2412-appendix","./assets/bench/lab-scenes.js":"./assets/bench/lab-scenes.js?v=2412-live","./assets/three/fourways3d.js":"./assets/three/fourways3d.js?v=2412-live","./assets/bench/flow.js":"./assets/bench/flow.js?v=2412-flow","./assets/bench/motion.js":"./assets/bench/motion.js?v=2412-orange","./assets/bench/powder.js":"./assets/bench/powder.js?v=2412-orange","./assets/bench/precision.js":"./assets/bench/precision.js?v=2412-flow","./assets/bench/lab.js":"./assets/bench/lab.js?v=2412-flow","./assets/bench/data-scenes.js":"./assets/bench/data-scenes.js?v=2412-pair","./assets/bench/snr.js":"./assets/bench/snr.js?v=2412-pair"}}</script>
+<link rel="stylesheet" href="assets/bench/figures.css?v=2412-appendix">
 <script>document.documentElement.classList.add('br-pending')</script>
-<script type="module" src="assets/bench/figures.js?v=2412-flow" onload="document.documentElement.classList.remove('br-pending')" onerror="document.documentElement.classList.remove('br-pending')"></script>
+<script type="module" src="assets/bench/figures.js?v=2412-appendix" onload="document.documentElement.classList.remove('br-pending')" onerror="document.documentElement.classList.remove('br-pending')"></script>
 </head>
 <body class="hide-notes">
 <a class="skip" href="#report">Skip to the full report</a>
@@ -3227,7 +3227,7 @@ html,body{background:#000}
   </div>
   <figcaption>Mean, median and range of contact-point error across the tasks. Motion illustrates the ten target locations.</figcaption>
 </figure><p>RevoHuman lies a mean <strong>5.26 mm</strong> from the target (median 4.50 mm, range 1.8 to 14.2 mm); the hand estimated from egocentric video lies a mean <strong>19.82 mm</strong> away (median 17.45 mm, range 4.5 to 48.4 mm). Both results cover the left hand, static fingertip holds on one fixture, and the complete input chain of each system with its own mounting; they describe that chain, not the intrinsic accuracy of a device. Force and the middle, proximal and lateral finger surfaces are not yet tested.</p>
-<p class="appendix-link">Summary statistics and the rendered scenes: <a href="#appendix-a3">Appendix A.3 →</a></p>
+<p class="appendix-link">Summary statistics and target layout: <a href="#appendix-a3">Appendix A.3 →</a></p>
 
 <h3>Task success rate</h3>
 <p>An attempt succeeds when it reaches the task’s terminal condition, by the operator’s hand in egocentric and RevoHuman collection and by the robot in teleoperation; trial success rate is the share of attempts that succeed across the 75 tasks (10 attempts per task and method, with unrecorded attempts counted as failures). Egocentric video succeeds in <strong>99.6%</strong> of attempts (100% low, 100% medium, 98.9% high) and RevoHuman in <strong>98.5%</strong> (100% low, 98.0% medium, 98.1% high). Teleoperation succeeds in <strong>47.1%</strong> overall (80.0%, 50.3% and 21.5% across low, medium and high difficulty), reflecting both the robot hand and the interface.</p>
@@ -3323,8 +3323,8 @@ html,body{background:#000}
 
 <h3>Cross-sensor consistency</h3>
 <p>We check whether the streams describe the same event by projecting the tracked hand into the camera views. In rectified head-camera frames, the hand model posed by trackers and exoskeleton encoders outlines the gloved hands, and active tactile sites project onto finger–object contacts in both wrist-camera views (Figure 8.2).</p><p>A policy learns from camera images, so the posed hand must also land where the cameras see it. Each wrist tracker is projected into the head camera and compared with its image position, found by matching its mesh silhouette to a segmentation, on still frames not used for registration. Over the recordings checked, the worse hand’s median offset is 4.2 px at the median and 7.3 px at the 90th percentile in the 1920-pixel-wide fisheye image, about 0.4° and 0.7°.</p>
-<span id="data" class="flow-anchor" aria-hidden="true"></span>
 <figure class="fx rss-fig rss-f5 ds-figure br-figure rv" id="fig-reproj" aria-label="Cross-sensor reprojection">
+  <span id="data" class="flow-anchor" aria-hidden="true"></span>
   <div class="rss-phd br-heading"><span>FIG 8.2</span><b>Cross-sensor reprojection</b><em>Median offset 4.2 px · P90 7.3 px</em></div>
   <div class="br-interactive" hidden>
 <div class="flow-duo">
@@ -3480,7 +3480,16 @@ html,body{background:#000}
 <tr><th scope="row"><span class="rh">RevoHuman</span></th><td>5.26</td><td>4.50</td><td>1.8–14.2</td></tr>
 <tr><th scope="row">Egocentric video</th><td>19.82</td><td>17.45</td><td>4.5–48.4</td></tr>
 </tbody></table></div>
-<figure class="nv-pair"><div class="nv-pair-row"><img src="assets/report/r25.jpg" width="1200" height="803" loading="lazy" alt="Rendered fixture scene with the reconstructed RevoHuman hand and the ten numbered targets."><img src="assets/report/r26.jpg" width="1200" height="803" loading="lazy" alt="Rendered fixture scene with the head unit and the ten numbered targets."></div><figcaption><strong>Figure A.1 · Evaluation scenes.</strong> Left: RevoHuman, left hand. Right: egocentric video, head unit at its initial reference. Targets 1–5 on the top surface, 6–10 on the front.</figcaption></figure>
+<figure class="fx rss-fig br-figure rv" id="fig-targets" aria-label="UTIT evaluation fixture and ten contact targets">
+  <div class="rss-phd br-heading"><span>FIG A.1</span><b>UTIT target layout</b><em>Top 1–5 · Front 6–10</em></div>
+  <div class="br-interactive" hidden>
+    <div class="br-stage">
+      <img class="br-poster" src="assets/bench/targets.webp" width="1296" height="820" loading="lazy" alt="RevoHuman left index finger on the center target of the top face">
+      <canvas tabindex="0" hidden role="img" aria-label="Illustration of the left index finger touching T1 to T5 on top and F1 to F5 on the front. Drag to rotate. Press Space to pause."></canvas>
+    </div>
+  </div>
+  <div class="br-results"><img src="assets/bench/targets.webp" width="1296" height="820" loading="lazy" alt="UTIT fixture with five targets on each of two faces and the RevoHuman left hand"></div>
+</figure>
 
 <h3 id="appendix-a4">A.4 Task success rate</h3>
 <div class="table-scroll" tabindex="0"><table><caption><strong>Table A.4 · Trial success rate by task difficulty (%).</strong> Each of the 75 tasks is attempted ten times per condition, with unrecorded attempts counted as failures.</caption><thead><tr><th scope="col">Difficulty</th><th scope="col">Egocentric video</th><th scope="col"><span class="rh">RevoHuman</span></th><th scope="col">Teleoperation</th></tr></thead><tbody>

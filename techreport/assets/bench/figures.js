@@ -87,7 +87,14 @@ function chapter6(fig){
     return {step(t){view?.drift(.5*Math.sin(.52*t));}};
   };
 }
-const setup={'fig-overview':overview,'loop':grinding,'fig-utit':precision,
+async function targetLayout(fig,api){
+  const view=await api.view(select(fig,'.br-stage'),async()=>{
+    const {precision}=await import('./scenes.js');
+    return precision(true);
+  });
+  return {step(t){view?.update(null,t);}};
+}
+const setup={'fig-targets':targetLayout,'fig-overview':overview,'loop':grinding,'fig-utit':precision,
   'fig-dataset':dataset,'fig-reproj':reprojection,'fig-snr':snr};
 const reader=document.getElementById('reader');
 const near=new IntersectionObserver(entries=>{

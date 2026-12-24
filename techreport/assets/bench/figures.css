@@ -331,7 +331,14 @@
 .grip-values b{color:var(--amber);font-size:19px}
 .grip-values small,.grip-time{color:#acacb0;font-size:12px}
 .grip-time{margin-left:auto;font-family:var(--mono)}
-.flow-anchor{display:block;height:0;scroll-margin-top:90px}
+#fig-reproj{position:relative}
+.flow-anchor{position:absolute;top:0;left:0;width:0;height:0;scroll-margin-top:42px;outline:none}
+#content #fig-targets .br-heading em{display:block}
+#fig-targets .br-stage{aspect-ratio:1.58;max-width:820px;margin:auto}
+@container(max-width:540px){
+  #fig-targets .br-stage{aspect-ratio:1.1}
+  #fig-targets .br-heading em{width:100%;margin-left:0}
+}
 .flow-atlas,.flow-duo{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:4%}
 .flow-duo{grid-template-columns:1.12fr 1fr;gap:2%}
 .flow-duo.cameras-only{display:block;max-width:540px;margin:auto}
