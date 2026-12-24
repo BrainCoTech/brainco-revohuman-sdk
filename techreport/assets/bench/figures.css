@@ -282,39 +282,39 @@
   .six-metrics .six-mean [role=cell]::after {width:clamp(72px,24cqw,96px)}
 }
 
-/* Figure 8.3. A measured pair on the right, with the aggregate kept separate. */
-#fig-snr .snr-flow {display:grid;grid-template-columns:1.17fr 1fr;align-items:center;gap:5%;font-variant-numeric:tabular-nums}
-#fig-snr .snr-stage {aspect-ratio:1.15}
-#fig-snr .snr-stage img {object-fit:contain}
-#fig-snr .snr-stage,#fig-snr .snr-proof {opacity:var(--snr-opacity,1);min-width:0}
-#fig-snr .snr-shot {position:relative;isolation:isolate;border-radius:10px;overflow:hidden;aspect-ratio:2}
-#fig-snr .snr-shot img {width:100%;height:100%;display:block;object-fit:cover;border:0}
-#fig-snr .snr-shot strong {position:absolute;inset:auto 0 0;padding:30px 14px 11px;background:linear-gradient(transparent,#000c);font:520 clamp(15px,2.25cqw,20px)/1.24 var(--display);color:white;letter-spacing:-.015em}
-#fig-snr .snr-counts {margin-top:clamp(14px,3cqw,28px)}
-#fig-snr .snr-counts>span,#fig-snr .snr-total>span {font:500 14px/1.3 var(--sans);color:#d4d4d8}
-#fig-snr .snr-values {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:12px}
-#fig-snr .snr-values>div {display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid #ffffff25;padding-top:8px;color:#9a9ba1}
-#fig-snr .snr-values :is(div,small,b) {transition:color .38s ease,border-color .38s ease}
-#fig-snr .snr-values small {font:400 13px var(--sans)}
-#fig-snr .snr-values b {font:560 clamp(26px,4.4cqw,42px)/1.15 var(--display)}
-#fig-snr .snr-flow[data-phase=before] .snr-values>div:first-child {color:white;border-color:#e6e6eb}
-#fig-snr .snr-flow[data-phase=after] .snr-values>div:last-child {color:var(--amber);border-color:var(--amber)}
-#fig-snr .snr-total {display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);margin-top:18px;padding-top:18px;flex-wrap:wrap}
-#fig-snr .snr-total strong {font:550 clamp(24px,4.3cqw,39px)/1.15 var(--display);letter-spacing:-.03em;color:white}
-#fig-snr .snr-total b {font-weight:inherit;color:var(--amber)}
-#fig-snr .snr-total small {font-size:.55em;letter-spacing:0}
-#fig-snr :is(.snr-total,.snr-values) i {font:400 18px/1 var(--sans);color:#888990;vertical-align:middle}
-@container(max-width:620px){
-  #fig-snr .snr-flow {grid-template-columns:1fr;gap:14px}
-  #fig-snr .snr-stage {width:min(100%,350px);margin:auto;aspect-ratio:1.34}
-  #fig-snr .snr-proof {max-width:400px;width:100%;margin:auto}
-  #fig-snr .snr-total {margin-top:15px;padding-top:13px}
-  #fig-snr .snr-total>span {font-size:12px}
-  #fig-snr .snr-total strong {font-size:21px}
-  #fig-snr .snr-values {margin-top:7px}
+/* Figure 8.3. Both views share a projection. Only the raw signal has offsets. */
+#fig-snr {position:relative;font-variant-numeric:tabular-nums}
+#fig-snr .br-heading {margin-bottom:0}
+#fig-snr .snr-key {display:flex;gap:16px;align-items:center;justify-content:flex-end;margin-top:-22px;height:22px;font:450 13px/1.3 var(--sans)}
+#fig-snr .snr-key span {display:flex;align-items:center;gap:7px}
+#fig-snr .snr-key span::before {content:"";width:8px;height:8px;border-radius:50%;background:#ff883f;box-shadow:0 0 9px #ff883f77}
+#fig-snr .snr-key span+span::before {background:#b6e3ff;box-shadow:0 0 9px #b6e3ff77}
+#fig-snr .snr-stage {aspect-ratio:2.06;margin:clamp(10px,2.4cqw,24px) 0 6px;background:
+  radial-gradient(ellipse 29% 62% at 25% 55%,#202125,transparent 90%),
+  radial-gradient(ellipse 29% 62% at 75% 55%,#202125,transparent 90%)}
+#fig-snr .snr-stage::after {content:"";position:absolute;inset:0 50% 0 auto;width:1px;background:linear-gradient(transparent,#ffffff23 40%,#ffffff23 60%,transparent);pointer-events:none}
+#fig-snr .snr-count {display:grid;grid-template-columns:1fr 1fr}
+#fig-snr .snr-count>div {display:flex;align-items:baseline;justify-content:center;gap:clamp(8px,1.5cqw,14px)}
+#fig-snr .snr-count strong {font:550 clamp(14px,2.3cqw,19px)/1.25 var(--display);letter-spacing:-.025em}
+#fig-snr .snr-count span {font:400 clamp(12px,1.75cqw,15px)/1.25 var(--sans);white-space:nowrap}
+#fig-snr .snr-count b {font:600 clamp(17px,2.9cqw,24px)/1.1 var(--display);display:inline-block;text-align:right}
+#fig-snr .snr-total {display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:clamp(16px,3.5cqw,30px);padding-top:clamp(12px,2.7cqw,24px)}
+#fig-snr .snr-total>span {font:520 clamp(13px,2.2cqw,18px)/1.25 var(--display);letter-spacing:-.01em}
+#fig-snr .snr-total>span small {font:400 13px var(--sans);margin-left:8px;padding-left:12px;border-left:1px solid #ffffff45}
+#fig-snr .snr-total strong {font:550 clamp(22px,4.7cqw,40px)/1.12 var(--display);letter-spacing:-.035em;white-space:nowrap}
+#fig-snr .snr-total strong b {font:inherit;color:var(--amber)!important;-webkit-text-fill-color:var(--amber)}
+#fig-snr .snr-total strong small {font-size:.55em;letter-spacing:0}
+#fig-snr .snr-total i {font:400 .64em/1 var(--sans);vertical-align:.08em}
+@container(max-width:610px){
+  #fig-snr .snr-key {justify-content:center;margin:12px 0 0;font-size:12px}
+  #fig-snr .snr-stage {aspect-ratio:1.62}
+  #fig-snr .snr-count>div {flex-direction:column;align-items:center;gap:4px}
+  #fig-snr .snr-count b {min-width:0}
+  #fig-snr .snr-total>span small {display:block;margin:3px 0 0;font-size:11px;border:0;padding:0}
 }
-@media(prefers-reduced-motion:reduce){
-  #fig-snr .snr-values :is(div,small,b) {transition:none}
+@container(max-width:350px){
+  #fig-snr .snr-total strong {font-size:clamp(17px,6.5cqw,21px)}
+  #fig-snr .snr-total>span {font-size:12px}
 }
 
 /* Static source figures remain available in print and without scripts. */

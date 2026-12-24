@@ -2680,8 +2680,8 @@ html,body{background:#000}
 ::selection{background:rgba(255,106,43,.35);color:#fff}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231d1d1f%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23ff6a2b%27/%3E%3C/svg%3E">
-<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/","./assets/bench/overview.js":"./assets/bench/overview.js?v=2412-flow","./assets/bench/overview-scene.js":"./assets/bench/overview-scene.js?v=2412-live","./assets/bench/scenes.js":"./assets/bench/scenes.js?v=2412-flow","./assets/bench/lab-scenes.js":"./assets/bench/lab-scenes.js?v=2412-live","./assets/three/fourways3d.js":"./assets/three/fourways3d.js?v=2412-live","./assets/bench/flow.js":"./assets/bench/flow.js?v=2412-flow","./assets/bench/motion.js":"./assets/bench/motion.js?v=2412-flow","./assets/bench/precision.js":"./assets/bench/precision.js?v=2412-flow","./assets/bench/lab.js":"./assets/bench/lab.js?v=2412-flow","./assets/bench/data-scenes.js":"./assets/bench/data-scenes.js?v=2412-flow","./assets/bench/snr.js":"./assets/bench/snr.js?v=2412-flow"}}</script>
-<link rel="stylesheet" href="assets/bench/figures.css?v=2412-flow">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/","./assets/bench/overview.js":"./assets/bench/overview.js?v=2412-flow","./assets/bench/overview-scene.js":"./assets/bench/overview-scene.js?v=2412-live","./assets/bench/scenes.js":"./assets/bench/scenes.js?v=2412-flow","./assets/bench/lab-scenes.js":"./assets/bench/lab-scenes.js?v=2412-live","./assets/three/fourways3d.js":"./assets/three/fourways3d.js?v=2412-live","./assets/bench/flow.js":"./assets/bench/flow.js?v=2412-flow","./assets/bench/motion.js":"./assets/bench/motion.js?v=2412-flow","./assets/bench/precision.js":"./assets/bench/precision.js?v=2412-flow","./assets/bench/lab.js":"./assets/bench/lab.js?v=2412-flow","./assets/bench/data-scenes.js":"./assets/bench/data-scenes.js?v=2412-pair","./assets/bench/snr.js":"./assets/bench/snr.js?v=2412-pair"}}</script>
+<link rel="stylesheet" href="assets/bench/figures.css?v=2412-pair">
 <script>document.documentElement.classList.add('br-pending')</script>
 <script type="module" src="assets/bench/figures.js?v=2412-flow" onload="document.documentElement.classList.remove('br-pending')" onerror="document.documentElement.classList.remove('br-pending')"></script>
 </head>
@@ -3357,29 +3357,21 @@ html,body{background:#000}
 <p>Rest referencing raises the signal-to-noise ratio of the tactile response. A site’s rest reading varies between recordings, so each site is referenced offline to its own rest level, interpolated between still, contact-free windows at the start and end of the recording, and a referenced response below 0.05 N is set to zero. Contact frames (any site ≥ 0.05 N) and air frames (all sites below 0.02 N, outside the rest windows) are classified from the raw readings of unreferenced sites. Over 80 tasks, the contact-to-air ratio of the whole-hand response rises from 22.9 to 37.9 dB; it rises on every task, and the contact amplitude changes by less than 2% (Figure 8.3).</p>
 
 <figure class="fx rss-fig rss-f4 ds-figure br-figure rv" id="fig-snr" aria-label="Rest referencing &amp; tactile SNR">
-  <div class="rss-phd br-heading"><span>FIG 8.3</span><b>Rest referencing &amp; tactile SNR</b><em>80 tasks</em></div>
+  <div class="rss-phd br-heading"><span>FIG 8.3</span><b>Rest referencing &amp; tactile SNR</b></div>
   <div class="br-interactive" hidden>
-<div class="snr-flow">
-  <div class="br-stage snr-stage">
-    <img class="br-poster" src="assets/bench/ch8/ref-1-0.webp" alt="RevoHuman with thumb and index contact" loading="lazy">
-    <canvas hidden tabindex="0" role="img" aria-label="Tactile regions on RevoHuman. Orange indicates contact. White rings indicate offsets."></canvas>
-  </div>
-  <div class="snr-proof">
-    <div class="snr-shot">
-      <img loading="lazy" src="assets/rss/rss_f4_rgb_2.jpg" width="624" height="312" alt="Thumb + index">
-      <strong>Thumb + index</strong>
+    <div class="snr-key"><span>Contact areas</span><span>Offset areas</span></div>
+    <div class="br-stage snr-stage">
+      <img class="br-poster" src="assets/bench/ch8/pair-1.webp" alt="The same thumb and index contact before and after correction" loading="lazy">
+      <canvas hidden tabindex="0" role="img" aria-label="Contact regions before and after rest referencing"></canvas>
     </div>
-    <div class="snr-counts">
-      <span>Active sites</span>
-      <div class="snr-values">
-        <div><small>Before</small><b></b></div>
-        <i aria-hidden="true">→</i>
-        <div><small>After</small><b></b></div>
-      </div>
+    <div class="snr-count">
+      <div><strong>Before</strong><span><b>12</b> active sites</span></div>
+      <div><strong>After</strong><span><b>8</b> active sites</span></div>
     </div>
-  </div>
-</div>
-<div class="snr-total"><span>Contact-to-air SNR</span><strong>22.9 <i>→</i> <b>37.9</b> <small>dB</small></strong></div>
+    <div class="snr-total">
+      <span>Contact-to-air SNR <small>80 tasks</small></span>
+      <strong>22.9 <i>→</i> <b>37.9</b> <small>dB</small></strong>
+    </div>
   </div>
   <div class="br-results" id="fig-snr-results">
     <div class="rss-f4-grid">
@@ -3423,7 +3415,7 @@ html,body{background:#000}
   </div>
     <div class="lab-legend"><strong>Figure 8.3 · Touch SNR before and after rest referencing.</strong> (a) Contact-to-air SNR over 80 tasks by skill family: 22.9 → 37.9 dB overall. (b) Raw active sites (top row; grey rings are offset only) against rest-referenced maps (bottom row): real contact stays, air offsets disappear.</div>
   </div>
-  <figcaption>The 3D hand shows finger regions. Counts are measured at a 0.05 N threshold. The signal-to-noise ratio summarizes all 80 tasks.</figcaption>
+  <figcaption>The two views show the same contact regions before and after correction. Counts are measured at a 0.05 N threshold. The signal-to-noise ratio summarizes all 80 tasks.</figcaption>
 </figure><h3>Where contact lands on the hand</h3>
 <p>Contact is not confined to the fingertips (Figure 8.1c):</p><ul class="record-list"><li><strong>Beyond the fingertips:</strong> 22–35% of the tactile response falls on the middle and proximal phalanges.</li><li><strong>Several segments at once:</strong> about half of contact frames involve two or more finger segments.</li><li><strong>Shifts within the pad:</strong> in over a third of sustained fingertip contacts, the contact centre moves within the pad.</li><li><strong>Facing sides:</strong> the sides of the fingers and thumb that face each other are touched 2–5× as often as their outer sides.</li></ul><figure class="rf ov fit in-report" id="insights" aria-label="Contact distribution along the fingers">
   <div class="ins-grid" id="ins-track">
