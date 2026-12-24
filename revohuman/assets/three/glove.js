@@ -2,7 +2,6 @@
 // and paints contact heat on the finger cuffs. Units are metres. Every 3D section of the page uses this module.
 import * as THREE from 'three';
 import { fk } from './fk.js';
-import { GLTFLoader } from '../vendor/loaders/GLTFLoader.js';
 
 // Heat on a cuff vertex = gaussian-weighted mean force of that cuff's loaded taxels (same rule as the report film).
 export const HEAT = { thr: 8, max: 255, sigma: 0.0034 };
@@ -20,6 +19,7 @@ export function ramp(x, out, o = 0) {
 
 /** The WebXR generic hand (MIT, tools/hand_model/来源与许可.md), both sides. @returns {left, right} each {mesh, bones, inverses} */
 async function loadHandSkins(base = 'assets/data/') {
+  const { GLTFLoader } = await import('../vendor/loaders/GLTFLoader.js');
   const loader = new GLTFLoader();
   const one = async (f) => {
     const ab = await fetch(base + f).then((r) => { if (!r.ok) throw new Error(f); return r.arrayBuffer(); });
@@ -62,6 +62,17 @@ function knitNormal() {
 export function fabricMaterial() {
   return new THREE.MeshPhysicalMaterial({ color: 0x131c2f, roughness: 0.95, metalness: 0, sheen: 0.7, sheenColor: new THREE.Color(0x3f5b8c),
     sheenRoughness: 0.6, normalMap: knitNormal(), normalScale: new THREE.Vector2(0.3, 0.3), envMapIntensity: 0.5 });
+}
+
+// Replay and the vision view read the same recording. Drop failures so a retry can recover.
+const recordings = new Map();
+export function loadRecording(name) {
+  if (!recordings.has(name)) {
+    const scene = fetch(`assets/data/scene_${name}.json`).then(r => r.json());
+    recordings.set(name, Promise.all([scene, loadClip('assets/data/', name)])
+      .catch(error => { recordings.delete(name); throw error; }));
+  }
+  return recordings.get(name);
 }
 
 export async function loadClip(base = 'assets/data/', name = 'clip_cap') {

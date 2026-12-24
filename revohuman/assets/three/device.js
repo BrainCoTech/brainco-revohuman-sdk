@@ -154,15 +154,24 @@ export function initDevice(box, glove, clip) {
         b._xy = [x, y];
       }
       // labels always shown: to the side of the stage nearest the point, spread apart in height, a hairline back to it
-      const sides = { left: [], right: [] };
-      for (const b of hots) if (b.classList.contains('is-on')) sides[b._xy[0] > stage.width * 0.5 ? 'right' : 'left'].push(b);
-      for (const side of ['left', 'right']) {
-        const L = sides[side].sort((p, q) => p._xy[1] - q._xy[1]);
-        let last = -1e9;
-        for (const b of L) { b._ty = Math.max(b._xy[1], last + 52); last = b._ty; }
-        const over = L.length ? Math.max(0, L[L.length - 1]._ty - (stage.height - 40)) : 0;
+      // In a narrow viewport labels from opposite sides can span the same column.
+      const active = hots.filter(b => b.classList.contains('is-on'));
+      const right = b => b._xy[0] > stage.width * .5;
+      const narrow = stage.width < 550;
+      const columns = narrow ? [active] : [active.filter(right), active.filter(b => !right(b))];
+      for (const L of columns) {
+        if (!L.length) continue;
+        L.sort((p, q) => p._xy[1] - q._xy[1]);
+        const gap = Math.min(narrow ? 44 : 52, (stage.height - 80) / Math.max(1, L.length - 1));
+        let last = 40 - gap;
+        for (const b of L) { b._ty = Math.max(b._xy[1], last + gap); last = b._ty; }
+        let bottom = stage.height - 40;
+        for (let i = L.length - 1; i >= 0; i--) {
+          L[i]._ty = Math.min(L[i]._ty, bottom);
+          bottom = L[i]._ty - gap;
+        }
         for (const b of L) {
-          b._ty -= over;
+          const side = right(b) ? 'right' : 'left';
           const [x, y] = b._xy, sp = b.querySelector('span'), w = sp.offsetWidth, h = sp.offsetHeight;
           const colX = side === 'left' ? stage.width * 0.03 : stage.width * 0.97;
           const lx = side === 'left' ? colX : colX - w;                       // the label's left edge, stage coordinates
@@ -196,9 +205,13 @@ export function initDevice(box, glove, clip) {
   // distance) the canvas fades out, the scene switches and the camera jumps, then it fades back in.
   let swapTimer = 0;
   function setCfg(c) {
-    if (!HAS[c] || c === cfg) return;
-    if ((c === 'ptve1') === (cfg === 'ptve1')) { cfg = c; return; }
+    if (!HAS[c]) return;
     clearTimeout(swapTimer);
+    canvas.style.opacity = 1;
+    if (c === cfg) return;
+    still = 0;
+    stageEl.classList.add('hots-quiet');
+    if ((c === 'ptve1') === (cfg === 'ptve1')) { cfg = c; return; }
     canvas.style.transition = 'opacity .28s ease';
     canvas.style.opacity = 0;
     swapTimer = setTimeout(() => {

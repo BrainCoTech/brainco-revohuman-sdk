@@ -4,7 +4,7 @@
 // 1 motion (back of the hand, joint circles and bones over the fingers), 2 touch (palm side, contact heat),
 // 3 vision (the real bottle-cap scene: table, shaker, both hands where they were, seen from just behind the head unit). Drag rotates, Ctrl + wheel or the buttons zoom.
 import * as THREE from 'three';
-import { Hand, ClipPlayer, egoFrame, addLights, setPalm, loadClip } from './glove.js';
+import { Hand, ClipPlayer, egoFrame, addLights, setPalm, loadRecording } from './glove.js';
 import { GLTFLoader } from '../vendor/loaders/GLTFLoader.js';
 import { createStage } from './stage.js';
 import { wristCamera, egoUnit, frustum, setPropOpacity } from './props.js';
@@ -148,7 +148,7 @@ export function initSystem(section, glove, clip) {
     const grid = new THREE.GridHelper(0.6, 12, 0x5da1e6, 0x5da1e6); grid.rotation.x = Math.PI / 2; grid.scale.set(0.75, 1, 1.2); grid.position.z = 0.001;
     grid.material.transparent = true; grid.material.opacity = 0; grid.material.depthWrite = false; deskG.add(grid); deskMats.push([grid.material, 0.1]);
   }
-  Promise.all([fetch(`assets/data/scene_${VIS.name}.json`).then((r) => r.json()), loadClip('assets/data/', VIS.name)]).then(([S, C]) => {
+  loadRecording(VIS.name).then(([S, C]) => {
     const i = Math.max(0, Math.min(S.frames - 1, Math.round(VIS.t * S.fps)));
     root.updateMatrix();
     task.Einv.multiplyMatrices(poseM(S.head[i], Hm), root.matrix).invert();       // world -> ego (root) frame, fixed: one still moment

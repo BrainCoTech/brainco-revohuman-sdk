@@ -6,6 +6,10 @@
 // Axis labels are HTML, projected from the axis tips every frame; RevoHuman's numbers come up on them at stage 3.
 import * as THREE from 'three';
 import { createStage } from './stage.js';
+import { EffectComposer } from '../vendor/postprocessing/EffectComposer.js';
+import { RenderPass } from '../vendor/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from '../vendor/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from '../vendor/postprocessing/OutputPass.js';
 import { dust } from './fx.js';
 
 // axes: top, lower right, lower left; [en, zh, RevoHuman's value]
@@ -197,7 +201,7 @@ export function initEdge(section, radarBox) {
   const v = new THREE.Vector3();
   const stage = createStage(canvas, {
     fov: 30, near: 0.1, far: 40,
-    bloom: { strength: 0.15, radius: 0.25, threshold: 0.95 },
+    bloom: { EffectComposer, RenderPass, UnrealBloomPass, OutputPass, strength: 0.15, radius: 0.25, threshold: 0.95 },
     onFrame(dt, t) {
       const still = params.get('stage') !== null;
       grid += (1 - grid) * (still ? 1 : Math.min(dt * 1.2, 1));

@@ -1,9 +1,5 @@
 // One canvas = one stage: renderer, scene, camera and a render loop that only runs while the canvas is on screen.
 import * as THREE from 'three';
-import { EffectComposer } from '../vendor/postprocessing/EffectComposer.js';
-import { RenderPass } from '../vendor/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from '../vendor/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from '../vendor/postprocessing/OutputPass.js';
 
 /** 3D runs on screens >= 768 px with WebGL and without "reduce motion". Everything else gets stills. */
 export function canRun3D() {
@@ -30,6 +26,7 @@ export function createStage(canvas, { onFrame, fov = 28, near = 0.01, far = 20, 
   const stage = { renderer, scene, camera, frames: 0, width: 1, height: 1 };
   let composer = null;
   if (bloom) {
+    const { EffectComposer, RenderPass, UnrealBloomPass, OutputPass } = bloom;
     renderer.setClearColor(0x000000, 1);
     composer = new EffectComposer(renderer);
     composer.setPixelRatio(renderer.getPixelRatio());
@@ -67,7 +64,7 @@ export function createStage(canvas, { onFrame, fov = 28, near = 0.01, far = 20, 
     resize();
     if (onFrame) onFrame(dt, t);
     if (composer) composer.render(); else renderer.render(scene, camera);
-    stage.frames++;
+    if (++stage.frames === 1) canvas.parentElement.classList.add('drawn');
   }
   resize();
   raf = requestAnimationFrame(loop);

@@ -92,12 +92,12 @@ const HQ = new URLSearchParams(location.search);
 const HCLIP = HQ.get('hclip') || HERO_CLIP, HFROM = HQ.get('hfrom') !== null ? +HQ.get('hfrom') : HERO_FROM;
 const HSPAN = HQ.get('hspan') !== null ? +HQ.get('hspan') : HERO_SPAN, HRATE = HQ.get('hrate') !== null ? +HQ.get('hrate') : HERO_RATE;
 
-export async function initHero(canvas, glove, clip) {
+export async function initHero(canvas, glove) {
   const SYN = HCLIP === 'wave', waveQ = new Float32Array(42), noTouch = new Float32Array(241);
-  if (HCLIP && HCLIP !== 'cap' && !SYN) clip = await loadClip(undefined, 'clip_' + HCLIP);
+  const clip = SYN ? null : await loadClip(undefined, 'clip_' + (HCLIP || 'cap'));
   const hand = new Hand(glove, 'right');
   productLook(hand);
-  const player = new ClipPlayer(clip);
+  const player = SYN ? null : new ClipPlayer(clip);
   // start a little before the 3 s where the right hand presses hardest, so the cuffs warm up soon after the entrance
   const START = SYN ? 0 : HFROM !== null ? HFROM : (() => {
     const n = clip.frames, win = Math.round(3 * clip.fps), sum = new Float32Array(n);
@@ -106,7 +106,7 @@ export async function initHero(canvas, glove, clip) {
     for (let i = 0; i < n; i++) { acc += sum[i]; if (i >= win) acc -= sum[i - win]; if (i >= win - 1 && acc > best) { best = acc; bi = i - win + 1; } }
     return Math.max(0, bi / clip.fps - 1.5);
   })();
-  player.at(START);
+  player?.at(START);
   if (SYN) { hand.setPose(wavePose(0, waveQ)); hand.setTactile(noTouch, -1); }
   else { hand.setPose(player.q); hand.setTactile(clip.f('right', player.frame), player.frame); }
   const pivot = new THREE.Group();

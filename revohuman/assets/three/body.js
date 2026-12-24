@@ -53,6 +53,19 @@ function bone(root, name) { return root.getObjectByName(name) || root.getObjectB
  * @returns {{group, fine, anchors: {pack, station}, update(wrists), setOpacity(k)}}
  *   update({left: Vector3, right: Vector3}) takes wrist positions in the group's own frame and poses the arms.
  */
+// Both sections use these binaries, but each needs an independent skeleton and materials.
+const models = new Map();
+async function loadModel(path) {
+  if (!models.has(path)) {
+    const data = fetch(path).then(response => {
+      if (!response.ok) throw new Error(path);
+      return response.arrayBuffer();
+    }).catch(error => { models.delete(path); throw error; });
+    models.set(path, data);
+  }
+  return new GLTFLoader().parseAsync(await models.get(path), 'assets/data/');
+}
+
 export function createBody({ station: showStation = true } = {}) {
   const group = new THREE.Group();
   const gear = new THREE.MeshStandardMaterial({ color: 0x566578, roughness: 0.55, metalness: 0.25, transparent: true });
@@ -197,8 +210,7 @@ export function createBody({ station: showStation = true } = {}) {
     return { geo, sample: { n, idx, bary, skin } };
   }
 
-  const loader = new GLTFLoader();
-  loader.load('assets/data/human.glb', (gltf) => {
+  loadModel('assets/data/human.glb').then((gltf) => {
     const model = gltf.scene;
     const turn = new THREE.Group();
     turn.rotation.z = Math.PI / 2;                  // the figure faces +z in glTF; after Y-up -> Z-up it faces -y; turn to +x
@@ -236,11 +248,11 @@ export function createBody({ station: showStation = true } = {}) {
     if (pending) { const w = pending; pending = null; api.update(w); }
     else skinToParticles();
     fitGear();
-  }, undefined, () => { /* keep the stand-ins */ });
+  }).catch(error => console.warn('Using body preview', error));
 
   // ---------------- the gear ----------------
   let kit = null;
-  loader.load('assets/data/kit.glb', (gltf) => {
+  loadModel('assets/data/kit.glb').then((gltf) => {
     const model = gltf.scene;
     model.rotation.x = Math.PI / 2;                 // glTF is Y-up, the page works Z-up
     model.getObjectByName('body')?.removeFromParent();
@@ -265,7 +277,7 @@ export function createBody({ station: showStation = true } = {}) {
     api.fine = true;
     fitGear();
     api.setOpacity(api.k === undefined ? 1 : api.k);
-  }, undefined, () => {});
+  }).catch(error => console.warn('Using kit preview', error));
 
   // The pack was modelled at the front-right of the waist. Move the bag, PC and power bank to the left hip and fit
   // the belt to the figure's waist. Needs both models.

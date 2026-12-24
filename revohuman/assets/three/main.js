@@ -48,7 +48,7 @@ function dataFallback() {
     updateTaskTitle();
     video.src = `assets/media/views/${t.dataset.clip}.mp4`;
   }
-  const want = tasks.find((t) => t.dataset.clip === Q.get('task'));
+  const want = tasks.find(t => t.dataset.clip === Q.get('task')) || tasks.find(t => t.getAttribute('aria-pressed') === 'true');
   if (want) pick(want);
   tasks.forEach((t) => t.addEventListener('click', () => {
     pick(t);
@@ -84,45 +84,97 @@ setInterval(edgeStage, 500);
 edgeStage();
 initTimeline(document.getElementById('tl'));
 
-if (canRun3D()) {
-  // the glove model and the recording are shared by every scene; the hero starts as soon as they are in
-  const gloveP = import('./glove.js').then(({ loadGlove, loadClip }) => Promise.all([loadGlove(), loadClip()]));
-  const heroReady = Promise.all([import('./hero.js?v=1222c'), gloveP])
-    .then(([m, [glove, clip]]) => m.initHero(document.getElementById('hero-canvas'), glove, clip))
-    .then((h) => { document.documentElement.classList.add('hero3d'); return h; })
-    .catch((e) => {
-      console.error('hero failed', e);
-      document.documentElement.classList.add('hero-fallback');
-      return null;
-    });
-  try {
-    const [glove, clip] = await gloveP;
-    const [{ initSystem }, { initDevice }, { initReplay }, { initEdge }] = await Promise.all([
-      import('./system.js?v=1222b'), import('./device.js?v=1211i'), import('./replay.js?v=1222a'), import('./edge.js?v=1211i'),
-    ]);
-    window.RH3D = {
-      hero: await heroReady,
-      system: initSystem(document.getElementById('system'), glove, clip),
-      device: initDevice(document.getElementById('dev'), glove, clip),
-      data: initReplay(replay, glove, updateTaskTitle),
-      edge: initEdge(edge, document.getElementById('radar')),
-    };
-    edgeStage();
-    // Signal readiness once the new scenes have had time to draw.
-    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready3d')));
-  } catch (e) {
-    console.error('3D failed to start, falling back to stills', e);
-    document.documentElement.classList.remove('has3d', 'ready3d', 'hero3d');
-    Object.values(window.RH3D || {}).forEach((s) => { try { s && s.stage.dispose(); } catch (err) { /* already gone */ } });
-    dataFallback();
+// Load each section independently. A direct link or a click can arrive before
+// the intersection observer runs, so all entry points share a one-shot start.
+function nearby(node, margin, run) {
+  if (!node) return;
+  const target = document.getElementById(location.hash.slice(1));
+  if (!window.IntersectionObserver || node.contains(target) || Q.get('focus') === node.id) {
+    run();
+    return;
   }
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) {
+      observer.disconnect();
+      run();
+    }
+  }, {rootMargin: margin + 'px 0px'});
+  observer.observe(node);
+}
+
+const dev = document.getElementById('dev');
+const system = document.getElementById('system');
+if (canRun3D()) {
+  const root = document.documentElement;
+  const scenes = window.RH3D = {};
+  const glove = import('./glove.js').then(m => m.loadGlove());
+  let recording;
+  const cap = () => recording ??= import('./glove.js').then(m => m.loadClip());
+  const start = (key, node, margin, create, fallback) => {
+    let pending;
+    const begin = () => pending ??= create().then(view => {
+      scenes[key] = view;
+      if (key === 'edge') edgeStage();
+    }).catch(err => {
+      console.warn('Using preview for ' + key, err);
+      fallback?.();
+    });
+    nearby(node, margin, begin);
+    return begin;
+  };
+
+  Promise.all([import('./hero.js?v=1224p'), glove])
+    .then(([m, model]) => m.initHero(document.getElementById('hero-canvas'), model))
+    .then(view => {
+      scenes.hero = view;
+      root.classList.add('hero3d');
+    }).catch(err => {
+      console.warn('Using hero preview', err);
+      root.classList.add('hero-fallback');
+    }).finally(() => root.classList.add('ready3d'));
+
+  const showDevice = start('device', dev, 110, async () => {
+    const [m, model, clip] = await Promise.all([import('./device.js?v=1224p'), glove, cap()]);
+    return m.initDevice(dev, model, clip);
+  });
+  dev?.addEventListener('cfg', showDevice, {once:true});
+
+  // Remember a task picked while the player is still being loaded.
+  const choose = e => {
+    const task = e.target.closest('.task');
+    if (!task) return;
+    replay.querySelectorAll('.task').forEach(b => b.setAttribute('aria-pressed', b === task));
+    updateTaskTitle();
+    showReplay();
+  };
+  replay?.addEventListener('click', choose);
+  const showReplay = start('data', document.getElementById('data'), 360, async () => {
+    replay.classList.add('loading');
+    const [m, model] = await Promise.all([import('./replay.js?v=1224p'), glove]);
+    replay.removeEventListener('click', choose);
+    return m.initReplay(replay, model, updateTaskTitle);
+  }, () => {
+    replay.removeEventListener('click', choose);
+    replay.classList.remove('loading');
+    dataFallback();
+  });
+  for (const link of document.querySelectorAll('a[href="#device"],a[href="#data"]')) {
+    link.addEventListener('click', link.hash === '#device' ? showDevice : showReplay, {once:true});
+  }
+  start('system', system, 520, async () => {
+    const [m, model, clip] = await Promise.all([import('./system.js?v=1224p'), glove, cap()]);
+    return m.initSystem(system, model, clip);
+  }, () => root.classList.add('system-fallback'));
+  start('edge', edge, 460, async () => {
+    const m = await import('./edge.js?v=1224p');
+    return m.initEdge(edge, document.getElementById('radar'));
+  });
 } else {
   document.documentElement.classList.remove('has3d');
   dataFallback();
 }
 
 // Device configuration tabs work with or without 3D (the stills switch through CSS).
-const dev = document.getElementById('dev');
 if (dev) {
   dev.querySelectorAll('[role="tab"][data-cfg]').forEach((b) => b.addEventListener('click', () => {
     if (window.__devPin) window.__devPin.go(b.dataset.cfg);   // a click stops the automatic tour (devpin.js)
@@ -130,7 +182,7 @@ if (dev) {
     dev.querySelectorAll('[role="tab"][data-cfg]').forEach((x) => x.setAttribute('aria-selected', x === b));
     dev.dispatchEvent(new CustomEvent('cfg', { detail: b.dataset.cfg }));
   }));
-  if (!window.RH3D && Q.has('cfg')) {
+  if (Q.has('cfg')) {
     const tab = Array.from(dev.querySelectorAll('[role="tab"]')).find((t) => t.dataset.cfg === Q.get('cfg'));
     if (tab) tab.click();
   }

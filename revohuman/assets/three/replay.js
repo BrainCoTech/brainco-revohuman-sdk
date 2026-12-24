@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from '../vendor/OrbitControls.js';
 import { GLTFLoader } from '../vendor/loaders/GLTFLoader.js';
-import { Hand, addLights, loadClip, HEAT } from './glove.js';
+import { Hand, addLights, loadRecording, HEAT } from './glove.js';
 import { createStage } from './stage.js';
 import { frustum, setPropOpacity } from './props.js';
 import { studio } from './fx.js';
@@ -290,10 +290,12 @@ export function initReplay(box, glove, updateTaskTitle) {
     tasks.forEach((x) => x.setAttribute('aria-pressed', x === t));
     updateTaskTitle();
     box.classList.add('loading');
-    const [S, C] = await Promise.all([
-      fetch(`${BASE}scene_${name}.json`).then((r) => r.json()), loadClip(BASE, name),
-
-    ]);
+    video.pause();
+    video.src = `assets/media/views/${name}.mp4`;
+    video.preload = 'auto';
+    egoOk = false;
+    egoVideo.src = `assets/media/views/${name}_cc.mp4`;
+    const [S, C] = await loadRecording(name);
     if (token !== state.token) return;
     state.scene = S; state.clip = C; state.framed = false;
     sides.forEach((s) => { hands[s]._tactileKey = undefined; });
@@ -313,14 +315,10 @@ export function initReplay(box, glove, updateTaskTitle) {
       grid.position.x = S.table.center[0]; grid.position.y = S.table.center[1];
     } else grid.position.z = Math.min(S.palm.left[0][2], S.palm.right[0][2]) - 0.15;
 
-    video.src = `assets/media/views/${name}.mp4`;
-    egoOk = false;
-    egoVideo.src = `assets/media/views/${name}_cc.mp4`;
-    egoVideo.load();
     video.loop = true;
     video.currentTime = 0;
     box.classList.remove('loading');
-    if (state.playing) video.play().catch(() => {});
+    if (state.playing && stage.visible()) video.play().catch(() => {});
     icon();
   }
 
@@ -356,11 +354,11 @@ export function initReplay(box, glove, updateTaskTitle) {
   setInterval(() => {
     const r = box.getBoundingClientRect(), on = r.bottom > 0 && r.top < innerHeight && !document.hidden;
     if (!on && !video.paused) video.pause();
-    else if (on && state.playing && video.paused && state.scene) video.play().catch(() => {});
+    else if (on && state.playing && video.paused && state.scene && !box.classList.contains('loading')) video.play().catch(() => {});
   }, 400);
 
   const qs = new URLSearchParams(location.search);
-  const want = tasks.find((t) => t.dataset.clip === qs.get('task')) || tasks[0];
+  const want = tasks.find((t) => t.dataset.clip === qs.get('task')) || tasks.find(t => t.getAttribute('aria-pressed') === 'true') || tasks[0];
   setTask(want).then(() => {
     if (qs.get('t')) {                                   // ?t=SECONDS: hold that moment (previews); seek once the video can
       state.playing = false; video.pause(); icon();

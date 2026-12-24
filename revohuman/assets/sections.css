@@ -2,13 +2,15 @@
    基础变量、按钮、卡片在 app.css；这里只放新板块的样式。 */
 section[id] { scroll-margin-top: var(--header-height, 60px); }
 /* 首屏可以单独降级，不受其余场景是否就绪影响。星空背景只用 2D。 */
-html.has3d .sys-steps .still { display: none; }
+html.has3d:where(:not(.system-fallback)) .sys-steps .still { display: none; }
 html:not(.has3d) main canvas { display: none; }
 
 /* 首屏：点云手套做背景，标题后方压暗 */
 .hero-bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-bg .still { opacity: 1; object-position: 72% 50%; }
-html.has3d:not(.hero-fallback) .hero-bg .still, html.hero-fallback #hero-canvas { display: none; }
+.hero-bg.drawn .still, html.hero-fallback #hero-canvas { display: none; }
+.dev-stage:not(.drawn) :is(.hots, .dev-hint) { display: none; }
+html.system-fallback .sys-stage { display: none; }
 .hero-bg::after { background: radial-gradient(40% 36% at 30% 50%, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 100%); pointer-events: none; }
 /* 左下、右下：和“联系我们 / 技术报告”同一套胶囊按钮，点了往下跳到设备 / 数据 */
 .corner { position: absolute; bottom: 40px; z-index: 2; display: inline-flex; align-items: center; gap: 12px; height: 48px; padding: 0 26px; border-radius: 999px;
@@ -21,13 +23,13 @@ html.has3d:not(.hero-fallback) .hero-bg .still, html.hero-fallback #hero-canvas 
 
 /* 三种模态：画面固定，滚一步换一层 */
 .sys { position: relative; }
-html.has3d .sys { height: 360vh; }
+html.has3d:where(:not(.system-fallback)) .sys { height: 360vh; }
 .sys-pin { display: grid; grid-template-columns: minmax(0, 1fr); }
-html.has3d .sys-pin { position: sticky; top: var(--header-height, 60px); height: calc(100vh - var(--header-height, 60px)); grid-template-columns: minmax(0, 1.3fr) minmax(340px, .85fr); overflow: hidden; }
+html.has3d:where(:not(.system-fallback)) .sys-pin { position: sticky; top: var(--header-height, 60px); height: calc(100vh - var(--header-height, 60px)); grid-template-columns: minmax(0, 1.3fr) minmax(340px, .85fr); overflow: hidden; }
 .sys-stage { position: relative; }
 .sys-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sys-side { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 72px var(--gut); max-width: 760px; margin: 0 auto; width: 100%; }
-html.has3d .sys-side { padding: 24px clamp(20px, 5vw, 80px) 24px 12px; max-width: none; }
+html.has3d:where(:not(.system-fallback)) .sys-side { padding: 24px clamp(20px, 5vw, 80px) 24px 12px; max-width: none; }
 .sys-h h2 { margin: 0; font-family: var(--head); font-weight: 500; font-size: clamp(30px, 2.9vw, 42px); line-height: 1.22; }
 .sys-h p { margin: 12px 0 0; color: var(--soft); font-size: 18px; }
 .sys-steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
@@ -47,22 +49,22 @@ html.has3d .sys-side { padding: 24px clamp(20px, 5vw, 80px) 24px 12px; max-width
   .zh .sys-steps li[data-step="3"] dd { border-top: 0; padding: 0 0 10px; text-align: left; }
 }
 .sys-steps .still { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-s); margin: 4px 0 14px; }
-html.has3d .sys-steps li { opacity: .42; }
-html.has3d .sys-steps li.on { opacity: 1; }
-html.has3d .sys-steps li.on::before { background: var(--blue); color: #fff; box-shadow: none; }
-html.has3d .sys-body { max-height: 0; overflow: hidden; transition: max-height .5s var(--ease); }
-html.has3d .sys-steps li.on .sys-body { max-height: 230px; }
+html.has3d:where(:not(.system-fallback)) .sys-steps li { opacity: .42; }
+html.has3d:where(:not(.system-fallback)) .sys-steps li.on { opacity: 1; }
+html.has3d:where(:not(.system-fallback)) .sys-steps li.on::before { background: var(--blue); color: #fff; box-shadow: none; }
+html.has3d:where(:not(.system-fallback)) .sys-body { max-height: 0; overflow: hidden; transition: max-height .5s var(--ease); }
+html.has3d:where(:not(.system-fallback)) .sys-steps li.on .sys-body { max-height: 230px; }
 .sys-stage { display: block; }
 html:not(.has3d) .sys-stage { padding: 72px var(--gut) 0; }
 .sys-radar { width: 250px; transition: width .6s var(--ease); }
-html.has3d .sys-radar { position: absolute; left: 4%; top: 4%; z-index: 2; }
+html.has3d:where(:not(.system-fallback)) .sys-radar { position: absolute; left: 4%; top: 4%; z-index: 2; }
 html:not(.has3d) .sys-radar { width: min(360px, 100%); margin: 0 auto; }
 .sys-radar h3 { margin: 0 0 4px; font-family: var(--head); font-weight: 500; font-size: 14px; color: var(--soft); }
 .sys-radar .radar { width: 100%; margin: 0; }
 .sys-radar .legend { margin: 6px 0 0; justify-content: flex-start; gap: 4px 16px; }
 .sys-radar .legend button { font-size: 12px; transition: opacity .4s; }
 .sys-radar .note { margin: 6px 0 0; text-align: left; font-size: 12px; }
-html.has3d .sys[data-step="4"] .sys-radar { width: 330px; }
+html.has3d:where(:not(.system-fallback)) .sys[data-step="4"] .sys-radar { width: 330px; }
 /* 第 5 步：四路数据一条时间轴 */
 .sys-tracks { position: absolute; left: 8%; right: 8%; bottom: 6%; display: grid; gap: 9px; opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .5s var(--ease); pointer-events: none; }
 .sys[data-step="4"] .sys-tracks { opacity: 1; transform: none; }
@@ -87,7 +89,7 @@ html.has3d .sys[data-step="4"] .sys-radar { width: 330px; }
 .dev-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 .dev-stage canvas:active { cursor: grabbing; }
 .dev-stage .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: none; }
-html:not(.has3d) .dev[data-cfg="p1"] .still[data-cfg="p1"], html:not(.has3d) .dev[data-cfg="ptv1"] .still[data-cfg="ptv1"], html:not(.has3d) .dev[data-cfg="ptve1"] .still[data-cfg="ptve1"] { display: block; }
+.dev[data-cfg="p1"] .dev-stage:not(.drawn) .still[data-cfg="p1"], .dev[data-cfg="ptv1"] .dev-stage:not(.drawn) .still[data-cfg="ptv1"], .dev[data-cfg="ptve1"] .dev-stage:not(.drawn) .still[data-cfg="ptve1"] { display: block; }
 .hots { position: absolute; inset: 0; pointer-events: none; }
 html:not(.has3d) .hots, html:not(.has3d) .dev-hint { display: none; }
 /* 按钮本身就是那个圆点（零尺寸的 button 在 Chrome 里不画子元素） */
@@ -152,19 +154,19 @@ html[data-still] .sys-radar { display: none; }
 html:not(.has3d) .sys-stage { order: 2; padding: 0 var(--gut) 72px; }
 
 /* 矮屏（如 1366 × 768）：固定区的右栏压紧，保证五步都在画面内 */
-html.has3d .sys-steps li { cursor: pointer; }
+html.has3d:where(:not(.system-fallback)) .sys-steps li { cursor: pointer; }
 @media (max-height: 820px) {
-  html.has3d .sys-side { gap: 12px; padding-top: 12px; padding-bottom: 12px; }
-  html.has3d .sys-h p { display: none; }
-  html.has3d .sys-steps li { padding-top: 7px; padding-bottom: 7px; }
-  html.has3d .sys-steps li::before { top: 7px; }
-  html.has3d .sys-steps h3 { font-size: 19px; line-height: 30px; }
-  html.has3d .sys-steps p { font-size: 16px; }
-  html.has3d .sys-steps dt, html.has3d .sys-steps dd { font-size: 14.5px; }
-  html.has3d .sys-steps dl { margin-top: 6px; }
-  html.has3d .sys-steps dt, html.has3d .sys-steps dd { padding: 4px 0; }
-  html.has3d .sys-radar { width: 200px; }
-  html.has3d .sys[data-step="4"] .sys-radar { width: 250px; }
+  html.has3d:where(:not(.system-fallback)) .sys-side { gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+  html.has3d:where(:not(.system-fallback)) .sys-h p { display: none; }
+  html.has3d:where(:not(.system-fallback)) .sys-steps li { padding-top: 7px; padding-bottom: 7px; }
+  html.has3d:where(:not(.system-fallback)) .sys-steps li::before { top: 7px; }
+  html.has3d:where(:not(.system-fallback)) .sys-steps h3 { font-size: 19px; line-height: 30px; }
+  html.has3d:where(:not(.system-fallback)) .sys-steps p { font-size: 16px; }
+  html.has3d:where(:not(.system-fallback)) .sys-steps dt, html.has3d:where(:not(.system-fallback)) .sys-steps dd { font-size: 14.5px; }
+  html.has3d:where(:not(.system-fallback)) .sys-steps dl { margin-top: 6px; }
+  html.has3d:where(:not(.system-fallback)) .sys-steps dt, html.has3d:where(:not(.system-fallback)) .sys-steps dd { padding: 4px 0; }
+  html.has3d:where(:not(.system-fallback)) .sys-radar { width: 200px; }
+  html.has3d:where(:not(.system-fallback)) .sys[data-step="4"] .sys-radar { width: 250px; }
 }
 
 /* 数据 = CoMaR：可交互接触图 */
@@ -225,7 +227,7 @@ html[data-still] .cm .seg-row, html[data-still] .cm .ctrl, html[data-still] .cm 
 .edge[data-stage="3"] .radar .axis { opacity: 1; }
 
 /* 第 5 步：真实时间戳。每路各自的频率、起点和抖动 */
-html.has3d .sys-steps li.on .sys-body { max-height: 380px; }
+html.has3d:where(:not(.system-fallback)) .sys-steps li.on .sys-body { max-height: 380px; }
 .tl { position: relative; display: grid; gap: 7px; margin: 12px 0 8px; padding: 10px 0 4px; }
 .tl-row { display: grid; grid-template-columns: 128px 54px minmax(0, 1fr); align-items: center; gap: 8px; font-size: 13px; color: var(--soft); }
 .tl-rate { color: var(--muted); text-align: right; }
@@ -357,16 +359,16 @@ html:not(.has3d) .edge-axes, html:not(.has3d) .edge-bg { display: none; }
 
 /* 手机也跑 3D（11-13）：四模态上图下文，画面固定在上半屏；文字压紧，只展开当前一步 */
 @media (max-width: 760px) {
-  html.has3d .sys-pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: 46vh minmax(0, 1fr); grid-template-rows: 46svh minmax(0, 1fr); }
-  html.has3d .sys-side { justify-content: flex-start; gap: 8px; padding: 10px 16px 12px; overflow: hidden; }
-  html.has3d .sys-h h2 { font-size: 24px; }
-  html.has3d .sys-h p { display: none; }
-  html.has3d .sys-steps li { padding: 6px 0 6px 38px; }
-  html.has3d .sys-steps li::before { top: 6px; width: 26px; height: 26px; font-size: 12px; }
-  html.has3d .sys-steps h3 { font-size: 17px; line-height: 26px; }
-  html.has3d .sys-steps p { font-size: 14px; }
-  html.has3d .sys-steps dt, html.has3d .sys-steps dd { font-size: 13px; padding: 4px 0; }
-  html.has3d .sys-steps li.on .sys-body { max-height: 260px; }
+  html.has3d:where(:not(.system-fallback)) .sys-pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: 46vh minmax(0, 1fr); grid-template-rows: 46svh minmax(0, 1fr); }
+  html.has3d:where(:not(.system-fallback)) .sys-side { justify-content: flex-start; gap: 8px; padding: 10px 16px 12px; overflow: hidden; }
+  html.has3d:where(:not(.system-fallback)) .sys-h h2 { font-size: 24px; }
+  html.has3d:where(:not(.system-fallback)) .sys-h p { display: none; }
+  html.has3d:where(:not(.system-fallback)) .sys-steps li { padding: 6px 0 6px 38px; }
+  html.has3d:where(:not(.system-fallback)) .sys-steps li::before { top: 6px; width: 26px; height: 26px; font-size: 12px; }
+  html.has3d:where(:not(.system-fallback)) .sys-steps h3 { font-size: 17px; line-height: 26px; }
+  html.has3d:where(:not(.system-fallback)) .sys-steps p { font-size: 14px; }
+  html.has3d:where(:not(.system-fallback)) .sys-steps dt, html.has3d:where(:not(.system-fallback)) .sys-steps dd { font-size: 13px; padding: 4px 0; }
+  html.has3d:where(:not(.system-fallback)) .sys-steps li.on .sys-body { max-height: 260px; }
   .tl-row { grid-template-columns: 96px 44px minmax(0, 1fr); font-size: 11px; }
   .edge-axes > span { font-size: 15px; }
 }
@@ -416,26 +418,26 @@ html.has3d .edge.edge3d .legend { display: none; }
 .dev-stage .hots, .dev-hint { z-index: 2; }
 
 /* 三种模态（11-21 B 批）：全屏，手在正中，数值做成左右两侧的工程图批注；标题在上，三步在下 */
-html.has3d .sys-pin { grid-template-columns: minmax(0, 1fr); }
-html.has3d .sys-stage { position: absolute; inset: 0; }
-html.has3d .sys-stage::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen;
+html.has3d:where(:not(.system-fallback)) .sys-pin { grid-template-columns: minmax(0, 1fr); }
+html.has3d:where(:not(.system-fallback)) .sys-stage { position: absolute; inset: 0; }
+html.has3d:where(:not(.system-fallback)) .sys-stage::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen;
   background: radial-gradient(42% 48% at 50% 52%, rgba(40, 110, 200, .14), rgba(0, 0, 0, 0) 70%), radial-gradient(circle, rgba(255, 255, 255, .07) 1px, transparent 1.5px) 0 0 / 32px 32px; }
-html.has3d .sys-stage canvas { cursor: grab; touch-action: pan-y; }
-html.has3d .sys-stage canvas:active { cursor: grabbing; }
-html.has3d .sys-side { position: absolute; inset: 0; padding: 0; max-width: none; display: block; pointer-events: none; z-index: 3; }
-html.has3d .sys-h { position: absolute; left: 50%; top: clamp(16px, 4vh, 44px); width: min(720px, 86%); transform: translateX(-50%); text-align: center; }
-html.has3d .sys-h h2 { font-size: clamp(28px, 2.6vw, 40px); }
-html.has3d .sys-h p:not(.sys-sub) { display: none; }
+html.has3d:where(:not(.system-fallback)) .sys-stage canvas { cursor: grab; touch-action: pan-y; }
+html.has3d:where(:not(.system-fallback)) .sys-stage canvas:active { cursor: grabbing; }
+html.has3d:where(:not(.system-fallback)) .sys-side { position: absolute; inset: 0; padding: 0; max-width: none; display: block; pointer-events: none; z-index: 3; }
+html.has3d:where(:not(.system-fallback)) .sys-h { position: absolute; left: 50%; top: clamp(16px, 4vh, 44px); width: min(720px, 86%); transform: translateX(-50%); text-align: center; }
+html.has3d:where(:not(.system-fallback)) .sys-h h2 { font-size: clamp(28px, 2.6vw, 40px); }
+html.has3d:where(:not(.system-fallback)) .sys-h p:not(.sys-sub) { display: none; }
 .sys-sub { margin: 10px 0 0; color: var(--soft); font-size: 16px; min-height: 1.6em; }
 html:not(.has3d) .sys-sub { display: none; }
-html.has3d .sys-steps { position: absolute; left: 50%; bottom: clamp(16px, 4vh, 40px); transform: translateX(-50%); display: flex; gap: 10px; pointer-events: auto; }
-html.has3d .sys-steps li { padding: 8px 20px 8px 46px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px var(--line-2); opacity: .6; }
-html.has3d .sys-steps li.on { opacity: 1; background: rgba(26, 116, 191, .22); box-shadow: inset 0 0 0 1px var(--blue-light); }
-html.has3d .sys-steps li::before { left: 8px; top: 50%; width: 28px; height: 28px; margin-top: -14px; font-size: 13px; }
-html.has3d .sys-steps h3 { font-size: 17px; line-height: 28px; white-space: nowrap; }
-html.has3d .sys-steps .sys-body, html.has3d .sys-steps li.on .sys-body { display: none; }
+html.has3d:where(:not(.system-fallback)) .sys-steps { position: absolute; left: 50%; bottom: clamp(16px, 4vh, 40px); transform: translateX(-50%); display: flex; gap: 10px; pointer-events: auto; }
+html.has3d:where(:not(.system-fallback)) .sys-steps li { padding: 8px 20px 8px 46px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px var(--line-2); opacity: .6; }
+html.has3d:where(:not(.system-fallback)) .sys-steps li.on { opacity: 1; background: rgba(26, 116, 191, .22); box-shadow: inset 0 0 0 1px var(--blue-light); }
+html.has3d:where(:not(.system-fallback)) .sys-steps li::before { left: 8px; top: 50%; width: 28px; height: 28px; margin-top: -14px; font-size: 13px; }
+html.has3d:where(:not(.system-fallback)) .sys-steps h3 { font-size: 17px; line-height: 28px; white-space: nowrap; }
+html.has3d:where(:not(.system-fallback)) .sys-steps .sys-body, html.has3d:where(:not(.system-fallback)) .sys-steps li.on .sys-body { display: none; }
 .sys-notes { display: none; }
-html.has3d .sys-notes { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+html.has3d:where(:not(.system-fallback)) .sys-notes { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .notes-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .notes-lines polyline { stroke: rgba(255, 255, 255, .6); stroke-width: 1; }
 .notes-lines circle { fill: none; stroke: #fff; stroke-width: 1.2; }
@@ -451,17 +453,17 @@ html.has3d .sys-notes { display: block; position: absolute; inset: 0; z-index: 2
 .note-lab b { font-family: var(--head); font-weight: 600; font-size: clamp(20px, 1.8vw, 28px); line-height: 1.15; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .note-lab em { grid-column: 2; font-style: normal; font-size: 13px; color: var(--soft); }
 .sys-zoom { display: none; }
-html.has3d .sys-zoom { display: flex; flex-direction: column; gap: 8px; position: absolute; right: clamp(16px, 2.4vw, 36px); bottom: clamp(16px, 4vh, 40px); z-index: 4; }
+html.has3d:where(:not(.system-fallback)) .sys-zoom { display: flex; flex-direction: column; gap: 8px; position: absolute; right: clamp(16px, 2.4vw, 36px); bottom: clamp(16px, 4vh, 40px); z-index: 4; }
 .sys-zoom button { width: 36px; height: 36px; border-radius: 50%; font-size: 18px; line-height: 1; color: #fff; background: rgba(0, 0, 0, .4); box-shadow: inset 0 0 0 1px var(--line-2); transition: background .2s; }
 .sys-zoom button:hover { background: rgba(26, 116, 191, .35); }
 .sys-hint { display: none; }
-html.has3d .sys-hint { display: block; position: absolute; left: clamp(16px, 2.4vw, 36px); bottom: clamp(20px, 4.4vh, 44px); z-index: 4; font-size: 12px; color: var(--muted); pointer-events: none; }
+html.has3d:where(:not(.system-fallback)) .sys-hint { display: block; position: absolute; left: clamp(16px, 2.4vw, 36px); bottom: clamp(20px, 4.4vh, 44px); z-index: 4; font-size: 12px; color: var(--muted); pointer-events: none; }
 @media (max-width: 760px) {
-  html.has3d .sys-steps li { padding: 6px 12px 6px 38px; }
-  html.has3d .sys-steps h3 { font-size: 14px; }
+  html.has3d:where(:not(.system-fallback)) .sys-steps li { padding: 6px 12px 6px 38px; }
+  html.has3d:where(:not(.system-fallback)) .sys-steps h3 { font-size: 14px; }
   .note-lab b { font-size: 17px; }
   .note-lab em { font-size: 11px; }
-  html.has3d .sys-hint { display: none; }
+  html.has3d:where(:not(.system-fallback)) .sys-hint { display: none; }
 }
 
 /* 数据区（11-21 D 批）：横版画框，3D 铺满；Ego 右上，左右腕相机在左下、右下；触觉热力画在 3D 手上 */
@@ -494,8 +496,8 @@ html[data-still] .sys-notes, html[data-still] .sys-zoom, html[data-still] .sys-h
 /* 11-21 晚：全站不用灰字、黑字和渐变字，一律白色；首屏四个按钮一排 */
 .grad, .title em, .page-title em, .dev-kpi b, .note-lab b { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: #fff !important; }
 .hero .comar-name strong { color: #65b5ff; }
-html.has3d .sys-steps li { opacity: 1 !important; }
-html.has3d .sys-steps li:not(.on) { background: rgba(255, 255, 255, .02); }
+html.has3d:where(:not(.system-fallback)) .sys-steps li { opacity: 1 !important; }
+html.has3d:where(:not(.system-fallback)) .sys-steps li:not(.on) { background: rgba(255, 255, 255, .02); }
 .edge-axes > span.on, .edge-tag, .edge-tag.on { opacity: 1; color: #fff; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; }
 .hero .actions .btn { margin: 0; }
@@ -530,10 +532,10 @@ html[data-edition="github-io"] { --header-height: 0px; }
 .note-lab em { font-size: 15px; color: #fff; }
 .notes-lines polyline { stroke: rgba(255, 255, 255, .75); }
 .sys-cm { display: none; }
-html.has3d .sys-cm { display: grid; grid-template-rows: auto 1fr auto auto; gap: 10px; position: absolute; z-index: 3; right: clamp(20px, 4vw, 64px); top: 50%;
+html.has3d:where(:not(.system-fallback)) .sys-cm { display: grid; grid-template-rows: auto 1fr auto auto; gap: 10px; position: absolute; z-index: 3; right: clamp(20px, 4vw, 64px); top: 50%;
   width: min(30vw, 420px); height: min(54vh, 460px); transform: translateY(-46%); padding: 18px 18px 14px; pointer-events: none;
   border: 1px solid rgba(255, 255, 255, .22); background: rgba(4, 8, 14, .55); opacity: 0; transition: opacity .5s; }
-html.has3d .sys[data-step="2"] .sys-cm { opacity: 1; }
+html.has3d:where(:not(.system-fallback)) .sys[data-step="2"] .sys-cm { opacity: 1; }
 .sys-cm .cm-head { display: flex; align-items: baseline; gap: 12px; color: #fff; }
 .sys-cm .cm-head b { font-family: var(--head); font-weight: 600; font-size: 20px; }
 .sys-cm .cm-sub { font: 12px/1.4 Consolas, "SFMono-Regular", monospace; color: #fff; }
@@ -542,7 +544,7 @@ html.has3d .sys[data-step="2"] .sys-cm { opacity: 1; }
 .sys-cm .cm-cols { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; font-size: 13px; color: #fff; }
 .sys-cm .cm-scale { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; font: 12px Consolas, monospace; color: #fff; }
 .sys-cm .cm-scale i { height: 6px; background: linear-gradient(90deg, #fde3d3, #f7b38e, #f08655, #eb6834, #c44b1c, #963312); }
-@media (max-width: 760px) { html.has3d .sys-cm { width: 62vw; height: 36vh; top: auto; bottom: 90px; transform: none; } }
+@media (max-width: 760px) { html.has3d:where(:not(.system-fallback)) .sys-cm { width: 62vw; height: 36vh; top: auto; bottom: 90px; transform: none; } }
 
 /* 数据区（11-21 晚）：相机画面可开可关 */
 .rp-stage .rp-camsw { top: calc(2.6% + 48px); }
@@ -563,12 +565,12 @@ html[data-shot] *, html[data-shot] *::before, html[data-shot] *::after { transit
 .cfg-pick button[aria-selected="true"] { border-bottom: 2px solid #1a74bf; }
 .cfg-pick button:hover { transform: none; border-bottom-color: #fff; }
 /* Contact Map：不要整框，只留标题和网格 */
-html.has3d .sys-cm { border: 0; background: transparent; }
+html.has3d:where(:not(.system-fallback)) .sys-cm { border: 0; background: transparent; }
 
 /* 评审第 1 轮（续）：编号、小字、提示放大；Contact Map 色标说明 */
 .note-lab .n { font-size: 14px; }
 .note-lab em { font-size: 18px; }
-html.has3d .sys-hint, .dev-hint, .rp-stage .cm-hint { font-size: 14px; }
+html.has3d:where(:not(.system-fallback)) .sys-hint, .dev-hint, .rp-stage .cm-hint { font-size: 14px; }
 .sys-cm .cm-scale { grid-template-columns: auto 1fr auto; row-gap: 4px; }
 .sys-cm .cm-scale em { grid-column: 1 / -1; font: 12px/1.4 var(--sans); font-style: normal; color: #fff; }
 
