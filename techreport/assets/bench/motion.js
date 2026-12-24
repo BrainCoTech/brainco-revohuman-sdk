@@ -73,10 +73,10 @@ function mortar(node){
   inner.material.vertexColors=true;
   // A short local occlusion falloff reveals where the tool touches the bowl.
   const tint=inner.geometry.attributes.color;
-  node.userData.shade=(x,y,z)=>{
+  const shade=(x,y,z)=>{
     for(let i=0;i<pos.count;i++){
       const d2=(pos.getX(i)-x)**2+(pos.getY(i)-y)**2+(pos.getZ(i)-z)**2;
-      const tone=shades[i*3]*(1-.87*Math.exp(-Math.max(0,d2-.00765**2)/.00010));
+      const tone=shades[i*3]*(1-.87*Math.exp(-Math.max(0,d2-pestleSize.tipRadius**2)/.00010));
       tint.setXYZ(i,tone,tone,tone);
     }
     tint.needsUpdate=true;
@@ -100,10 +100,12 @@ function mortar(node){
   const ao=add(node,new T.PlaneGeometry(.19,.19),new T.MeshBasicMaterial({map:new T.CanvasTexture(shadow),
     transparent:true,opacity:.88,depthWrite:false}),0,0,-half+.00003);
   ao.renderOrder=2;
+  return {radius,half,depth,shade};
 }
+const pestleSize={tipRadius:.00765,halfLength:.04185};
 function pestle(node){
   // Restore the cylindrical grip of the original physical lab model.
-  const shaft=new T.CapsuleGeometry(.00765,.0837,28,96);
+  const shaft=new T.CapsuleGeometry(pestleSize.tipRadius,2*pestleSize.halfLength,28,96);
   const stick=add(node,shaft,material(0xd8c6a8,.08,.42),0,0,0);
   stick.rotation.x=Math.PI/2;
 }
@@ -128,10 +130,15 @@ function grindingFrame(record,center,az,el){
   return [hi-lo,top-bottom];
 }
 
-async function prop(scene,o,read,lab){
-  const node=group(scene),poses=read(o.pose);
+async function prop(scene,o,record,lab){
+  const node=group(scene),poses=record.read(o.pose);
+  let powder;
   if(lab){
-    if(o.asset==='mortar')mortar(node);else pestle(node);
+    if(o.asset==='mortar'){
+      const cavity=mortar(node);
+      const {addPowder}=await import('./powder.js');
+      powder=addPowder(node,record,cavity,pestleSize);
+    }else pestle(node);
   }else if(o.asset==='prim:disc'){
     cylinder(node,.0625,.006,0,material(0x9c9185,.24,.5));
   }else{
@@ -148,13 +155,13 @@ async function prop(scene,o,read,lab){
     axes.scale.setScalar(o.scale);
     axes.quaternion.setFromRotationMatrix(new T.Matrix4().set(...o.fix[0],0,...o.fix[1],0,...o.fix[2],0,0,0,0,1));
   }
-  return frame=>{position(node,poses,frame);return node;};
+  return frame=>{position(node,poses,frame);powder?.(frame);};
 }
 
 export async function buildReplay(name,onContact){
   const [rig,record]=await Promise.all([readFile('rig'),readFile(name==='lab'?'grinding':name)]);
   const lab=name==='lab',scene=new T.Group();
-  const props=await Promise.all(record.objects.map(o=>prop(scene,o,record.read,lab)));
+  const props=await Promise.all(record.objects.map(o=>prop(scene,o,record,lab)));
   const parts=rig.parts.map(([j,key,p,t])=>[j,geometry(rig.read(p),rig.read(t,Uint16Array)),finishes[key]]);
   const faces=rig.read(rig.faces,Uint16Array);
   const hands=record.hands.map((h,side)=>{
@@ -235,7 +242,7 @@ export async function buildReplay(name,onContact){
   let last=-1;
   const center=lab?v(-.147,.026,.06):v(.59,.08,.035);
   return {scene,lightTarget:true,center,
-    yaw:lab?3.76:-Math.PI/2,elevation:lab?.405:.72,
+    yaw:lab?3.66:-Math.PI/2,elevation:lab?.94:.72,
     fit(aspect,yaw,pitch){
       if(lab){
         const [width,height]=grindingFrame(record,center,this.yaw+yaw,this.elevation+pitch);
@@ -248,11 +255,6 @@ export async function buildReplay(name,onContact){
       if(frame===last)return;
       last=frame;
       hands.forEach(play=>play(frame));
-      if(lab){
-        const bowl=props[0](frame),tool=props[1](frame);
-        const head=v(0,0,-.04185).applyQuaternion(tool.quaternion).add(tool.position)
-          .sub(bowl.position).applyQuaternion(bowl.quaternion.clone().invert());
-        bowl.userData.shade(head.x,head.y,head.z);
-      }else props.forEach(play=>play(frame));
+      props.forEach(play=>play(frame));
     }};
 }
