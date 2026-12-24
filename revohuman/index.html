@@ -859,6 +859,8 @@ html.has3d:where(:not(.system-fallback)) .sys-hint, .dev-hint, .rp-stage .cm-hin
 #data .rp .ctrl[hidden] { display: none; }
 #data .ctrl .rp-meta { flex: 0 1 auto; color: #fff; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #data .facts { display: none; }
+#rp-note { display: block; margin: 12px auto 0; color: #b8c2ce; font-size: clamp(12px, 1vw, 13px); line-height: 1.5; text-align: center; text-wrap: balance; }
+#rp-note ~ .sec-f { margin-top: 26px; }
 @media (max-width: 760px) {
   #data .rp-stage { height: auto; aspect-ratio: 4 / 5; }
   #data .rp-bar .tasks { flex-wrap: wrap; }
@@ -1188,7 +1190,7 @@ html[data-still] .hero-hint { display: none !important; }
         <p>The <em>CoMaR</em> dataset records where both hands touch and how hard, frame by frame, on the glove surface.</p>
         <p class="sec-note">Four clips, all captured with RevoHuman</p>
       </header>
-      <div class="rp in" id="rp" data-mode="map">
+      <div class="rp in" id="rp" role="group" aria-label="Replay" aria-describedby="rp-note" data-mode="map">
         <div class="rp-bar">
           <b><span>Replay</span> · <span class="rp-task">Chemistry lab: grinding</span></b>
           <div class="tasks" role="group" aria-label="Choose a task">
@@ -1224,6 +1226,7 @@ html[data-still] .hero-hint { display: none !important; }
           <span class="rp-meta">Real recording · scene frame, z up · tactile at one site</span>
         </div>
       </div>
+      <small id="rp-note">Not autonomous AI control; no personal data collected.</small>
       <div class="facts in">
         <div><b>3</b><span>Modalities</span></div>
         <div><b>482</b><span>Taxels per frame, both hands</span></div>

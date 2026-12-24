@@ -661,6 +661,8 @@ html.has3d:where(:not(.system-fallback)) .sys-hint, .dev-hint, .rp-stage .cm-hin
 #data .rp .ctrl[hidden] { display: none; }
 #data .ctrl .rp-meta { flex: 0 1 auto; color: #fff; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #data .facts { display: none; }
+#rp-note { display: block; margin: 12px auto 0; color: #b8c2ce; font-size: clamp(12px, 1vw, 13px); line-height: 1.5; text-align: center; text-wrap: balance; }
+#rp-note ~ .sec-f { margin-top: 26px; }
 @media (max-width: 760px) {
   #data .rp-stage { height: auto; aspect-ratio: 4 / 5; }
   #data .rp-bar .tasks { flex-wrap: wrap; }
