@@ -3090,8 +3090,14 @@ html,body{background:#000}
     --sub:#b6b6bc;
     --rule:#2b2b2e;
     --tangerine:#ff8b50;
-    --small:clamp(.78125rem,3.25vw,.875rem);
-    --note:clamp(.84375rem,3.5vw,.9375rem);
+    --small:clamp(.75rem,3vw,.8125rem);
+    --note:clamp(.78125rem,3.2vw,.84375rem);
+    --phone-ui:clamp(.8125rem,3.3vw,.875rem);
+    --phone-body:clamp(.875rem,3.15vw,.9375rem);
+    --phone-section:clamp(1.0625rem,4.625vw,1.375rem);
+    --phone-subhead:clamp(.9375rem,3.95vw,1.0625rem);
+    --phone-figure:clamp(.875rem,3.7vw,1rem);
+    --phone-value:clamp(1.25rem,5.5vw,1.625rem);
     scroll-behavior:auto;
     scroll-padding-top:calc(var(--top) + var(--bar) + 16px);
     text-size-adjust:100%;
@@ -3113,14 +3119,14 @@ html,body{background:#000}
     transform:scaleX(var(--read-progress,0));transform-origin:left center;pointer-events:none
   }
   header.nav .nav-brand {
-    display:flex;align-items:center;min-height:var(--tap);font:650 clamp(13px,3.38vw,16px)/1.12 var(--sans);
+    display:flex;align-items:center;min-height:var(--tap);font:650 var(--small)/1.12 var(--sans);
     letter-spacing:-.035em;color:#f6f6f7
   }
   header.nav .nav-brand span {display:inline;font-size:1em;padding:0 .23em;color:#98989e}
   header.nav .nav-right {position:static;gap:4px}
   header.nav .pill {
     position:relative;isolation:isolate;min-width:44px;height:44px;padding:0 clamp(9px,2.3vw,14px);
-    font:575 clamp(12.5px,3.25vw,14px)/1 var(--sans);letter-spacing:-.023em;gap:4px;white-space:nowrap
+    font:575 var(--small)/1 var(--sans);letter-spacing:-.023em;gap:4px;white-space:nowrap
   }
   header.nav .pill:is(.out,.solid),header.nav .pill:is(.out,.solid):hover,
   .report-visuals header.nav #nav-tldr[aria-pressed="true"] {background:none;box-shadow:none;border:0}
@@ -3140,9 +3146,9 @@ html,body{background:#000}
     max-height:calc(100dvh - var(--top) - var(--bar) - 22px - env(safe-area-inset-bottom));
     overflow-y:auto;overscroll-behavior:contain;box-shadow:0 14px 42px #0009;pointer-events:auto
   }
-  .nav .explore-menu a,.reader #toc nav a {display:flex;align-items:center;padding:10px 14px;min-height:46px;font:500 .9rem/1.36 var(--sans);color:#e5e5e8;letter-spacing:-.012em}
+  .nav .explore-menu a,.reader #toc nav a {display:flex;align-items:center;padding:10px 14px;min-height:46px;font:500 var(--phone-ui)/1.36 var(--sans);color:#e5e5e8;letter-spacing:-.012em}
   .nav .explore-menu hr {margin-block:2px;background:var(--rule)}
-  .reader #toc nav a span {padding:0;color:#acacb2;font:550 .82rem/1.25 var(--sans);flex-basis:20px}
+  .reader #toc nav a span {padding:0;color:#acacb2;font:550 var(--small)/1.25 var(--sans);flex-basis:20px}
   .reader #toc nav a.active,.nav .explore-menu a:active,.reader #toc nav a:active {background:#ff7c3217;color:#fff}
   .reader #toc nav a.active span {color:var(--tangerine)}
   body.mobile-reader #reader.opening{animation:none}
@@ -3153,25 +3159,25 @@ html,body{background:#000}
   }
   .mobile-reader.in-text #reader > #toc {visibility:visible}
   .mobile-reader.in-text header.nav .nav-brand {visibility:hidden}
-  .mobile-reader #toc .toc-toggle {display:inline-flex;align-items:center;justify-content:start;gap:6px;height:44px;pointer-events:auto;padding:0 3px;background:none;font:610 clamp(13.5px,3.55vw,15px)/1 var(--sans);letter-spacing:-.025em;color:#fff}
+  .mobile-reader #toc .toc-toggle {display:inline-flex;align-items:center;justify-content:start;gap:6px;height:44px;pointer-events:auto;padding:0 3px;background:none;font:610 var(--phone-ui)/1 var(--sans);letter-spacing:-.025em;color:#fff}
   .mobile-reader #toc .toc-toggle span {font-size:.79em;color:var(--tangerine);transition:transform .2s}
   .mobile-reader #toc.open .toc-toggle span {transform:rotate(180deg)}
   .mobile-reader #toc:not(.open) nav {display:none}
   .mobile-reader #toc.open nav {right:auto;left:max(8px,env(safe-area-inset-left));animation:mobile-pop .16s ease-out}
   @keyframes mobile-pop {from{opacity:.5;transform:translateY(-5px)}to{opacity:1;transform:none}}
 
-  /* A taller mark, the original hand, and one quiet group of links. */
+  /* Keep the title compact without scaling the full-bleed pixel hand. */
   .ov.hx2 .hero-copy {
     min-height:100svh;justify-content:center;
     padding:calc(var(--top) + var(--bar)) 10px 58px
   }
-  .ov.hx2 .hero-copy .mark {font-size:min(19.25vw,102px);padding-bottom:.08em;animation-duration:.78s}
+  .ov.hx2 .hero-copy .mark {font-size:min(14.4vw,5rem);padding-bottom:.08em;animation-duration:.78s}
   .ov.hx2 .mark span {animation-duration:.7s;animation-delay:calc(var(--i) * 45ms)}
-  .ov.hx2 .hero-copy .hero-lede {font-size:clamp(17px,4.7vw,23px)!important;line-height:1.2;letter-spacing:-.025em;margin:14px auto 0;animation:mk-fade .5s ease .2s both}
-  .ov.hx2 .hero-meta {max-width:100%;font:500 clamp(10.5px,2.8vw,12px)/1.45 var(--sans);letter-spacing:.055em;color:#c1c1c6;margin:12px 0 0;animation:mk-fade .5s ease .3s both}
-  .ov.hx2 .hero-links {margin-top:clamp(22px,3svh,28px);gap:clamp(6px,1.9vw,12px);animation:mk-fade .5s ease .37s both}
-  .hero-links a {font:535 clamp(12.5px,3.4vw,14px)/1.1 var(--sans);letter-spacing:-.016em;min-height:44px;gap:5px;padding-inline:clamp(10px,3vw,17px);border-color:#ffffff3d;background:#0c0c0ee6;white-space:nowrap}
-  .hero-links svg {width:14px;height:14px;color:#bcbcc1}
+  .ov.hx2 .hero-copy .hero-lede {font-size:clamp(.875rem,3.86vw,1.125rem)!important;line-height:1.2;letter-spacing:-.025em;margin:11px auto 0;animation:mk-fade .5s ease .2s both}
+  .ov.hx2 .hero-meta {max-width:100%;font:500 clamp(.625rem,2.56vw,.6875rem)/1.45 var(--sans);letter-spacing:.055em;color:#c1c1c6;margin:10px 0 0;animation:mk-fade .5s ease .3s both}
+  .ov.hx2 .hero-links {margin-top:clamp(18px,2.5svh,24px);gap:clamp(6px,1.9vw,12px);animation:mk-fade .5s ease .37s both}
+  .hero-links a {font:535 var(--small)/1.1 var(--sans);letter-spacing:-.016em;min-height:44px;gap:5px;padding-inline:clamp(10px,3vw,17px);border-color:#ffffff3d;background:#0c0c0ee6;white-space:nowrap}
+  .hero-links svg {width:13px;height:13px;color:#bcbcc1}
   .ov.hx2 .hero-ascii {
     --fs:max(calc((100svh - var(--bar) - var(--top)) / 85),1.36vw);
     right:50%;transform:translateX(50%);bottom:0;letter-spacing:clamp(-.08em,calc(1.23vw - .55em),.235em);
@@ -3202,21 +3208,21 @@ html,body{background:#000}
   #report.report-intro {padding:clamp(28px,4.75svh,46px) 0 36px!important;background:#080809!important}
   #report .wrap,#cite .wrap,footer.foot .wrap {padding-inline:var(--l) var(--r);max-width:738px;margin-inline:auto}
   #report .ri-head {text-align:left}
-  #report .ri-head h2 {font:640 clamp(1.3rem,5.5vw,1.86rem)/1.18 var(--sans)!important;letter-spacing:-.035em;color:#f5f5f6;text-wrap:balance}
-  #report p {font:400 clamp(.90625rem,3.78vw,1rem)/1.53 var(--sans);letter-spacing:-.01em;color:var(--sub);margin:15px 0 0}
+  #report .ri-head h2 {font:640 var(--phone-section)/1.23 var(--sans)!important;letter-spacing:-.035em;color:#f5f5f6;text-wrap:balance}
+  #report .ri-head p {font:400 var(--phone-ui)/1.55 var(--sans)!important;letter-spacing:-.01em;color:var(--sub);margin:15px 0 0}
   #report .ri-pdf {position:static;display:inline-flex;min-width:82px;min-height:44px;justify-content:center;gap:7px;margin:14px 0 0;height:auto;background:#19191b;border-radius:24px}
-  #report .ri-pdf span {font:600 .875rem/1 var(--sans);letter-spacing:0}
+  #report .ri-pdf span {font:600 var(--phone-ui)/1 var(--sans);letter-spacing:0}
   #report .ri-pdf svg {color:var(--tangerine)}
   #report .ch-index {background:none;margin-top:24px;border-radius:0;padding:0;gap:0;grid-template-columns:1fr;border-top:1px solid var(--rule)}
   #report .ch-index li {border-bottom:1px solid var(--rule)}
-  #report .ch-index a {grid-template-columns:25px minmax(0,1fr) 14px;align-items:baseline;gap:10px;min-height:55px;padding:16px 1px;border-radius:0}
-  #report .ch-index a span {color:var(--tangerine);font-size:.8375rem;letter-spacing:.01em}
-  #report .ch-index a b {font:530 clamp(.908rem,3.8vw,1rem)/1.35 var(--sans);letter-spacing:-.016em}
-  #report .ch-index a::after {align-self:center;font-size:20px;color:#afafb3}
+  #report .ch-index a {grid-template-columns:22px minmax(0,1fr) 14px;align-items:baseline;gap:8px;min-height:48px;padding:13px 1px;border-radius:0}
+  #report .ch-index a span {color:var(--tangerine);font-size:var(--small);letter-spacing:.01em}
+  #report .ch-index a b {font:530 var(--phone-ui)/1.35 var(--sans);letter-spacing:-.016em}
+  #report .ch-index a::after {align-self:center;font-size:17px;color:#afafb3}
   #report .ch-index a:active {background:#ffffff0c}
   #report .gate {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:28px 0 0}
   #report .gate #report-open,#report .gate #report-tldr,.reader-end #report-close {
-    font:570 clamp(.84375rem,3.52vw,.9375rem)/1.25 var(--sans);letter-spacing:-.018em;padding:0 clamp(13px,4vw,22px);height:46px;gap:6px;background:#202023;color:#f4f4f6
+    font:570 var(--note)/1.25 var(--sans);letter-spacing:-.018em;padding:0 clamp(13px,4vw,22px);height:46px;gap:6px;background:#202023;color:#f4f4f6
   }
   #report .gate #report-tldr[aria-pressed=true], #report .gate:not(.open) #report-open {background:#ff803f;color:#170d05}
   #report .gate .chev {margin-left:0;flex:none}
@@ -3231,20 +3237,20 @@ html,body{background:#000}
     margin-inline:auto;padding:0 var(--r) 42px var(--l);
   }
   #reader.reader.collapsed {display:none}
-  #reader #content {max-width:none;width:100%;min-width:0;margin:0;font:400 clamp(.9375rem,4vw,1rem)/1.64 var(--serif);color:#dedbd6;overflow-wrap:break-word}
-  #content section {margin:38px 0 0;padding:35px 0 0;border-color:var(--rule)}
+  #reader #content {max-width:none;width:100%;min-width:0;margin:0;font:400 var(--phone-body)/1.62 var(--serif);color:#dedbd6;overflow-wrap:break-word}
+  #content section {margin:32px 0 0;padding:30px 0 0;border-color:var(--rule)}
   #content section:first-child {margin:0;padding:36px 0 0}
   #content > section > h2, body.report-visuals #reader #content > section > h2 {
-    display:flex;align-items:baseline;gap:12px;margin:0 0 20px;
-    color:#f2f2f4;font:625 clamp(1.31rem,5.72vw,1.625rem)/1.16 var(--sans);
+    display:flex;align-items:baseline;gap:10px;margin:0 0 16px;
+    color:#f2f2f4;font:625 var(--phone-section)/1.22 var(--sans);
     letter-spacing:-.036em;text-wrap:balance;hyphens:none;overflow-wrap:anywhere
   }
   #reader #content > section > h2 .section-number,body.report-visuals #reader #content > section > h2 .section-number {
-    font:585 .84rem/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--tangerine);letter-spacing:0
+    font:585 var(--small)/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--tangerine);letter-spacing:0
   }
   #content > section > h3,body.report-visuals #reader #content > section > h3.visual-title {
-    font:630 clamp(1.09rem,4.55vw,1.28rem)/1.27 var(--sans);color:#f1f1f3;letter-spacing:-.028em;
-    margin:31px 0 12px;text-wrap:pretty
+    font:630 var(--phone-subhead)/1.27 var(--sans);color:#f1f1f3;letter-spacing:-.028em;
+    margin:26px 0 10px;text-wrap:pretty
   }
   #content section > :is(p,ul,ol),#content details > p,#content .physics p {text-align:left;hyphens:none;-webkit-hyphens:none;text-wrap:pretty;overflow-wrap:anywhere}
   #content section > p:not(.appendix-link),#content details p {margin-bottom:1.02em}
@@ -3254,7 +3260,7 @@ html,body{background:#000}
   #content section > :is(p,ul,ol) :is(sub,sup),#content details p :is(sub,sup) {line-height:0}
   #content details.full {margin:18px 0 24px;border-block:1px solid var(--rule)}
   #content .physics {border:0}
-  #content details.full > summary {width:100%;gap:12px;min-height:52px;line-height:1.4;padding:12px 3px;color:#e5e5e8;font-size:.89rem;letter-spacing:-.012em}
+  #content details.full > summary {width:100%;gap:12px;min-height:52px;line-height:1.4;padding:12px 3px;color:#e5e5e8;font-size:var(--phone-ui);letter-spacing:-.012em}
   #content details.full > summary::before {flex:none;color:var(--tangerine)}
   #content details.full[open] > summary {color:var(--tangerine)}
   #content details.full[open] > :last-child {margin-bottom:18px}
@@ -3274,17 +3280,17 @@ html,body{background:#000}
   body.report-visuals #reader #content > section > h2 {padding-top:24px;margin-bottom:0}
   body.report-visuals #reader #content > section > :is(figure,.table-scroll,.status) {margin-top:26px;margin-bottom:0}
   body.report-visuals #reader #content > section > .titled-visual {margin-top:14px}
-  #content #references .refs {font-size:.94rem;line-height:1.55;padding-left:1.65em}
+  #content #references .refs {font-size:var(--phone-ui);line-height:1.55;padding-left:1.65em}
   #content #references .refs > li {padding-left:.2em;margin-bottom:1.08em;overflow-wrap:anywhere}
-  #content #references .refs > li::marker {font:550 .8125rem var(--sans);font-variant-numeric:tabular-nums;color:var(--tangerine)}
+  #content #references .refs > li::marker {font:550 var(--small) var(--sans);font-variant-numeric:tabular-nums;color:var(--tangerine)}
   .reader-end {padding:0 var(--r) 46px var(--l)}
   #cite.cite {padding:44px 0 32px;text-align:left}
-  #cite .cite-side h2 {font:630 1.48rem/1.18 var(--sans);letter-spacing:-.032em}
-  #cite p.who {font:400 .93rem/1.52 var(--sans);margin:12px 0 0;color:var(--sub)}
+  #cite .cite-side h2 {font:630 var(--phone-section)/1.18 var(--sans);letter-spacing:-.032em}
+  #cite p.who {font:400 var(--phone-ui)/1.52 var(--sans)!important;margin:12px 0 0;color:var(--sub)}
   #cite .bib {position:relative;padding:58px 16px 18px;margin-top:21px;overflow:visible;border-radius:16px;background:#141416}
-  #cite .bib code {display:block;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font:400 .83rem/1.65 ui-monospace,Consolas,monospace;color:#d9d9de}
-  #cite .bib #bib-copy {top:8px;right:10px;min-height:44px;min-width:70px;font-weight:550;font-size:.875rem;border-radius:22px;background:#252528}
-  footer.foot {font-size:.8125rem;color:#b6b6ba;padding:22px 0 calc(24px + env(safe-area-inset-bottom))}
+  #cite .bib code {display:block;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font:400 var(--note)/1.65 ui-monospace,Consolas,monospace;color:#d9d9de}
+  #cite .bib #bib-copy {top:8px;right:10px;min-height:44px;min-width:70px;font-weight:550;font-size:var(--phone-ui);border-radius:22px;background:#252528}
+  footer.foot {font-size:var(--small);color:#b6b6ba;padding:22px 0 calc(24px + env(safe-area-inset-bottom))}
   .foot .wrap {display:flex;flex-wrap:wrap;gap:7px;justify-content:space-between}
 }
 @media screen and (max-width:399px) {
@@ -3295,21 +3301,23 @@ html,body{background:#000}
 }
 @media screen and (max-width:371px) {
   header.nav {padding-left:11px;padding-right:7px}
-  header.nav .nav-brand {display:block;padding-top:6px;font-size:13px;line-height:1.2}
-  header.nav .nav-brand span {display:block;height:0;font-size:0}
   header.nav .pill {padding-inline:7px}
   header.nav .pill-explore {padding-inline:3px}
   .mobile-reader #reader > #toc {padding-left:7px}
-  .mobile-reader #toc .toc-toggle {gap:4px;font-size:13.5px}
+  .mobile-reader #toc .toc-toggle {gap:4px}
   .ov.hx2 .hero-copy {padding-inline:8px}
   .hero-links a {padding-inline:9px}
-  #report .gate #report-open,#report .gate #report-tldr {font-size:.84375rem;gap:5px;padding-inline:10px}
+  #report .gate #report-open,#report .gate #report-tldr {gap:5px;padding-inline:10px}
+}
+@media screen and (max-width:339px) {
+  header.nav .nav-brand {display:block;padding-top:8px;line-height:1.2}
+  header.nav .nav-brand span {display:block;height:0;font-size:0}
 }
 @media screen and (max-height:560px) and (max-width:900px), screen and (max-height:520px) and (max-width:1024px) and (pointer:coarse) {
   :root {--bar:48px}
   .ov.hx2 .hero-copy {min-height:max(315px,100svh);justify-content:center;padding:62px 10px 52px}
-  .ov.hx2 .hero-copy .mark {font-size:min(16vw,20svh)}
-  .ov.hx2 .hero-copy .hero-lede {margin-top:10px;font-size:clamp(18px,3.4vw,23px)!important}
+  .ov.hx2 .hero-copy .mark {font-size:min(14.4vw,14.5svh,4.25rem)}
+  .ov.hx2 .hero-copy .hero-lede {margin-top:10px;font-size:clamp(.875rem,4svh,1.0625rem)!important}
   .ov.hx2 .hero-meta {margin-top:8px}
   .ov.hx2 .hero-links {margin-top:14px}
   .ov.hx2 .hero-next {bottom:6px}
@@ -3327,11 +3335,13 @@ html,body{background:#000}
 /* Long math, hardware specifications, comparisons and appendix values. */
 @media screen and (max-width:900px),screen and (max-width:1024px) and (max-height:520px) and (pointer:coarse) {
   #content .equation {
-    font-size:clamp(1.08rem,4.85vw,1.28rem);line-height:1.8;
+    font-size:clamp(.9375rem,4vw,1.0625rem);line-height:1.8;
     margin:14px 0 21px;padding:13px 2px;overflow-wrap:normal;
     overscroll-behavior-x:contain;font-variant-numeric:lining-nums
   }
-  #content .kinematics {gap:clamp(3px,1.3vw,9px);font-size:clamp(.96rem,4.67vw,1.26rem);min-height:0}
+  #content .law {font-size:var(--phone-subhead)}
+  #content .equation :is(sub,sup),#content #fig-transfer sub {font-size:max(.5625rem,.65em)}
+  #content .kinematics {gap:clamp(3px,1.3vw,9px);font-size:clamp(.90625rem,4vw,1.0625rem);min-height:0}
   #content .kinematics > span {flex:none}
   #content .kinematics .matrix {min-width:max-content;padding:5px 8px;gap:4px}
   #content .kinematics .matrix::before,#content .kinematics .matrix::after {width:5px}
@@ -3347,11 +3357,11 @@ html,body{background:#000}
   #content .table-scroll :is(th,td):last-child {padding-right:0}
   #content .table-scroll thead th {font-size:var(--small);font-weight:600;line-height:1.34;vertical-align:bottom;border-color:#636368}
   #content .table-scroll tbody th {font-weight:570}
-  #content .notation td:first-child {font-size:1.06rem;padding-right:12px;white-space:normal}
+  #content .notation td:first-child {font-size:var(--phone-subhead);padding-right:12px;white-space:normal}
   #content .notation td:first-child :is(sup,sub) {line-height:0}
   #content .table-scroll .notation tr td:nth-child(2) {padding-left:0}
-  #content #appendix-a .table-scroll table {font-size:clamp(.82rem,3.52vw,.95rem);line-height:1.38}
-  #content #appendix-a .table-scroll thead th {font-size:clamp(.775rem,3.32vw,.875rem);line-height:1.34}
+  #content #appendix-a .table-scroll table {font-size:var(--note);line-height:1.38}
+  #content #appendix-a .table-scroll thead th {font-size:var(--small);line-height:1.34}
   #appendix-a .table-scroll :is(td,th):not(:first-child) {text-align:right}
   #appendix-a .table-scroll td {white-space:nowrap}
   #appendix-a #appendix-a2+.table-scroll :is(td,th):nth-last-child(3),
@@ -3375,7 +3385,7 @@ html,body{background:#000}
     display:grid;gap:13px;grid-template-columns:32% minmax(0,1fr);align-items:baseline;
     border:0;margin:0;padding:0;font-size:var(--note);text-align:left;letter-spacing:-.01em;white-space:normal
   }
-  #content .grouped tbody tr th {color:#f4f4f6;font-size:1.05rem;line-height:1.31;letter-spacing:-.018em;font-weight:620}
+  #content .grouped tbody tr th {color:#f4f4f6;font-size:var(--phone-figure);line-height:1.31;letter-spacing:-.018em;font-weight:620}
   #content .grouped tbody tr :is(td,th)::before {
     content:attr(data-column);font:500 var(--small)/1.4 var(--sans);
     overflow-wrap:normal;color:var(--sub);letter-spacing:-.016em
@@ -3388,16 +3398,16 @@ html,body{background:#000}
   #content #appendix-a .table-scroll th:first-child {padding-left:0}
   #content #appendix-a .table-scroll :is(th,td):last-child {padding-right:0}
   #content #appendix-a .grouped tbody tr :is(td,th) {grid-template-columns:minmax(0,1fr) auto;align-items:baseline;padding:0}
-  #content #appendix-a .grouped tbody tr th {display:block;font-size:.96rem;margin-bottom:2px}
+  #content #appendix-a .grouped tbody tr th {display:block;font-size:var(--phone-ui);margin-bottom:2px}
   #content #appendix-a .grouped tbody tr th::before {display:block;margin-bottom:5px}
-  #content #appendix-a .grouped tr td {text-align:right;font-weight:550;font-size:.96rem}
-  #content #appendix-a .grouped tr td::before {text-align:left;font-size:.9rem}
+  #content #appendix-a .grouped tr td {text-align:right;font-weight:550;font-size:var(--phone-ui)}
+  #content #appendix-a .grouped tr td::before {text-align:left;font-size:var(--note)}
   #content .board table {display:block}
   #content .board tbody {display:grid;gap:0}
   #content .board tbody tr {
     display:block;border-top:1px solid #444446;border-radius:0;background:none;padding:17px 0 19px
   }
-  #content .board tbody th {font:610 1.12rem/1.36 var(--sans);letter-spacing:-.022em;padding:0 0 10px}
+  #content .board tbody th {font:610 var(--phone-subhead)/1.36 var(--sans);letter-spacing:-.022em;padding:0 0 10px}
   #content .board tbody td {
     display:grid;align-items:center;grid-template-columns:10px minmax(0,1fr) auto;gap:4px 9px;
     padding:10px 0;border-top:1px solid var(--rule);text-align:left;letter-spacing:-.015em;line-height:1.3
@@ -3407,11 +3417,11 @@ html,body{background:#000}
   }
   #content .board tbody td i {grid-column:1;grid-row:1;margin:0;width:9px;height:9px;float:none}
   #content .board tbody td b {
-    grid-column:3;grid-row:1;font:600 clamp(1.05rem,4.8vw,1.28rem)/1.25 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.03em
+    grid-column:3;grid-row:1;font:600 var(--phone-subhead)/1.25 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.03em
   }
   #content .board tbody td span {grid-column:2/-1;grid-row:2;font:400 var(--small)/1.4 var(--sans);margin:0}
   #content .board tbody td span.ink-w {color:var(--sub)!important}
-  #content .board .key {font-size:.88rem;gap:20px;padding-top:14px;border-top:1px solid #424246;margin-top:0}
+  #content .board .key {font-size:var(--note);gap:20px;padding-top:14px;border-top:1px solid #424246;margin-top:0}
   #content .board tr.us .rh {color:var(--tangerine)!important}
 }
 @media screen and (max-width:370px) {
@@ -3425,7 +3435,7 @@ html,body{background:#000}
 @media screen and (max-width:900px),screen and (max-width:1024px) and (max-height:520px) and (pointer:coarse) {
   #reader #content .ink-w {-webkit-text-fill-color:currentColor}
   #content .table-scroll :is(th,td)::before {color:var(--sub)}
-  #cite .bib code {white-space:pre-line;font-size:.86rem}
+  #cite .bib code {white-space:pre-line}
 }
 @media screen and (max-width:400px) {
   /* Short series run across the screen, with long metric names down the first column. */
@@ -3440,10 +3450,10 @@ html,body{background:#000}
   #appendix-a :is(#appendix-a1 + p,#appendix-a4) + .table-scroll caption {display:block;grid-column:1/-1;grid-row:1;min-width:0;max-width:100%;overflow-wrap:anywhere}
   #content #appendix-a :is(#appendix-a1 + p,#appendix-a4) + .table-scroll :is(td,th) {
     display:flex;justify-content:flex-end;align-items:center;min-width:0;white-space:nowrap;
-    font-size:clamp(.8rem,3.45vw,.9rem);line-height:1.34;border-bottom:1px solid var(--rule);padding:12px 2px;letter-spacing:-.025em
+    font-size:var(--note);line-height:1.34;border-bottom:1px solid var(--rule);padding:12px 2px;letter-spacing:-.025em
   }
   #content #appendix-a :is(#appendix-a1 + p,#appendix-a4) + .table-scroll thead th {justify-content:flex-start;padding-left:0;text-align:left;white-space:normal}
-  #content #appendix-a :is(#appendix-a1 + p,#appendix-a4) + .table-scroll th:first-child {border-bottom:1px solid #606064;font-size:.795rem}
+  #content #appendix-a :is(#appendix-a1 + p,#appendix-a4) + .table-scroll th:first-child {border-bottom:1px solid #606064;font-size:var(--small)}
   #content #appendix-a #appendix-a4 + .table-scroll :is(td,th) {padding-inline:1px}
   #content #appendix-a .table-scroll th[rowspan] {width:25%;overflow-wrap:normal}
   #content #appendix-a .table-scroll:has([rowspan]) :is(td,th):nth-last-child(3) {padding-left:9px}
@@ -3456,38 +3466,38 @@ html,body{background:#000}
     --line:#ffffff24;--amber:var(--tangerine);background:#0d0d0f;overflow-wrap:normal
   }
   #content .br-figure .br-heading {gap:6px 9px;margin:0 0 15px;align-items:baseline}
-  #content .br-heading b {font:610 clamp(1rem,4.24vw,1.18rem)/1.22 var(--sans);letter-spacing:-.032em;text-wrap:balance;flex:1;min-width:0}
+  #content .br-heading b {font:610 var(--phone-figure)/1.22 var(--sans);letter-spacing:-.032em;text-wrap:balance;flex:1;min-width:0}
   #content .br-heading span {font:600 .72rem/1.3 var(--mono);letter-spacing:.01em;white-space:nowrap;color:var(--tangerine)!important}
   #content .br-heading em {margin:0;flex-basis:100%;font:420 var(--small)/1.4 var(--sans);letter-spacing:-.01em;color:var(--sub)!important;text-wrap:pretty}
   #content .br-stage :is(canvas,img), #content :is(.rf-3d,.rf-3d-sys) canvas {touch-action:pan-y pinch-zoom}
   #content .br-figure :is(button,select):active, #content .one-bottom a:active {filter:brightness(1.25)}
   #content .br-figure :is(.br-options,.one-switch) {padding:3px;gap:2px;background:#202023;border-radius:25px}
   #content .br-figure :is(.br-options,.one-switch) button {
-    min-height:var(--tap);min-width:0;font:550 clamp(.8125rem,3.52vw,.925rem)/1.25 var(--sans);
+    min-height:var(--tap);min-width:0;font:550 var(--note)/1.25 var(--sans);
     color:#c2c2c7!important;letter-spacing:-.017em;padding:6px 5px;
     white-space:normal;text-wrap:balance;border-radius:23px;transition:background .17s,color .17s,transform .15s
   }
   #content .br-figure .br-options button[aria-pressed=true] {color:white!important;background:#39393e;box-shadow:none}
   #content .br-figure :is(.one-switch,.br-options) button:active {transform:scale(.965);background:#353538}
   #reader #content .one-switch button[aria-pressed=true] {background:var(--amber);color:#160e08!important}
-  #content .one-bottom a {font:540 .87rem/1.2 var(--sans);min-height:var(--tap);padding-inline:6px}
+  #content .one-bottom a {font:540 var(--note)/1.2 var(--sans);min-height:var(--tap);padding-inline:6px}
   #content .one-bottom {margin:14px 0 -6px;gap:3px 13px}
-  #content .one-copy strong {font:620 clamp(1.17rem,4.9vw,1.45rem)/1.17 var(--sans);letter-spacing:-.035em}
-  #content .one-specs b {font-size:clamp(24px,6.9vw,31px)}
-  #content .one-specs b small {font-size:13px}
+  #content .one-copy strong {font:620 var(--phone-subhead)/1.17 var(--sans);letter-spacing:-.035em}
+  #content .one-specs b {font-size:var(--phone-value)}
+  #content .one-specs b small {font-size:var(--small)}
   #content .one-specs span {font:450 var(--small)/1.28 var(--sans);letter-spacing:-.017em;color:#c2c2c6!important;text-wrap:balance}
-  #content .one-force b {font-size:clamp(24px,7.1vw,34px)}
+  #content .one-force b {font-size:var(--phone-value)}
   #content .one-pair {font-size:var(--small);line-height:1.34}
   #content .one-pair b {font:500 clamp(11.5px,3.1vw,14px)/1.38 var(--mono);letter-spacing:-.026em}
   #content .one-air span,#content .flow-cameras span {
     background:#050506c9;color:white;font:500 .78rem/1.24 var(--sans);padding:4px 7px;border-radius:6px;letter-spacing:-.012em
   }
   #content #loop .grip-values {padding:12px 0 1px;gap:6px;align-items:baseline;font-size:var(--note);font-variant-numeric:tabular-nums}
-  #content #loop .grip-force {font-size:1.1rem}
+  #content #loop .grip-force {font-size:var(--phone-subhead)}
   #content #loop :is(.grip-time,.grip-values small) {font-size:.765625rem;letter-spacing:-.02em;color:var(--sub)!important}
   #content #fig-four-ways .rf-four-g {gap:14px;margin-bottom:0}
   #content #fig-four-ways li,#content #fig-transfer .rf-p {padding:14px 14px 15px;background:#101012;border-color:#ffffff10;gap:4px;border-radius:16px}
-  #content #fig-four-ways li > b,#content #fig-transfer .rf-p > b {font:600 1rem/1.3 var(--sans);letter-spacing:-.024em}
+  #content #fig-four-ways li > b,#content #fig-transfer .rf-p > b {font:600 var(--phone-figure)/1.3 var(--sans);letter-spacing:-.024em}
   #content #fig-four-ways li p,#content #fig-transfer .rf-p p {font-size:var(--note);line-height:1.43;text-wrap:pretty;color:#ccccd0!important;letter-spacing:-.01em}
   #content #fig-four-ways .rf-gap {font-size:var(--small);line-height:1.4;color:var(--tangerine)!important;margin-top:6px}
   #content #fig-four-ways .sim-bar span,#content #fig-four-ways .sim-side span {font-size:11px}
@@ -3498,17 +3508,17 @@ html,body{background:#000}
   #content #fig-transfer .rf-p.rf-mid > b {color:var(--tangerine)!important}
   #content #fig-transfer .rf-note {font-size:var(--small);line-height:1.46;color:var(--sub)!important}
   #content #fig-matrix .rf-mx-r {padding:15px 0;gap:8px 14px}
-  #content #fig-matrix .rf-mx-r b {font-size:.975rem;letter-spacing:-.012em}
+  #content #fig-matrix .rf-mx-r b {font-size:var(--phone-figure);letter-spacing:-.012em}
   #content #fig-matrix .rf-mx-r small {font-size:var(--small);color:var(--sub)!important;text-wrap:pretty}
   #content #fig-matrix .rf-mx-r [role=cell] {font-size:var(--note);gap:9px;line-height:1.36}
   #content #fig-matrix .rf-key {font-size:var(--small);gap:18px;line-height:1.4;flex-wrap:wrap}
   #content #system .mg-int {touch-action:pan-y pinch-zoom}
   #content #system .mg-tip {font-size:12px;bottom:8px;text-align:center;line-height:1.25;white-space:normal;width:100%;pointer-events:none}
   #content #system .stats.spec > div {padding:14px 0;gap:9px}
-  #content #system .stats.spec dt {font-size:.94rem}
-  #content #system .stats.spec dt small {font-size:var(--small);line-height:1.4;color:var(--sub)!important}
+  #content #system .stats.spec dt {font-size:var(--phone-ui)!important}
+  #content #system .stats.spec dt small {font-size:var(--small)!important;line-height:1.4;color:var(--sub)!important}
   #content #system .stats.spec dd {font-size:var(--small)}
-  #content #system .stats.spec b {font-size:1.35rem}
+  #content #system .stats.spec b {font-size:var(--phone-section)!important}
   #content #fig-system :is(.rf-sys-g,.rf-3d-sys) {border-radius:18px;background:radial-gradient(ellipse at 52% 44%,#1b1b1d,#0c0c0d 72%)}
   #content #fig-system canvas {border-radius:inherit}
   #content #fig-system .ov2 {pointer-events:none}
@@ -3518,7 +3528,7 @@ html,body{background:#000}
     padding:14px 0;margin:0;background:none;border-radius:0;border-bottom:1px solid var(--rule)
   }
   #content .status.five > div > i {grid-row:1;grid-column:1;margin:0;width:18px;height:18px}
-  #content .status.five > div > b {grid-column:2;font:590 .94rem/1.3 var(--sans);letter-spacing:-.012em}
+  #content .status.five > div > b {grid-column:2;font:590 var(--phone-ui)/1.3 var(--sans);letter-spacing:-.012em}
   #content .status.five > div > span {grid-column:2;font:420 var(--note)/1.42 var(--sans);color:var(--sub);margin:0}
 }
 @media screen and (max-width:680px) {
@@ -3537,14 +3547,14 @@ html,body{background:#000}
 @media screen and (max-width:360px) {
   #content .br-figure .br-heading {gap:5px 7px}
   #content .br-heading span {font-size:.7rem}
-  #content .one-pad .one-site {font-size:1.05rem}
-  #content .one-pad .one-force {font-size:.833rem}
+  #content .one-pad .one-site {font-size:var(--phone-subhead)}
+  #content .one-pad .one-force {font-size:var(--note)}
   #content .one-pair b {font-size:11.25px}
-  #content .br-figure .one-switch button {padding-inline:2px;font-size:.775rem}
+  #content .br-figure .one-switch button {padding-inline:2px}
   #content #loop .grip-values {font-size:.78rem}
   #content #loop .grip-values small {font-size:.73rem}
   #content #loop .grip-time {font-size:.73rem}
-  #content #loop .grip-force {font-size:1rem}
+  #content #loop .grip-force {font-size:var(--phone-figure)}
 }
 
 /* Measurements, recordings and the tactile map */
@@ -3552,7 +3562,7 @@ html,body{background:#000}
   #content .br-filters {gap:8px}
   #content .lab-figure .br-filters .br-options {max-width:none}
   #content .lab-slide {font-size:var(--note);gap:10px;padding-top:2px}
-  #content .lab-slide output {font:560 1.32rem/1 var(--sans);min-width:2.2em;letter-spacing:-.025em}
+  #content .lab-slide output {font:560 var(--phone-section)/1 var(--sans);min-width:2.2em;letter-spacing:-.025em}
   #content .lab-slide input, #content .flow-range {height:var(--tap);touch-action:pan-y pinch-zoom;min-width:0}
   #content .flow-range {margin:4px 0 -9px;background-size:100% 3px}
   #content :is(.lab-slide input,.flow-range)::-webkit-slider-thumb {
@@ -3562,7 +3572,7 @@ html,body{background:#000}
   #content .lab-plot {touch-action:manipulation;margin-block:4px}
   #content .lab-plot text {font:475 13px var(--mono);letter-spacing:-.03em}
   #content .lab-chart-title,#content .lab-x {font-size:.8rem;line-height:1.38}
-  #content .lab-summary strong {font-size:1.62rem}
+  #content .lab-summary strong {font-size:var(--phone-value)}
   #content :is(.lab-comparison,.lab-summary) {font-size:var(--note);line-height:1.35}
   #content .lab-cycles {padding-top:11px}
   #content .lab-cycles b {font-size:clamp(11.5px,3.1vw,14px);letter-spacing:-.035em}
@@ -3570,7 +3580,7 @@ html,body{background:#000}
   #content .lab-devices {gap:5px}
   #content .lab-devices button {border-radius:11px;padding:10px 3px;font-size:var(--small);letter-spacing:-.02em}
   #content .lab-devices button>span {display:flex;justify-content:center;align-items:center;min-height:2.5em;text-wrap:balance;line-height:1.22}
-  #content .lab-devices button strong {font-size:clamp(18px,5.1vw,25px);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+  #content .lab-devices button strong {font-size:clamp(16px,4.35vw,20px);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
   #content .lab-devices button strong span {font-size:12px;letter-spacing:-.02em}
   #content .lab-devices button[aria-pressed=true] :is(span,strong) {color:var(--tangerine)!important}
   #content .lab-streams .lab-row {font-variant-numeric:tabular-nums;line-height:1.32}
@@ -3578,14 +3588,14 @@ html,body{background:#000}
   #content .lab-streams .lab-head {font-size:var(--small);color:var(--sub)}
   #content .lab-streams button[aria-pressed=true] span {color:var(--tangerine)!important}
   #content .lab-group {padding-block:12px 4px;font-size:var(--note)}
-  #content .six-metrics {font-size:clamp(12.5px,3.45vw,15px)}
+  #content .six-metrics {font-size:var(--note)}
   #content .six-metrics [role=row] {align-items:baseline;grid-template-columns:.7fr 1.26fr 1.02fr}
   #content .six-metrics [role=row]:first-child {align-items:end}
-  #content .six-metrics .six-mean [role=cell] {font-size:clamp(25px,8.2vw,36px)}
+  #content .six-metrics .six-mean [role=cell] {font-size:clamp(1.375rem,6.35vw,1.75rem)}
   #content .six-metrics [role=row]>span:last-child {color:var(--tangerine)!important}
-  #content .rss-f7 .br-method {font:510 clamp(12px,3.22vw,14.5px)/1.25 var(--sans);text-wrap:balance;letter-spacing:-.025em}
+  #content .rss-f7 .br-method {font:510 var(--small)/1.25 var(--sans);text-wrap:balance;letter-spacing:-.025em}
   #content .rss-f7 .br-reading {padding-inline:3px}
-  #content .rss-f7 .br-reading strong {font-size:clamp(20px,6.15vw,31px);white-space:nowrap}
+  #content .rss-f7 .br-reading strong {font-size:clamp(1.125rem,5vw,1.5rem);white-space:nowrap}
   #content .rss-f7 .br-reading small {font-size:var(--small);line-height:1.3;text-wrap:balance}
   #content .rss-f7 .br-us :is(.br-method,strong,span,small) {color:var(--tangerine)!important}
   #content #fig-bench75 .bench-level {
@@ -3596,27 +3606,31 @@ html,body{background:#000}
   #content .flow-map .rss-cbar {font-size:.739rem}
   #content .family-values {font-size:var(--note);font-variant-numeric:tabular-nums;gap:6px}
   #content .family-values span {color:var(--sub)!important}
-  #content .family-values b {font-size:1.5rem;letter-spacing:-.025em}
+  #content .family-values b {font-size:var(--phone-value);letter-spacing:-.025em}
   #content .flow-cameras span {top:6px;left:6px}
   #content .flow-cameras span+span {top:calc(60% + 6px)}
   #content .flow-cameras span:last-child {left:calc(50% + 6px)}
   #content #fig-snr .snr-count span,#content #fig-snr .snr-key {font-size:var(--small)}
+  #content #fig-snr .snr-count b {font-size:var(--phone-subhead)}
   #content #fig-snr .snr-key {justify-content:center;margin:10px 0 5px;gap:14px;height:auto;flex-wrap:wrap}
   #content #fig-snr .snr-total>span {font-size:var(--note)}
   #content #fig-snr .snr-total>span small {font-size:var(--small)}
-  #content #fig-snr .snr-total strong {font-size:clamp(18px,5.35vw,25px)}
+  #content #fig-snr .snr-total strong small {font-size:var(--small)}
+  #content #fig-snr .snr-total strong {font-size:clamp(1rem,4.5vw,1.25rem)}
   #content #fig-snr .snr-total {gap:8px}
   :is(.family-shot,.flow-cameras).waiting-frame {background:var(--still) center/cover no-repeat}
   :is(.family-shot,.flow-cameras).waiting-frame video {opacity:0}
   #content #insights.in-report .ins-grid {gap:12px}
   #content #insights.in-report .ins-grid .wtile.w {gap:12px;padding:16px 12px;border-radius:16px}
-  #content #insights.in-report .ins-grid .wtile.w h3 {margin:0;font:600 1rem/1.3 var(--sans);letter-spacing:-.016em}
-  #content #insights .wtile .v {font-size:clamp(29px,8vw,36px);letter-spacing:-.035em}
+  #content #insights.in-report .ins-grid .finding h3 {font-size:var(--phone-figure)!important}
+  #content #insights.in-report .ins-grid .wtile.w h3 {margin:0;font:600 var(--phone-figure)/1.3 var(--sans)!important;letter-spacing:-.016em}
+  #content #insights .wtile .v {font-size:clamp(1.5rem,6.75vw,1.875rem)!important;letter-spacing:-.035em}
+  #content #insights .wtile .v span {font-size:inherit!important}
   #content #insights .wtile .wsub, #content #insights.in-report .ins-grid .finding p {font-size:var(--note)!important;line-height:1.43;color:#ccccd0!important}
   #content #insights.in-report .ins-grid .wtile.w canvas.palm-live {max-height:none;height:auto;object-fit:contain}
   #content #insights .wtile-fig figcaption {font-size:var(--small);text-align:left;line-height:1.46;color:var(--sub)!important}
   #content #insights.in-report .ins-grid .finding {padding:13px}
-  #content #insights.in-report .ins-grid .finding strong {font-size:1.67rem!important}
+  #content #insights.in-report .ins-grid .finding strong {font-size:var(--phone-value)!important}
 }
 @media screen and (max-width:695px) {
   #content .lab-object,#content .lab-panel {max-width:450px}
@@ -3627,10 +3641,10 @@ html,body{background:#000}
   #content .lab-details > div b {font:550 var(--note)/1.4 var(--sans);white-space:nowrap;text-align:right}
   #content .lab-streams .lab-row {grid-template-columns:76px minmax(0,1fr) 43px 43px;gap:5px;padding-inline:5px}
   #content #fig-bench75 .br-options {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
-  #content #fig-bench75 .br-options button {font-size:clamp(12.5px,3.4vw,14px)}
+  #content #fig-bench75 .br-options button {font-size:var(--small)}
   #content #fig-bench75 .br-filters {margin-bottom:10px}
   #content #fig-bench75 .br-readings {margin-top:5px}
-  #content .family-shot strong {font-size:1rem;letter-spacing:-.02em;padding-inline:11px;text-wrap:balance}
+  #content .family-shot strong {font-size:var(--phone-figure);letter-spacing:-.02em;padding-inline:11px;text-wrap:balance}
   #content #insights.in-report .ins-grid .finding {
     display:grid;align-items:center;grid-template-columns:42% minmax(0,1fr);grid-template-rows:auto auto;
     gap:5px 14px;border-top:1px solid var(--rule);border-radius:0;background:none;padding:13px 0 0
@@ -3644,12 +3658,10 @@ html,body{background:#000}
 }
 @media screen and (max-width:389px) {
   #content .lab-streams .lab-row {grid-template-columns:68px minmax(0,1fr) 39px 39px;padding-inline:4px;gap:4px}
-  #content .lab-streams button {font-size:.8rem}
   #content .lab-devices button strong span {display:block;margin-top:2px}
-  #content .lab-devices button {font-size:.78rem}
   #content #fig-snr .snr-total {flex-wrap:wrap;gap:12px;justify-content:center}
   #content #fig-snr .snr-total>span {display:flex;width:100%;justify-content:space-between;align-items:baseline}
-  #content #fig-snr .snr-total strong {font-size:1.42rem}
+  #content #fig-snr .snr-total strong {font-size:1.125rem}
   #content #fig-snr .snr-key {gap:9px}
   #content .flow-map .rss-cbar {font-size:.682rem;letter-spacing:-.025em}
 }
@@ -3666,9 +3678,9 @@ html,body{background:#000}
   #content .one-scene .one-copy {padding:0;display:block}
   #content .one-scene .one-specs {display:block}
   #content .one-scene .one-specs > div {display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;font-size:13px;text-align:right}
-  #content .one-scene .one-specs b {display:inline-block;margin:0;font-size:1.45rem;white-space:nowrap}
+  #content .one-scene .one-specs b {display:inline-block;margin:0;font-size:1.2rem;white-space:nowrap}
   #content .one-pad .one-force {margin:4px 0}
-  #content .one-pad .one-force b {font-size:2rem}
+  #content .one-pad .one-force b {font-size:var(--phone-value)}
   #content .one-air {width:100%;aspect-ratio:1480/520}
   #content .one-air.stacked video {opacity:1}
   #content .one-air.stacked .one-stack {display:none}
@@ -3681,7 +3693,7 @@ html,body{background:#000}
   #content .flow-duo .br-stage {aspect-ratio:1.14}
   #content .flow-duo {max-width:calc(var(--stage-room) * 2.22);margin-inline:auto}
   #content .flow-atlas .rss-cbar {font-size:11px;letter-spacing:-.03em}
-  #content .flow-atlas .family-shot strong {font-size:.98rem}
+  #content .flow-atlas .family-shot strong {font-size:var(--phone-figure)}
   #content #insights.in-report .ins-grid .wtile.w {grid-template-columns:minmax(0,36%) minmax(0,1fr)}
 }
 @media screen and (min-width:540px) and (max-width:900px) and (max-height:560px) and (orientation:landscape),
@@ -3690,10 +3702,10 @@ html,body{background:#000}
   #content #system.in-report .grow .frame {max-width:calc(var(--stage-room) * .8);margin:0 auto;aspect-ratio:4/5}
   #content #system .stats.spec {position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;margin:0}
   #content #system .stats.spec > div {padding:clamp(3px,calc(6svh - 16px),9px) 0}
-  #content #system .stats.spec dt {font-size:.84rem}
-  #content #system .stats.spec dt small {font-size:.78rem}
-  #content #system .stats.spec dd {font-size:.78rem}
-  #content #system .stats.spec b {font-size:1.12rem}
+  #content #system .stats.spec dt {font-size:.8125rem!important}
+  #content #system .stats.spec dt small {font-size:.75rem!important}
+  #content #system .stats.spec dd {font-size:.75rem}
+  #content #system .stats.spec b {font-size:1rem!important}
 }
 /* Keep the report's static measurements legible if interactive assets cannot load. */
 @media screen and (max-width:680px) {
@@ -3703,7 +3715,7 @@ html,body{background:#000}
   }
   #ts-rss .rss-clk-tbl :is(thead,tbody,tr) {display:contents}
   #content #ts-rss .rss-clk-tbl :is(th,td) {
-    padding:8px 3px;white-space:normal;font:500 clamp(.77rem,3.41vw,.875rem)/1.3 var(--sans);
+    padding:8px 3px;white-space:normal;font:500 var(--note)/1.3 var(--sans);
     text-align:right;min-width:0;font-variant-numeric:tabular-nums
   }
   #content #ts-rss .rss-clk-tbl thead th {text-align:left;align-content:center;border-top:0;border-color:var(--rule)}
@@ -3726,7 +3738,7 @@ html,body{background:#000}
   }
   #fig-encoder .rss-data-tbl :is(thead,tbody,tr) {display:contents}
   #content #fig-encoder .rss-data-tbl :is(th,td) {
-    min-width:0;text-align:right;font:500 clamp(.755rem,3.46vw,.9rem)/1.38 var(--sans);
+    min-width:0;text-align:right;font:500 var(--note)/1.38 var(--sans);
     letter-spacing:-.025em;font-variant-numeric:tabular-nums;padding:10px 1px;border-top:0;white-space:normal
   }
   #fig-encoder .rss-data-tbl :is(.dot-ext,.dot-flex) {display:block;margin-left:auto;margin-bottom:4px}
