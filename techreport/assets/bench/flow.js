@@ -125,14 +125,26 @@ function recording(fig,api,seconds,show){
   }
   video.muted=true;
   video.src=api.asset(video.dataset.reel);
-  video.addEventListener('seeked',()=>refresh(video.currentTime));
-  video.addEventListener('loadeddata',()=>refresh(video.currentTime));
+  // Paint the requested reading immediately and commit the last drag position
+  // after any outstanding seek has completed, including on WebKit.
+  let pending=null;
+  function commit(){
+    if(pending===null||video.seeking||!video.readyState)return;
+    const t=pending;
+    pending=null;
+    if(Math.abs(video.currentTime-t)>=.005)video.currentTime=t;
+  }
+  function sync(){refresh(pending??video.currentTime);}
+  function ready(){commit();sync();}
+  video.addEventListener('seeked',ready);
+  video.addEventListener('loadeddata',ready);
   progress.oninput=()=>{
-    video.currentTime=Math.min(seconds-.02,progress.valueAsNumber);
-    refresh(video.currentTime);
+    pending=Math.min(seconds-.02,progress.valueAsNumber);
+    refresh(pending);
+    commit();
   };
   refresh(0);
-  return {visibility,step(){refresh(video.currentTime);}};
+  return {visibility,step:sync};
 }
 
 export async function dataset(fig,api){

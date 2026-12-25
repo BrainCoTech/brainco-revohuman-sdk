@@ -305,29 +305,83 @@ export async function mountSystem(fig) {
   if (matchMedia('(pointer: coarse)').matches) { controls.enabled = false; renderer.domElement.style.touchAction = 'pan-y'; hint.remove(); }
 
   let Wp = 0, Hp = 0, dpr = 1;
+  let upright = false, drag, held = 0, angle = 0, wake = () => {};
+  const handView = matchMedia('(pointer:coarse)');
+  const axis = new THREE.Vector3(0, 0, 1);
+  const rest = new THREE.Vector3();
+  function viewFrom(angle) {
+    const distance = upright ? 6.6 : DIST;
+    rest.copy(dir0).applyAxisAngle(axis, angle);
+    cam.position.copy(controls.target).addScaledVector(rest, distance);
+    controls.update();
+  }
+  if (handView.matches) {
+    const canvas = renderer.domElement;
+    canvas.style.touchAction = 'pan-y pinch-zoom';
+    canvas.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      drag = {x:e.clientX, y:e.clientY, id:e.pointerId, from:angle};
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (drag?.id !== e.pointerId) return;
+      const dx = e.clientX - drag.x;
+      if (Math.abs(dx) < 5 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
+      angle = THREE.MathUtils.clamp(drag.from - dx / Wp, -.24, .24);
+      held = 0;
+      wake();
+    });
+    canvas.addEventListener('lostpointercapture', () => {
+      drag = null;
+      held = performance.now() + 800;
+      wake();
+    });
+  }
   const octx = ov.getContext('2d');
   const size = () => {
     const r = stage.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2);
     Wp = Math.max(1, r.width); Hp = Math.max(1, r.height);
     renderer.setPixelRatio(dpr); renderer.setSize(Wp, Hp, false);
     ov.width = Math.round(Wp * dpr); ov.height = Math.round(Hp * dpr);
+    const compact = handView.matches && innerWidth <= 1024 && innerHeight <= 560;
+    const portrait = !sv && (Wp < Hp || compact);
+    if (upright !== portrait) {
+      upright = portrait;
+      angle = 0;
+      if (upright) controls.target.set(0.12, -0.2, -0.934);
+      else controls.target.copy(target);
+      viewFrom(0);
+    }
     cam.aspect = Wp / Hp; cam.updateProjectionMatrix();
+    wake();
   };
   size(); new ResizeObserver(size).observe(stage);
 
   const font = 'Inter, "Segoe UI", system-ui, sans-serif';
   const draw = t => {
-    controls.update();
+    if (handView.matches) viewFrom(angle);
+    else controls.update();
+    if (upright) t = Math.max(t, 4);
     const kb = M.eOut(M.seg(t, 0, 0.8));
     for (const [m, base] of fades) { m.opacity = base * kb; if (base === 1) m.depthWrite = kb > 0.6; }
     for (const s of ['left', 'right']) for (const k of ['exo', 'tracker', 'cuff']) hands[s].setLayer(k, { opacity: kb });
     renderer.render(scene, cam);
     octx.setTransform(dpr, 0, 0, dpr, 0, 0); octx.clearRect(0, 0, Wp, Hp);
     const narrow = Wp < 560;
+    // Portrait keeps the two camera rigs and both hands inside the frame.
+    const sides = {station: ['l',.108], head: ['r', Wp < Hp ? .102 : .144], glove: ['r',.51], trk: ['l',.48], pack: ['r', Wp < Hp ? .65 : .79]};
     LABS.forEach((L, i) => {
       const k = M.seg(t, 0.7 + i * 0.28, 1.6 + i * 0.28);
       if (k <= 0) return;
       const [ax, ay] = M.proj(ANCH[L.id](), cam, Wp, Hp);
+      if (upright) {
+        const [side, fraction] = sides[L.id];
+        const start = side === 'l';
+        const fontSize = Math.max(12.5, Math.min(15, Wp * .037));
+        M.leader(octx, ax, ay, start ? 4 : Wp - 4, Hp * fraction, '', L.label, narrow ? '' : L.sub,
+          '#ff884c', 1, start ? 1 : -1, font, {ls:fontSize, ss:12.5, text:'#f6f6f7', sub:'#c5c5ca', shadow:'#0008'});
+        return;
+      }
       const sd = narrow ? 'l' : L.side;
       const lx = sd === 'l' ? 8 : Wp - 8, ly = narrow ? Hp * (0.08 + i * 0.19) : Hp * L.y;
       M.leader(octx, ax, ay, lx, ly, '', L.label, narrow ? '' : L.sub, M.MG.ultra, k, sd === 'l' ? 1 : -1, font, { ls: narrow ? 12 : 15, ss: 12.5, sub: '#a1a1a6' });
@@ -335,7 +389,23 @@ export async function mountSystem(fig) {
   };
 
   let t0 = null, vis = false, raf = 0;
-  const loop = now => { raf = 0; draw(t0 == null ? 0 : (now - t0) / 1000); if (vis) raf = requestAnimationFrame(loop); };
+  // A steady portrait only needs a new frame for a gesture, rescale or return to view.
+  let prev = 0;
+  const loop = now => {
+    raf = 0;
+    if (!vis) return;
+    if (angle && !drag && now >= held) {
+      angle *= Math.exp(-Math.min(50, now - prev) / 180);
+      if (Math.abs(angle) < .0002) angle = 0;
+    }
+    prev = now;
+    const elapsed = t0 == null ? 0 : (now - t0) / 1000;
+    draw(elapsed);
+    if (!upright || (!drag && angle)) wake();
+  };
+  wake = () => { if (vis && !raf) raf = requestAnimationFrame(loop); };
+  renderer.domElement.addEventListener('webglcontextlost', () => fig.classList.remove('t3d'));
+  renderer.domElement.addEventListener('webglcontextrestored', () => { fig.classList.add('t3d'); wake(); });
   new IntersectionObserver(es => {
     vis = es.some(e => e.isIntersecting && e.intersectionRatio >= 0.3);
     if (vis && t0 == null) t0 = performance.now() - (reduce || sv ? 1e6 : 0);

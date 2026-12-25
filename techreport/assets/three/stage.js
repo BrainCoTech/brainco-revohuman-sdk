@@ -5,9 +5,9 @@ import { RenderPass } from '../vendor/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from '../vendor/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from '../vendor/postprocessing/OutputPass.js';
 
-/** 3D runs on screens >= 768 px with WebGL and without "reduce motion". Everything else gets stills. */
-export function canRun3D() {
-  if (window.innerWidth < 768) return false;
+/** By default, 3D runs on screens >= 768 px with WebGL and without "reduce motion". Everything else gets stills. */
+export function canRun3D(minWidth = 768) {
+  if (window.innerWidth < minWidth) return false;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   try {
     const c = document.createElement('canvas');
