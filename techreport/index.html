@@ -4646,6 +4646,8 @@ html,body{background:#000}
   const PAUSE = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.8" width="3.2" height="10.4" rx="1"/><rect x="9.3" y="2.8" width="3.2" height="10.4" rx="1"/></svg>';
   const setIcon = (btn, playing) => { if (!btn) return; btn.innerHTML = playing ? PAUSE : PLAY; btn.setAttribute('aria-label', playing ? 'Pause' : 'Play'); };
   const previews = $$('video[data-poster]');
+  const ahead = !navigator.connection?.saveData &&
+    matchMedia('(max-width:900px), (max-width:1024px) and (max-height:520px) and (pointer:coarse)').matches;
   const revealPoster = video => {
     video.poster = mediaURL(video.dataset.poster);
     // Some mobile players dismiss the native poster at play(), before decoding the first frame.
@@ -4663,8 +4665,32 @@ html,body{background:#000}
   if ('IntersectionObserver' in window) {
     const covers = new IntersectionObserver(entries => {
       for (const e of entries) if (e.isIntersecting) { covers.unobserve(e.target); revealPoster(e.target); }
-    }, {rootMargin:'850px 0px'});
+    }, {rootMargin: ahead ? '2200px 0px' : '850px 0px'});
     previews.forEach(video => covers.observe(video));
+    if (ahead) {
+      // Warm the first hand only after leaving the cover. Keep the larger 3D files lazy.
+      const firstHand = $('#fig-overview .one-wear .br-poster');
+      const film = $('#hero-media');
+      const warm = image => {
+        image.fetchPriority = 'high';
+        image.loading = 'eager';
+      };
+      if (firstHand && film) {
+        const enter = new IntersectionObserver((entries, observer) => {
+          if (!entries.some(e => e.isIntersecting)) return;
+          observer.disconnect();
+          warm(firstHand);
+        });
+        enter.observe(film);
+      }
+      const nearby = new IntersectionObserver((entries, observer) => {
+        for (const e of entries) if (e.isIntersecting) {
+          observer.unobserve(e.target);
+          warm(e.target);
+        }
+      }, {rootMargin:'2400px 0px'});
+      $$('#content .br-stage img.br-poster').forEach(image => nearby.observe(image));
+    }
   } else previews.forEach(revealPoster);
   const inView = (el, cb, opt = { threshold: [0, .35] }) => {
     if (!('IntersectionObserver' in window)) { cb(true); return; }
@@ -5313,7 +5339,7 @@ html,body{background:#000}
             cv.classList.add('on'); t0 = performance.now(); requestAnimationFrame(draw);
           }).catch(e => console.warn('palm map', e));
       };
-      if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); start(); } }, { rootMargin: '400px 0px' }).observe(cv);
+      if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); start(); } }, { rootMargin: ahead ? '1800px 0px' : '400px 0px' }).observe(cv);
       else start();
     }
   }
